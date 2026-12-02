@@ -22,7 +22,7 @@ ongeluk ontstaan en mogen naar eigen inzien worden hersteld.
 | 21.18 | Eenheid totaalregel H217 = m1, invoer = m2. | H217 → `m2`. |
 | 22.29 Steigerwerk | Steiger (m2, rij 293–296) en schraagsteiger (m1, rij 298–301) worden bij elkaar opgeteld ("m2/m1"). | Splitsen zonder rijen in te voegen: G302 `=SUM(G298:G301)` m1 "Totaal schraagsteiger" (nieuwe regel **22.30**), en G304 → `=SUM(G293:G297)` m2. Het aantal regels wordt dan 234. |
 | 30.02 / 30.04 / 30.07 kozijnen | Totaal "aantal" heeft geen eenheid (er is geen eenheidcel naast). | In de YAML eenheid `st` vastleggen; het template blijft gelijk. |
-| 37.01 Na-isolatie | Eenheid ontbreekt. Formule = aantal × lengte. | Eenheid `m1` (volgt de formule). In H3:H6 en H8 ook `m1` invullen. *Bastiaan: klopt m1, of hoort het m2 te zijn?* |
+| 37.01 Na-isolatie | Eenheid ontbreekt. Formule = aantal × lengte, dus m1. Na-isolatie gaat per m² (Bastiaan, 02-12-2026). | G3:G6 → `=F{r}*D{r}*C{r}` (aantal × hoogte × lengte, zoals bij de andere m²-regels). In H3:H6 en H8 `m2` invullen. |
 
 Tests (bij uitvoering):
 - Na de export staan de gecorrigeerde formules in de kopie.

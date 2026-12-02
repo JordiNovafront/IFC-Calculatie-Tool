@@ -101,8 +101,8 @@ overzichtspagina (met het kozijn in de tekening).
 | Betonwand | 9,00 / 8,55 m³ | 30,00 / 28,50 m² | 3,00 m² | 67,80 / 66,30 m² | 10,00 × 3,00 × 0,30 |
 | ↳ opgegeven sparing | 0,45 m³ | 1,50 m² | – | dagkanten 1,50 m² | 1,00 × 1,50 |
 | Houten kozijn | hout 0,036 m³ | buitenmaat 1,50 m² | – | omtrek 5,00 m1 | 1 st |
-| Betonvloer | 20,00 / 20,00 | – (zie vraag b) | 80,00 | 169,00 / 169,00 | 10,00 × 8,00 × 0,25 |
-| Betonkolom | 0,48 / 0,48 | (zie vraag a) | 0,16 | 5,12 / 5,12 | 0,40 × 0,40 × 3,00 |
+| Betonvloer | 20,00 / 20,00 | kant 9,00 (omtrek 36,00 m1) | 80,00 | 169,00 / 169,00 | 10,00 × 8,00 × 0,25 |
+| Betonkolom | 0,48 / 0,48 | rondom 4,80 | 0,16 | 5,12 / 5,12 | 0,40 × 0,40 × 3,00 |
 | Kalkzandsteenwand | 1,35 / 1,35 | 13,50 / 13,50 | 0,50 | 28,54 / 28,54 | 5,00 × 2,70 × 0,10 |
 
 Controle netto totaal oppervlak betonwand: 67,80 − 2 × 1,50 (gat) + 1,50 (dagkanten) = 66,30.
@@ -176,13 +176,14 @@ voor controlemoment 1.
 
 ## 6. Open vragen voor Bastiaan (fase 1)
 
-a. **Zijvlak kolom**: omtrek × hoogte (testkolom 4,80 m²) of per zijde (1,20 m²)?
+a. ~~Zijvlak kolom~~: rondom, omtrek × hoogte (Bastiaan, 02-12-2026).
 
-b. **Zijvlak vloer**: is dat de kant van de vloer (omtrek × dikte; testvloer 36 × 0,25 = 9,00 m²)
-   of tonen we bij vloeren geen zijvlak?
+b. ~~Zijvlak vloer~~: de kant van de vloer (omtrek × dikte) plus de omtrek in m1 (Bastiaan, 02-12-2026).
 
 c. ~~Bovenvlak wand met sparing~~ en d. ~~Netto in fase 1~~: opgelost door "voorlopig overal
    bruto, sparingen apart opgeven" (Bastiaan, 02-12-2026).
 
 e. **Welk echt project** gebruiken we voor de laadtijd en de steekproef van 5 elementen? Het
-   IFC-bestand graag lokaal aanleveren, niet via GitHub.
+   IFC-bestand graag lokaal aanleveren, niet via GitHub. *Laadtijd* = hoe lang het duurt van
+   "bestand openen" tot het model in beeld staat en alle hoeveelheden berekend zijn
+   (richtwaarde: onder 1 minuut).

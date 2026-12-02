@@ -160,12 +160,12 @@ Elk bouwelement: materiaal (IfcMaterial), type, verdieping en base quantities.
     sparingshoeveelheden** (sparingen apart getoond). Definitief per onderdeel in fase 4.
   - 21.08 "wapening/beton" is het vervolg van de betonvloer (21.07): eerst beton, daaronder de wapening.
   - Het aantal calculatieregels (233) kan nog veranderen naarmate we verder testen.
+- **Antwoorden Bastiaan op de vragen van fase 1** (via Jordi, 02-12-2026):
+  - Zijvlak kolom = rondom (omtrek × hoogte; testkolom 4,80 m²).
+  - Zijvlak vloer = de kant van de vloer (omtrek × dikte; testvloer 9,00 m²), plus de omtrek (36,00 m1).
+  - Na-isolatie (37.01) gaat per m²; formule en eenheid worden gecorrigeerd (`docs/template_correcties.md`).
 
 ## Open vragen voor Bastiaan
 
-1. Zijvlak van een kolom: omtrek × hoogte (testkolom 4,80 m²) of per zijde (1,20 m²)? (fase 1)
-2. Zijvlak van een vloer: de kant van de vloer (omtrek × dikte, testvloer 9,00 m²) of bij vloeren
-   geen zijvlak? (fase 1)
-3. Welk echt project gebruiken we voor de laadtijd en de steekproef? Lokaal aanleveren, niet via
-   GitHub. (fase 1)
-4. Na-isolatie (37.01): eenheid m1 (volgt de formule) of m2? (`docs/template_correcties.md`)
+1. Welk echt project gebruiken we voor de laadtijd (hoe lang het openen van een groot model duurt)
+   en de steekproef van 5 elementen? Lokaal aanleveren, niet via GitHub. (fase 1)
