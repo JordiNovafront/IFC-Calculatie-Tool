@@ -57,3 +57,16 @@ def test_tekening_heeft_juiste_maten():
     assert list(k["Betonwand"]["max"].round(3)) == [10.0, 0.3, 3.0]
     assert list(k["Betonkolom"]["min"].round(3)) == [4.8, 3.8, 0.0]
     assert list(k["Kalkzandsteenwand"]["max"].round(3)) == [7.0, 6.1, 2.7]
+
+
+def test_donker_thema_ook_via_data_theme(html):
+    assert ':root[data-theme="dark"]{--bg:#13171c' in html
+    assert ':root:not([data-theme="light"]){--bg:#13171c' in html
+
+
+def test_variant_voor_publicatie_zonder_skelet(tmp_path):
+    pad = maak_overzicht(tmp_path / "artifact.html", testresultaat="87 passed", volledig_document=False)
+    tekst = pad.read_text(encoding="utf-8")
+    assert tekst.startswith("<title>Fase 0 overzicht</title>")
+    assert "<!doctype" not in tekst.lower() and "<body" not in tekst
+    assert 'data-id="21.05"' in tekst

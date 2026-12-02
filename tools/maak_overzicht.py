@@ -171,12 +171,15 @@ def handberekening_rijen(verwacht: dict) -> list[tuple[str, str, str, str]]:
     ]
 
 
+DONKER = ("--bg:#13171c;--kaart:#1b2128;--tekst:#e6eaef;--zacht:#9aa6b4;--lijn:#2c343e;--accent:#6aa7ec;"
+          "--beton:#6f8297;--vloer:#3a4552;--kzs:#a87c4c;--sparing:#13171c;--waarsch:#f0a34a;"
+          "--waarsch-bg:#2e2416;--ok:#5cc386")
+
 CSS = """
 :root{--bg:#f6f7f9;--kaart:#fff;--tekst:#1c2430;--zacht:#5b6675;--lijn:#dfe3e8;--accent:#1f5fa8;
 --beton:#8fa3b8;--vloer:#d5dde6;--kzs:#d9a66b;--sparing:#fff;--waarsch:#b25b00;--waarsch-bg:#fff4e5;--ok:#1f7a3f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13171c;--kaart:#1b2128;--tekst:#e6eaef;
---zacht:#9aa6b4;--lijn:#2c343e;--accent:#6aa7ec;--beton:#6f8297;--vloer:#3a4552;--kzs:#a87c4c;--sparing:#13171c;
---waarsch:#f0a34a;--waarsch-bg:#2e2416;--ok:#5cc386}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){DONKER}}
+:root[data-theme="dark"]{DONKER}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tekst);
 font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{background:var(--kaart);border-bottom:1px solid var(--lijn);padding:20px 16px}
@@ -215,6 +218,8 @@ footer{color:var(--zacht);font-size:13px;text-align:center;padding:16px}
 input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
 """
 
+CSS = CSS.replace("DONKER", DONKER)
+
 JS = """
 (function(){
   var zoek=document.getElementById('zoek'),tab=document.getElementById('tab'),
@@ -239,7 +244,7 @@ JS = """
 """
 
 
-def maak_overzicht(uitvoer: Path, testresultaat: str | None = None) -> Path:
+def maak_overzicht(uitvoer: Path, testresultaat: str | None = None, volledig_document: bool = True) -> Path:
     verwacht = json.loads((ROOT / "tests" / "verwacht.json").read_text(encoding="utf-8"))
     tm = verwacht["testmodel"]
     k = kaders(ROOT / tm["bestanden"]["IFC4"])
@@ -281,11 +286,9 @@ def maak_overzicht(uitvoer: Path, testresultaat: str | None = None) -> Path:
     test_badge = (f'<span class="badge ok">Tests: {E(testresultaat)}</span>' if testresultaat and "failed" not in testresultaat
                   else f'<span class="badge wacht">Tests: {E(testresultaat or "niet gedraaid")}</span>')
 
-    pagina = f"""<!doctype html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fase 0 overzicht</title><style>{CSS}</style></head>
-<body>
-<header><div class="in">
+    voettekst = ("volledig lokaal, geen internetverbinding nodig" if volledig_document
+                 else "gepubliceerd als privé-pagina")
+    inhoud = f"""<header><div class="in">
 <h1>IFC-hoeveelhedentool · Fase 0 – controle</h1>
 <div class="sub">BMN De Klerk · controlemoment 0 voor Bastiaan (±30 min) · gegenereerd {datum}</div>
 <div class="badges"><span class="badge wacht">Status: wacht op akkoord</span>{test_badge}
@@ -349,11 +352,17 @@ Code = hoofdstuk.volgnummer binnen het tabblad.</p>
 
 <section id="vragen"><h2>Open vragen voor Bastiaan</h2><ol>{vragen}</ol></section>
 </main>
-<footer>Gegenereerd door <code>tools/maak_overzicht.py</code> · volledig lokaal, geen internetverbinding nodig ·
+<footer>Gegenereerd door <code>tools/maak_overzicht.py</code> · {voettekst} ·
 dit is nog niet de tool zelf (die volgt in fase 1)</footer>
 <script>{JS}</script>
-</body></html>
 """
+    kop = f"<title>Fase 0 overzicht</title><style>{CSS}</style>"
+    if volledig_document:
+        pagina = ('<!doctype html>\n<html lang="nl"><head><meta charset="utf-8">'
+                  '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+                  f"{kop}</head>\n<body>\n{inhoud}</body></html>\n")
+    else:  # voor publicatie als Artifact: claude.ai zet het html-skelet er zelf omheen
+        pagina = f"{kop}\n{inhoud}"
     uitvoer.parent.mkdir(parents=True, exist_ok=True)
     uitvoer.write_text(pagina, encoding="utf-8")
     return uitvoer
@@ -370,9 +379,12 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Maak de overzichtspagina van fase 0")
     p.add_argument("--uitvoer", type=Path, default=ROOT / "docs" / "fase0_overzicht.html")
     p.add_argument("--zonder-tests", action="store_true", help="tests niet draaien")
+    p.add_argument("--voor-publicatie", action="store_true",
+                   help="zonder html-skelet, voor publicatie als privé-Artifact op claude.ai")
     args = p.parse_args()
     uitslag = None if args.zonder_tests else draai_tests()
-    print(f"Geschreven: {maak_overzicht(args.uitvoer, uitslag)}  (tests: {uitslag or 'niet gedraaid'})")
+    pad = maak_overzicht(args.uitvoer, uitslag, volledig_document=not args.voor_publicatie)
+    print(f"Geschreven: {pad}  (tests: {uitslag or 'niet gedraaid'})")
 
 
 if __name__ == "__main__":

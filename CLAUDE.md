@@ -8,7 +8,7 @@ Volledig stappenplan: `docs/stappenplan.md` (origineel: `referentie/Stappenplan_
 
 | Fase | Inhoud | Status | Tag |
 |---|---|---|---|
-| 0 | Projectopzet, datamodel, testmodel, excel_mapping.yaml | **wacht op akkoord** (87 tests groen) | – |
+| 0 | Projectopzet, datamodel, testmodel, excel_mapping.yaml | **wacht op akkoord** (89 tests groen) | – |
 | 1 | IFC importeren, viewer, meten, importrapport | open | – |
 | 2 | Elementen koppelen aan STABU (koppeltabel, handmatig, bewaren) | open | – |
 | 3 | Hoeveelheden berekenen, overzicht, ingekleurd 3D | open | – |
@@ -140,6 +140,9 @@ Elk bouwelement: materiaal (IfcMaterial), type, verdieping en base quantities.
   geen calculatieregels op – voorlopig, ter bevestiging door Bastiaan.
 - Hoofdhoeveelheid van een regel = eerste uitkomstkolom met formule in de totaalregel; opgetelde
   invoerkolommen (bijv. 'aantal' bij kozijnen §30) komen als afgeleide hoeveelheid achteraan.
+- Uitzondering op "alles lokaal": de overzichtspagina fase 0 (testmodel, opbouw template, open vragen;
+  geen projectdata) staat als privé-Artifact op claude.ai, op verzoek van Jordi (02-12-2026). Maken met
+  `tools/maak_overzicht.py --voor-publicatie --uitvoer <pad>`. Echte projectdata nooit online zetten.
 - Template-check fase 0: geen macro's, afbeeldingen, grafieken of voorwaardelijke opmaak. openpyxl
   verliest bij opslaan wel de binaire printerinstellingen (`xl/printerSettings/*.bin`) – meenemen in fase 5.
 
