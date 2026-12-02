@@ -89,6 +89,7 @@ config/
 docs/
   stappenplan.md            het volledige stappenplan
   fase1_plan.md             plan fase 1 (wacht op akkoord)
+  template_correcties.md    voorstel correcties template (wacht op akkoord)
   testmodel_handberekening.md  handberekening van het testmodel voor Bastiaan
   excel_analyse.md          gegenereerd: uitgelezen calculatieregels + controles op het template
   fase0_overzicht.html      gegenereerd: offline overzichtspagina controlemoment 0 (dubbelklikken)
@@ -146,17 +147,25 @@ Elk bouwelement: materiaal (IfcMaterial), type, verdieping en base quantities.
   `tools/maak_overzicht.py --voor-publicatie --uitvoer <pad>`. Echte projectdata nooit online zetten.
 - Template-check fase 0: geen macro's, afbeeldingen, grafieken of voorwaardelijke opmaak. openpyxl
   verliest bij opslaan wel de binaire printerinstellingen (`xl/printerSettings/*.bin`) – meenemen in fase 5.
+- **Antwoorden Bastiaan op de vragen van fase 0** (via Jordi, 02-12-2026):
+  - Eén blok = één calculatieregel; beton en wapening zijn afgeleide hoeveelheden van dat blok.
+  - **Beton per element benoemen**: beton m³ komt bij de calculatieregel van het element (bijv. alle
+    betonvloeren van het project in de vloerregel). Er komt geen losse post "betonmortel".
+    De fase-3-waarden in `tests/verwacht.json` (betonmortel 29,03; netto bekisting) worden in het
+    plan van fase 3 herzien.
+  - De afwijkingen in het template zijn per ongeluk ontstaan en mogen naar eigen inzien worden
+    hersteld. Het origineel blijft onaangeroerd; het voorstel staat in `docs/template_correcties.md`.
+  - Het testmodel krijgt een eenvoudig kozijnprofiel in de raamsparing (fase 1, stap 1a0).
+  - Meetwijze verschilt per onderdeel. **Voorlopig overal bruto; netto = bruto − opgegeven
+    sparingshoeveelheden** (sparingen apart getoond). Definitief per onderdeel in fase 4.
+  - 21.08 "wapening/beton" is het vervolg van de betonvloer (21.07): eerst beton, daaronder de wapening.
+  - Het aantal calculatieregels (233) kan nog veranderen naarmate we verder testen.
 
 ## Open vragen voor Bastiaan
 
-1. Is één blok = één calculatieregel juist, met beton/wapening als afgeleide hoeveelheden van dat blok?
-2. In welke calculatieregel(s) hoort "betonmortel" (testmodel 29,03 m³)? Er is geen apart blok
-   "Betonmortel"; beton m³ staat als extra kolom bij o.a. PS-fundering, bekisting, i.h.w.g.-vloer,
-   kelderwanden. Betonnen kolommen (§23) alleen in stuks.
-3. Template-controles uit `docs/excel_analyse.md` (formules die afwijken binnen een blok,
-   totaalbereik, eenheden) – fout in template of bewust?
-4. Testmodel-opbouw (één verdieping, geen overlap, sparing zonder kozijn) akkoord?
-5. Standaard meetinstellingen (bruto/netto, sparingsdrempel, zijden, dagkanten, afronding) – fase 4.
-6. Regel 21.08 "wapening/beton" (§21 rij 109–117) heeft geen eigen titel; hoort bij
-   "Aanbrengen i.h.w.g betonvloer" (21.07)? Eigen calculatieregel of onderdeel van 21.07?
-7. Totaal van 233 calculatieregels – klopt dat met wat Bastiaan verwacht?
+1. Zijvlak van een kolom: omtrek × hoogte (testkolom 4,80 m²) of per zijde (1,20 m²)? (fase 1)
+2. Zijvlak van een vloer: de kant van de vloer (omtrek × dikte, testvloer 9,00 m²) of bij vloeren
+   geen zijvlak? (fase 1)
+3. Welk echt project gebruiken we voor de laadtijd en de steekproef? Lokaal aanleveren, niet via
+   GitHub. (fase 1)
+4. Na-isolatie (37.01): eenheid m1 (volgt de formule) of m2? (`docs/template_correcties.md`)
