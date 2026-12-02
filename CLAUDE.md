@@ -8,8 +8,8 @@ Volledig stappenplan: `docs/stappenplan.md` (origineel: `referentie/Stappenplan_
 
 | Fase | Inhoud | Status | Tag |
 |---|---|---|---|
-| 0 | Projectopzet, datamodel, testmodel, excel_mapping.yaml | **wacht op akkoord** (89 tests groen) | – |
-| 1 | IFC importeren, viewer, meten, importrapport | open | – |
+| 0 | Projectopzet, datamodel, testmodel, excel_mapping.yaml | akkoord (Jordi, 02-12-2026; 89 tests groen) | `fase-0-akkoord` |
+| 1 | IFC importeren, viewer, meten, importrapport | bezig (plan, wacht op akkoord) | – |
 | 2 | Elementen koppelen aan STABU (koppeltabel, handmatig, bewaren) | open | – |
 | 3 | Hoeveelheden berekenen, overzicht, ingekleurd 3D | open | – |
 | 4 | Meetinstellingen en aan/uitvinken, profiel "BMN standaard" | open | – |
