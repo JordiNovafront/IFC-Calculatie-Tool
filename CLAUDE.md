@@ -88,6 +88,7 @@ config/
   stabu_koppeling.xlsx      (fase 2) koppeltabel, beheer Bastiaan
 docs/
   stappenplan.md            het volledige stappenplan
+  fase1_plan.md             plan fase 1 (wacht op akkoord)
   testmodel_handberekening.md  handberekening van het testmodel voor Bastiaan
   excel_analyse.md          gegenereerd: uitgelezen calculatieregels + controles op het template
   fase0_overzicht.html      gegenereerd: offline overzichtspagina controlemoment 0 (dubbelklikken)

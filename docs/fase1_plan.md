@@ -1,0 +1,156 @@
+# Plan fase 1 – IFC importeren, bekijken en meten
+
+Status: **plan, wacht op akkoord van Jordi**. Er is nog geen code van fase 1 geschreven.
+
+Doel (uit het stappenplan): na fase 1 kun je een IFC-bestand openen, door het model draaien,
+elementen aanklikken en per element m² en m³ zien. Klopt het inlezen niet, dan klopt niets daarna.
+
+## 1. Opbouw
+
+```
+browser (localhost:8000)                         backend (Python, lokaal)
+┌──────────────────────────────┐   HTTP/JSON    ┌───────────────────────────────────┐
+│ Vite + TypeScript             │ ─────────────▶ │ FastAPI                           │
+│ That Open Engine (3D, meten)  │                │ ifc/inlezen.py   elementen, rapport│
+│ modelboom, paneel, rapport    │ ◀───────────── │ ifc/maten.py     rekenregels (NL)  │
+└──────────────────────────────┘                │ ifc/base_quantities.py vergelijking│
+                                                 └───────────────────────────────────┘
+```
+
+- **Backend rekent, frontend toont.** Alle m²/m³ komen uit IfcOpenShell 0.8.5 (backend). De viewer
+  gebruikt That Open Engine alleen om te tonen, te selecteren en vrij te meten.
+- Eén startcommando: de backend serveert ook de gebouwde frontend. Bastiaan opent `http://localhost:8000`.
+- **Alles lokaal**: web-ifc (WASM) en de fragments-worker worden meegebundeld, niet van een CDN
+  geladen. Een browsertest controleert dat er geen verzoeken buiten localhost zijn.
+- Het geüploade IFC wordt als kopie bewaard in `projecten/<naam>/` (staat in `.gitignore`). Het origineel
+  wordt nooit gewijzigd. SQLite komt pas in fase 2. In fase 1 worden de rekenresultaten alleen als
+  JSON-cache naast de kopie bewaard.
+
+Versies (gecontroleerd op npm, 02-12-2026) worden vastgezet:
+
+| Pakket | Versie |
+|---|---|
+| `@thatopen/components` | 3.6.0 |
+| `@thatopen/components-front` | 3.6.1 |
+| `@thatopen/fragments` | 3.6.1 |
+| `web-ifc` | 0.0.81 |
+| `three` | binnen de peer-eis `>=0.182` |
+| Vite | een versie van minstens twee weken oud (de nieuwste, 8.4.1, is van vandaag) |
+| `@playwright/test` | 1.63.0 (sluit aan op de voorgeïnstalleerde browser) |
+| Node | 22 |
+
+Vóór de frontendcode lees ik de That Open-documentatie en -broncode van 3.6 na: IfcLoader,
+FragmentsManager, Highlighter en Area/LengthMeasurement.
+
+## 2. Rekenregels per element (backend/app/ifc/maten.py)
+
+Elke rekenregel is een losse functie met een Nederlandse naam en een docstring in gewone taal.
+
+- **Bruto** = geometrie zonder sparingen (IfcOpenShell-instelling `disable-opening-subtractions`).
+- **Netto** = geometrie mét alle sparingen eraf. Een drempel voor kleine sparingen komt pas in fase 4.
+
+Maten worden gemeten langs de **eigen assen van het element**: wandlengte langs de wand, dikte
+dwars erop. Dat is niet hetzelfde als de assen van de wereld, zodat een schuin geplaatste wand
+dezelfde uitkomst geeft.
+
+| Functie | Betekenis |
+|---|---|
+| `volume_bruto`, `volume_netto` | m³ |
+| `zijvlak_bruto_1_zijde`, `zijvlak_netto_1_zijde` | grootste verticale vlak van een wand, één zijde |
+| `bovenvlak` | horizontaal vlak aan de bovenkant |
+| `totaal_oppervlak_bruto`, `totaal_oppervlak_netto` | alle buitenvlakken, netto inclusief dagkanten |
+| `lengte`, `hoogte`, `dikte` (`breedte` bij vloer/kolom) | m |
+
+Proef met IfcOpenShell 0.8.5 op het testmodel (nog geen fase-1-code, alleen een controle vooraf):
+de waarden hieronder komen er al uit. Eén aandachtspunt: de standaardfunctie voor het bovenvlak
+telt bij de netto betonwand ook de bovenkant van de borstwering in de sparing mee (3,30 in plaats
+van 3,00). Daarom komen er eigen rekenregels; zie open vraag c.
+
+## 3. Tests (eerst geschreven, daarna de code)
+
+### Verwachte waarden testmodel (komen in `tests/verwacht.json` → `fase_1`), tolerantie 1 %
+
+| Element | Volume bruto / netto | Zijvlak 1 zijde bruto / netto | Bovenvlak | Totaal opp. bruto / netto | L × H × D |
+|---|---|---|---|---|---|
+| Betonwand | 9,00 / 8,55 m³ | 30,00 / 28,50 m² | 3,00 m² | 67,80 / 66,30 m² | 10,00 × 3,00 × 0,30 |
+| Betonvloer | 20,00 / 20,00 | – (zie vraag b) | 80,00 | 169,00 / 169,00 | 10,00 × 8,00 × 0,25 |
+| Betonkolom | 0,48 / 0,48 | (zie vraag a) | 0,16 | 5,12 / 5,12 | 0,40 × 0,40 × 3,00 |
+| Kalkzandsteenwand | 1,35 / 1,35 | 13,50 / 13,50 | 0,50 | 28,54 / 28,54 | 5,00 × 2,70 × 0,10 |
+
+Controle netto totaal oppervlak betonwand: 67,80 − 2 × 1,50 (gat) + 1,50 (dagkanten) = 66,30.
+
+### Backend (pytest)
+
+1. **Inlezen**: IFC4 en IFC2x3 laden zonder fouten. Het resultaat is 4 elementen met de juiste klasse,
+   naam, type, materiaal en verdieping. De sparing is geen los element.
+2. **Maten**: de tabel hierboven, voor beide schema's.
+3. **Gedraaide wand**: een extra testbestand (`tests/testmodel/testmodel_gedraaid_ifc4.ifc`) met
+   dezelfde betonwand onder 30°. Verwacht: dezelfde waarden als de rechte wand. Het testmodel van
+   fase 0 blijft ongewijzigd.
+4. **Base quantities**: op het testmodel is de afwijking 0 %. Een tijdelijke kopie met een
+   aangepaste NetVolume (+5 %) toont 5,0 % afwijking. Ontbreken de base quantities, dan staat er
+   "niet in IFC" en volgt geen fout. De koppeling tussen IFC-namen en onze maten (NetVolume →
+   volume_netto, enz.) staat in `config/ifc_hoeveelheden.yaml`, niet in de code.
+5. **Importrapport**: telt per klasse (IfcWall 2, IfcSlab 1, IfcColumn 1). Op het testmodel zijn de
+   lijsten "zonder geometrie / materiaal / verdieping" leeg. Een tijdelijk "rommelmodel" heeft een
+   element zonder materiaal, één zonder verdieping en één zonder geometrie; elk staat in de juiste lijst.
+6. **3D-blok**: de som van wand, vloer en kolom netto is 29,03 m³ (sluit aan op fase 0).
+7. **API**:
+   - Upload van het testmodel; daarna levert `GET` op de betonwand 9,00 / 8,55.
+   - De hash van het origineel is na de upload ongewijzigd.
+   - Een niet-IFC-bestand geeft een Nederlandse foutmelding.
+
+### Frontend (Vitest voor losse rekenfuncties, Playwright voor de browser)
+
+8. `oppervlakPolygoon`: een rechthoek van 2 × 3 m geeft 6,00 m², ook in een schuin vlak.
+9. **Browsertest uit het stappenplan**: testmodel laden, betonwand aanklikken. Het paneel toont
+   **9,00 m³ bruto** en **8,55 m³ netto**.
+10. Modelboom: "00 Begane grond" bevat 4 elementen; zoeken op "kolom" laat 1 element over.
+11. Wand, vloer en kolom selecteren: het 3D-blok toont 29,03 m³.
+12. Het importrapport toont de aantallen per klasse.
+13. Tijdens het laden zijn er geen netwerkverzoeken buiten localhost.
+14. **Laadtijd van het echte projectmodel**: wordt gemeten en gemeld (richtwaarde onder 1 minuut).
+    De test wordt overgeslagen als er geen projectmodel is opgegeven (zie beslissing 2).
+
+## 4. Deelstappen (een commit per stap)
+
+| Stap | Inhoud |
+|---|---|
+| 1a | Inlezen + importrapport (backend) + tests 1 en 5 |
+| 1b | Rekenregels en base quantities + tests 2, 3, 4 en 6 |
+| 1c | API + test 7 |
+| 1d | Frontend: viewer, modelboom, eigenschappenpaneel (alle property sets) + tests 9 en 10 |
+| 1e | Meten: 2D-vlak (vlak aanklikken of polygoon), 3D-blok, lengtemaat + tests 8, 11 en 12 |
+| 1f | Offline-controle, laadtijd, startcommando, demo-instructie + tests 13 en 14 |
+| 1g | *(optioneel, zie beslissing 1)* Demo op GitHub Pages |
+
+Afsluiting: wat er gebouwd is, de testresultaten, open vragen voor Bastiaan en een demo-instructie
+voor controlemoment 1.
+
+## 5. Beslissingen voor Jordi
+
+1. **Demo op GitHub Pages?** GitHub Pages kan geen Python draaien, dus de echte tool (eigen IFC
+   uploaden en uitrekenen) kan daar niet staan. Wel mogelijk is een **demo met alleen het
+   testmodel**: viewer, modelboom, paneel en meten, met vooraf door de backend uitgerekende waarden.
+   Bastiaan kan daarmee online klikken; echte projecten gaan altijd via de lokale versie.
+   *Advies: ja, als stap 1g.*
+2. **Echte project-IFC's niet in de repo.** De repo is openbaar. Een projectmodel komt daarom in
+   `projecten/` (staat niet in git) of op een eigen pad. Test 14 leest dat pad uit de omgevingsvariabele
+   `IFC_PROJECTMODEL`. CLAUDE.md zegt nu nog "referentie/ … later project-IFC's"; dat pas ik aan.
+3. **Akkoord met de versies uit §1** (alles vastgezet, updaten alleen in overleg).
+
+## 6. Open vragen voor Bastiaan (fase 1)
+
+a. **Zijvlak kolom**: omtrek × hoogte (testkolom 4,80 m²) of per zijde (1,20 m²)?
+
+b. **Zijvlak vloer**: is dat de kant van de vloer (omtrek × dikte; testvloer 36 × 0,25 = 9,00 m²)
+   of tonen we bij vloeren geen zijvlak?
+
+c. **Bovenvlak wand met sparing**: alleen de bovenkant van de wand (3,00 m²)? Of telt de bovenkant
+   van de borstwering in de sparing mee (+0,30 m²)?
+
+d. **Netto in fase 1**: alle sparingen eraf, ongeacht de grootte? De drempel voor kleine sparingen
+   komt in fase 4.
+
+e. **Welk echt project** gebruiken we voor de laadtijd en de steekproef van 5 elementen? Het
+   IFC-bestand graag lokaal aanleveren, niet via GitHub.
