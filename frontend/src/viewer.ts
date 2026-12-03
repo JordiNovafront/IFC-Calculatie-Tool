@@ -4,7 +4,7 @@ import * as OBC from "@thatopen/components";
 import * as OBF from "@thatopen/components-front";
 import * as FRAGS from "@thatopen/fragments";
 import * as THREE from "three";
-import { oppervlakPolygoon, lengtePolylijn, type Punt } from "./opmaak";
+import { lengtePolylijn, oppervlakDriehoeken, oppervlakPolygoon, type Punt } from "./opmaak";
 
 export type Modus = "selecteren" | "vlak" | "polygoon" | "lengte";
 
@@ -13,20 +13,6 @@ export interface Meting { soort: "vlak" | "polygoon" | "lengte"; waarde: number;
 type Wereld = OBC.SimpleWorld<OBC.SimpleScene, OBC.OrthoPerspectiveCamera, OBF.RendererWith2D>;
 
 const punt = (v: THREE.Vector3): Punt => [v.x, v.y, v.z];
-
-/** Oppervlak van een driehoeksnet (som van de driehoeken). */
-export function oppervlakDriehoeken(punten: ArrayLike<number>, indices?: ArrayLike<number>): number {
-  const p = (i: number) => new THREE.Vector3(punten[3 * i], punten[3 * i + 1], punten[3 * i + 2]);
-  const n = indices ? indices.length : punten.length / 3;
-  const idx = (k: number) => (indices ? indices[k] : k);
-  let totaal = 0;
-  const ab = new THREE.Vector3(), ac = new THREE.Vector3();
-  for (let k = 0; k + 2 < n; k += 3) {
-    const a = p(idx(k)), b = p(idx(k + 1)), c = p(idx(k + 2));
-    totaal += ab.subVectors(b, a).cross(ac.subVectors(c, a)).length() / 2;
-  }
-  return totaal;
-}
 
 export class Viewer {
   readonly components = new OBC.Components();

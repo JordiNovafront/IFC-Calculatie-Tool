@@ -99,6 +99,38 @@ test("vlak meten: zijvlak van de betonwand aanklikken geeft 28,50 m² (met spari
   await expect(page.getByTestId("metingen")).toContainText("28,50 m²");
 });
 
+async function dubbelklikOpWand(page: Page, rel: [number, number, number]) {
+  const punt = await page.evaluate(
+    ([g, r]) => (window as any).__ifcTool.schermpuntVan(g, r),
+    [el.betonwand.global_id, rel] as const,
+  );
+  expect(punt, "punt niet in beeld").not.toBeNull();
+  const vak = await page.getByTestId("viewer").boundingBox();
+  await page.mouse.move(vak!.x + punt.x, vak!.y + punt.y);
+  await page.waitForTimeout(300);
+  await page.mouse.dblclick(vak!.x + punt.x, vak!.y + punt.y);
+  await page.waitForTimeout(300);
+}
+
+test("polygoon meten: de vier hoeken van de wand aanklikken (snappen naar hoekpunten) = 30,00 m²", async ({ page }) => {
+  await laadTestmodel(page);
+  await page.evaluate(() => (window as any).__ifcTool.kijkNaarVoorkant());
+  await page.getByRole("button", { name: "Polygoon meten" }).click();
+  // vlak dicht bij de hoeken van de voorkant klikken; de meting snapt naar de hoekpunten (wand 10,00 × 3,00 m)
+  for (const r of [[0.01, 0.02], [0.99, 0.02], [0.99, 0.98], [0.01, 0.98]] as const) await dubbelklikOpWand(page, [r[0], r[1], 1.0]);
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("metingen")).toContainText("30,00 m²");
+});
+
+test("lengte meten: twee punten op de wand, 8,00 m uit elkaar = 8,00 m1", async ({ page }) => {
+  await laadTestmodel(page);
+  await page.evaluate(() => (window as any).__ifcTool.kijkNaarVoorkant());
+  await page.getByRole("button", { name: "Lengte meten" }).click();
+  await dubbelklikOpWand(page, [0.1, 0.15, 1.0]);
+  await dubbelklikOpWand(page, [0.9, 0.15, 1.0]);
+  await expect(page.getByTestId("metingen")).toContainText("8,00 m1");
+});
+
 test("alles lokaal: geen verzoeken buiten deze computer", async ({ page }) => {
   const extern: string[] = [];
   page.on("request", (r) => {

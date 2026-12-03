@@ -50,3 +50,21 @@ export function lengtePolylijn(punten: Punt[]): number {
   }
   return totaal;
 }
+
+/**
+ * Oppervlak van een vlak dat uit driehoeken bestaat (m²): de som van de driehoeken.
+ * Zo telt een gat in het vlak (bijv. een sparing) vanzelf niet mee.
+ * `punten` = x,y,z achter elkaar; zonder `indices` vormen elke drie punten een driehoek.
+ */
+export function oppervlakDriehoeken(punten: ArrayLike<number>, indices?: ArrayLike<number>): number {
+  const n = indices ? indices.length : punten.length / 3;
+  const idx = (k: number) => (indices ? indices[k] : k);
+  let totaal = 0;
+  for (let k = 0; k + 2 < n; k += 3) {
+    const [a, b, c] = [idx(k), idx(k + 1), idx(k + 2)].map((i) => [punten[3 * i], punten[3 * i + 1], punten[3 * i + 2]]);
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    totaal += Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) / 2;
+  }
+  return totaal;
+}

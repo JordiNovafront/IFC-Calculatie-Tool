@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { eenheidTekst, getal, lengtePolylijn, oppervlakPolygoon } from "./opmaak";
+import { eenheidTekst, getal, lengtePolylijn, oppervlakDriehoeken, oppervlakPolygoon } from "./opmaak";
 
 describe("getal", () => {
   it("toont Nederlandse notatie met twee decimalen", () => {
@@ -45,5 +45,21 @@ describe("oppervlakPolygoon", () => {
 describe("lengtePolylijn", () => {
   it("telt de stukken op", () => {
     expect(lengtePolylijn([[0, 0, 0], [3, 0, 0], [3, 4, 0]])).toBeCloseTo(7, 9);
+  });
+});
+
+describe("oppervlakDriehoeken", () => {
+  it("wandvlak 10 × 3 m met een gat van 1,00 × 1,50 m geeft 28,50 m²", () => {
+    // buitenrand 0..10 × 0..3, gat x 4,5..5,5 en z 0,9..2,4; opgebouwd uit 4 rechthoeken rond het gat
+    const rechthoek = (x0: number, x1: number, z0: number, z1: number) =>
+      [x0, 0, z0, x1, 0, z0, x1, 0, z1, x0, 0, z0, x1, 0, z1, x0, 0, z1];
+    const p = [
+      ...rechthoek(0, 4.5, 0, 3), ...rechthoek(5.5, 10, 0, 3),
+      ...rechthoek(4.5, 5.5, 0, 0.9), ...rechthoek(4.5, 5.5, 2.4, 3),
+    ];
+    expect(oppervlakDriehoeken(p)).toBeCloseTo(28.5, 9);
+  });
+  it("met indices (gedeelde hoekpunten)", () => {
+    expect(oppervlakDriehoeken([0, 0, 0, 2, 0, 0, 2, 3, 0, 0, 3, 0], [0, 1, 2, 0, 2, 3])).toBeCloseTo(6, 9);
   });
 });
