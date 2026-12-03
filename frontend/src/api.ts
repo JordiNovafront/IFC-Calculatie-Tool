@@ -22,6 +22,26 @@ export interface ElementDetail {
 }
 export interface UploadAntwoord { model_id: string; bestandsnaam: string; rapport: Importrapport }
 
+/** Online demo (GitHub Pages): geen server, alleen het testmodel met vooraf berekende waarden. */
+export const DEMO = import.meta.env.MODE === "demo";
+export const DEMO_IFC = "demo/testmodel_ifc4.ifc";
+
+interface DemoData { upload: UploadAntwoord; elementen: BoomElement[]; details: Record<string, ElementDetail> }
+let demoData: Promise<DemoData> | null = null;
+function demo(): Promise<DemoData> {
+  demoData ??= fetch("demo/testmodel.json").then((r) => json<DemoData>(r));
+  return demoData;
+}
+
+/** 3D-blok: volumes van de gekozen elementen opgeteld (zelfde regel als de backend, som_3d_blok). */
+export function som3dBlok(maten: ElementMaten[]): { bruto: number; netto: number; aantal: number } {
+  return {
+    bruto: maten.reduce((t, m) => t + (m.waarden.volume_bruto ?? 0), 0),
+    netto: maten.reduce((t, m) => t + (m.waarden.volume_netto ?? m.waarden.volume_bruto ?? 0), 0),
+    aantal: maten.length,
+  };
+}
+
 async function json<T>(antwoord: Response): Promise<T> {
   if (!antwoord.ok) {
     let melding = `Fout ${antwoord.status}`;
@@ -32,20 +52,36 @@ async function json<T>(antwoord: Response): Promise<T> {
 }
 
 export async function upload(bestand: File): Promise<UploadAntwoord> {
+  if (DEMO) {
+    if (bestand.name !== "testmodel_ifc4.ifc") {
+      throw new Error("De online demo werkt alleen met het testmodel. Eigen IFC-bestanden openen kan in de lokale tool (start.bat).");
+    }
+    return (await demo()).upload;
+  }
   return json(await fetch(`api/modellen?bestandsnaam=${encodeURIComponent(bestand.name)}`, {
     method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: bestand,
   }));
 }
 
 export async function elementen(modelId: string): Promise<BoomElement[]> {
+  if (DEMO) return (await demo()).elementen;
   return json(await fetch(`api/modellen/${modelId}/elementen`));
 }
 
 export async function element(modelId: string, globalId: string): Promise<ElementDetail> {
+  if (DEMO) {
+    const d = (await demo()).details[globalId];
+    if (!d) throw new Error(`Element '${globalId}' niet gevonden in dit model.`);
+    return d;
+  }
   return json(await fetch(`api/modellen/${modelId}/elementen/${encodeURIComponent(globalId)}`));
 }
 
 export async function blok3d(modelId: string, globalIds: string[]): Promise<{ bruto: number; netto: number; aantal: number }> {
+  if (DEMO) {
+    const { details } = await demo();
+    return som3dBlok(globalIds.filter((g) => details[g]).map((g) => details[g].maten));
+  }
   return json(await fetch(`api/modellen/${modelId}/3d-blok`, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ global_ids: globalIds }),
   }));

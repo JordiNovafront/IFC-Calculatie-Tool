@@ -26,6 +26,8 @@ export class Viewer {
   onMeting: (m: Meting) => void = () => {};
   private model: FRAGS.FragmentsModel | null = null;
   private vlakMarkeringen = new THREE.Group();
+  /** Tijdens selecteren vanuit de modelboom: gebeurtenissen van de highlighter niet doorgeven. */
+  private stil = false;
 
   private constructor(readonly container: HTMLElement) {
     const worlds = this.components.get(OBC.Worlds);
@@ -72,8 +74,11 @@ export class Viewer {
     this.highlighter.multiple = "ctrlKey";
     this.highlighter.zoomToSelection = false;
     const sel = this.highlighter.events.select;
-    sel.onHighlight.add(async (map) => this.onSelectie(await fragments.modelIdMapToGuids(map)));
-    sel.onClear.add(() => this.onSelectie([]));
+    sel.onHighlight.add(async (map) => {
+      if (this.stil) return;
+      this.onSelectie(await fragments.modelIdMapToGuids(map));
+    });
+    sel.onClear.add(() => { if (!this.stil) this.onSelectie([]); });
 
     for (const m of [this.vlakken, this.lengtes]) {
       m.world = wereld;
@@ -187,9 +192,14 @@ export class Viewer {
   /** Selecteer elementen op GlobalId (vanuit de modelboom). */
   async selecteer(guids: string[], toevoegen = false) {
     const map = await this.fragments.guidsToModelIdMap(guids);
-    if (!toevoegen) await this.highlighter.clear("select");
-    if (Object.keys(map).length) await this.highlighter.highlightByID("select", map, !toevoegen, false);
-    await this.fragments.core.update(true);
+    this.stil = true;
+    try {
+      if (!toevoegen) await this.highlighter.clear("select");
+      if (Object.keys(map).length) await this.highlighter.highlightByID("select", map, !toevoegen, false);
+      await this.fragments.core.update(true);
+    } finally {
+      this.stil = false;
+    }
   }
 
   async geselecteerd(): Promise<string[]> {

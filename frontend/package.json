@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "e2e": "npm run build && playwright test --trace off"
+    "e2e": "npm run build && playwright test --trace off",
+    "build:demo": "tsc --noEmit && vite build --mode demo",
+    "e2e:demo": "npm run build:demo && playwright test --trace off -c playwright.demo.config.ts"
   },
   "dependencies": {
     "@thatopen/components": "3.6.0",

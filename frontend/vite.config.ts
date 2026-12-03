@@ -9,17 +9,32 @@ function kopieerWasm(): Plugin {
   return {
     name: "kopieer-web-ifc-wasm",
     buildStart() {
-      const doel = resolve(__dirname, "public", "wasm");
+      const doel = resolve(import.meta.dirname, "public", "wasm");
       mkdirSync(doel, { recursive: true });
-      for (const b of bestanden) copyFileSync(resolve(__dirname, "node_modules", "web-ifc", b), resolve(doel, b));
+      for (const b of bestanden) copyFileSync(resolve(import.meta.dirname, "node_modules", "web-ifc", b), resolve(doel, b));
     },
   };
 }
 
-export default defineConfig({
-  plugins: [kopieerWasm()],
+// Online demo (vite build --mode demo): het testmodel en de vooraf berekende waarden gaan mee in dist-demo/demo/.
+// Alleen het testmodel; echte projecten komen nooit online.
+function demoBestanden(): Plugin {
+  return {
+    name: "demo-bestanden",
+    apply: (_, env) => env.mode === "demo",
+    writeBundle(opties) {
+      const doel = resolve(opties.dir!, "demo");
+      mkdirSync(doel, { recursive: true });
+      copyFileSync(resolve(import.meta.dirname, "demo-data", "testmodel.json"), resolve(doel, "testmodel.json"));
+      copyFileSync(resolve(import.meta.dirname, "..", "tests", "testmodel", "testmodel_ifc4.ifc"), resolve(doel, "testmodel_ifc4.ifc"));
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => ({
+  plugins: [kopieerWasm(), demoBestanden()],
   base: "./",
   server: { proxy: { "/api": "http://127.0.0.1:8000" } },
-  build: { outDir: "dist", emptyOutDir: true, chunkSizeWarningLimit: 8000 },
+  build: { outDir: mode === "demo" ? "dist-demo" : "dist", emptyOutDir: true, chunkSizeWarningLimit: 8000 },
   test: { include: ["src/**/*.test.ts"] },
-});
+}));

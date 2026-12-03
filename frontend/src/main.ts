@@ -67,6 +67,17 @@ window.addEventListener("drop", (e) => {
   if (f) void openBestand(f);
 });
 
+// ---- Online demo: alleen het testmodel, zonder server ----
+if (api.DEMO) {
+  document.querySelectorAll<HTMLElement>("[data-demo]").forEach((e) => (e.hidden = false));
+  zetStatus('Online demo: klik op "Testmodel openen". Eigen IFC-bestanden alleen in de lokale tool.');
+  $("button[data-demo]").addEventListener("click", async () => {
+    zetStatus("Testmodel wordt opgehaald…");
+    const blob = await (await fetch(api.DEMO_IFC)).blob();
+    await openBestand(new File([blob], "testmodel_ifc4.ifc"));
+  });
+}
+
 // ---- Modelboom ----
 function indeling(): Indeling {
   return ($<HTMLInputElement>("input[name=indeling]:checked").value as Indeling) ?? "verdieping";
@@ -108,14 +119,17 @@ boomLijst.addEventListener("click", (e) => {
   if (!li) return;
   const guid = li.dataset.guid!;
   const ctrl = (e as MouseEvent).ctrlKey || (e as MouseEvent).metaKey;
-  const nieuw = ctrl
-    ? (selectie.includes(guid) ? selectie.filter((g) => g !== guid) : [...selectie, guid])
-    : [guid];
-  void (async () => {
+  // Klikken na elkaar afhandelen, zodat snel Ctrl+klikken geen elementen kwijtraakt.
+  boomWachtrij = boomWachtrij.then(async () => {
+    const nieuw = ctrl
+      ? (selectie.includes(guid) ? selectie.filter((g) => g !== guid) : [...selectie, guid])
+      : [guid];
+    selectie = nieuw;
     await viewer.selecteer(nieuw);
     await toonSelectie(nieuw);
-  })();
+  }).catch((fout) => zetStatus(`Selecteren mislukt: ${(fout as Error).message}`, "fout"));
 });
+let boomWachtrij: Promise<void> = Promise.resolve();
 
 // ---- Selectie: eigenschappen en 3D-blok ----
 async function toonSelectie(guids: string[]) {

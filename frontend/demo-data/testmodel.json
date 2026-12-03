@@ -1,0 +1,607 @@
+{
+ "details": {
+  "0ehALCh75R3u8YW7M7LDCr": {
+   "eigenschappen": {
+    "Qto_WallBaseQuantities": {
+     "GrossSideArea": 30.0,
+     "GrossVolume": 9.0,
+     "Height": 3000.0,
+     "Length": 10000.0,
+     "NetSideArea": 28.5,
+     "NetVolume": 8.55,
+     "Width": 300.0
+    }
+   },
+   "element": {
+    "global_id": "0ehALCh75R3u8YW7M7LDCr",
+    "ifc_klasse": "IfcWall",
+    "materiaal": "Beton C30/37",
+    "naam": "Betonwand",
+    "type_naam": "Betonwand 300",
+    "verdieping": "00 Begane grond"
+   },
+   "maten": {
+    "eenheden": {
+     "bovenvlak": "m2",
+     "dikte": "m",
+     "hoogte": "m",
+     "lengte": "m",
+     "totaal_oppervlak_bruto": "m2",
+     "totaal_oppervlak_netto": "m2",
+     "volume_bruto": "m3",
+     "volume_netto": "m3",
+     "zijvlak_bruto_per_zijde": "m2",
+     "zijvlak_netto_per_zijde": "m2"
+    },
+    "global_id": "0ehALCh75R3u8YW7M7LDCr",
+    "labels": {
+     "bovenvlak": "Bovenvlak bruto",
+     "dikte": "Dikte",
+     "hoogte": "Hoogte",
+     "lengte": "Lengte",
+     "totaal_oppervlak_bruto": "Totaal oppervlak bruto",
+     "totaal_oppervlak_netto": "Totaal oppervlak netto (incl. dagkanten)",
+     "volume_bruto": "Volume bruto",
+     "volume_netto": "Volume netto (bruto − sparingen)",
+     "zijvlak_bruto_per_zijde": "Zijvlak bruto, 1 zijde",
+     "zijvlak_netto_per_zijde": "Zijvlak netto, 1 zijde (bruto − sparingen)"
+    },
+    "soort": "wand",
+    "sparingen": [
+     {
+      "breedte": 1.0,
+      "dagkanten": 1.5,
+      "gevuld_met": "Houten kozijn",
+      "global_id": "1JLSG6jx5HyAW$Wlr72Aei",
+      "hoogte": 1.5,
+      "naam": "Raamsparing",
+      "oppervlak": 1.5,
+      "volume": 0.45
+     }
+    ],
+    "vergelijking": [
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 10.0,
+      "ifc_naam": "Length",
+      "ifc_waarde": 10.0,
+      "maat": "lengte"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 3.0,
+      "ifc_naam": "Height",
+      "ifc_waarde": 3.0,
+      "maat": "hoogte"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 0.3,
+      "ifc_naam": "Width",
+      "ifc_waarde": 0.3,
+      "maat": "dikte"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 9.0,
+      "ifc_naam": "GrossVolume",
+      "ifc_waarde": 9.0,
+      "maat": "volume_bruto"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 8.55,
+      "ifc_naam": "NetVolume",
+      "ifc_waarde": 8.55,
+      "maat": "volume_netto"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 30.0,
+      "ifc_naam": "GrossSideArea",
+      "ifc_waarde": 30.0,
+      "maat": "zijvlak_bruto_per_zijde"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 28.5,
+      "ifc_naam": "NetSideArea",
+      "ifc_waarde": 28.5,
+      "maat": "zijvlak_netto_per_zijde"
+     }
+    ],
+    "waarden": {
+     "bovenvlak": 3.0,
+     "dikte": 0.3,
+     "hoogte": 3.0,
+     "lengte": 10.0,
+     "totaal_oppervlak_bruto": 67.8,
+     "totaal_oppervlak_netto": 66.3,
+     "volume_bruto": 9.0,
+     "volume_netto": 8.55,
+     "zijvlak_bruto_per_zijde": 30.0,
+     "zijvlak_netto_per_zijde": 28.5
+    },
+    "waarschuwingen": []
+   }
+  },
+  "1VZbGgyobSH8NIIWOZwp82": {
+   "eigenschappen": {
+    "Qto_ColumnBaseQuantities": {
+     "CrossSectionArea": 0.16,
+     "GrossVolume": 0.48,
+     "Length": 3000.0,
+     "NetVolume": 0.48,
+     "OuterSurfaceArea": 4.8
+    }
+   },
+   "element": {
+    "global_id": "1VZbGgyobSH8NIIWOZwp82",
+    "ifc_klasse": "IfcColumn",
+    "materiaal": "Beton C30/37",
+    "naam": "Betonkolom",
+    "type_naam": "Betonkolom 400x400",
+    "verdieping": "00 Begane grond"
+   },
+   "maten": {
+    "eenheden": {
+     "bovenvlak": "m2",
+     "breedte": "m",
+     "hoogte": "m",
+     "lengte": "m",
+     "totaal_oppervlak_bruto": "m2",
+     "totaal_oppervlak_netto": "m2",
+     "volume_bruto": "m3",
+     "volume_netto": "m3",
+     "zijvlak_rondom": "m2"
+    },
+    "global_id": "1VZbGgyobSH8NIIWOZwp82",
+    "labels": {
+     "bovenvlak": "Bovenvlak bruto",
+     "breedte": "Breedte",
+     "hoogte": "Hoogte",
+     "lengte": "Lengte",
+     "totaal_oppervlak_bruto": "Totaal oppervlak bruto",
+     "totaal_oppervlak_netto": "Totaal oppervlak netto (incl. dagkanten)",
+     "volume_bruto": "Volume bruto",
+     "volume_netto": "Volume netto (bruto − sparingen)",
+     "zijvlak_rondom": "Zijvlak rondom"
+    },
+    "soort": "kolom",
+    "sparingen": [],
+    "vergelijking": [
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 3.0,
+      "ifc_naam": "Length",
+      "ifc_waarde": 3.0,
+      "maat": "hoogte"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 4.8,
+      "ifc_naam": "OuterSurfaceArea",
+      "ifc_waarde": 4.8,
+      "maat": "zijvlak_rondom"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 0.48,
+      "ifc_naam": "GrossVolume",
+      "ifc_waarde": 0.48,
+      "maat": "volume_bruto"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 0.48,
+      "ifc_naam": "NetVolume",
+      "ifc_waarde": 0.48,
+      "maat": "volume_netto"
+     }
+    ],
+    "waarden": {
+     "bovenvlak": 0.16,
+     "breedte": 0.4,
+     "hoogte": 3.0,
+     "lengte": 0.4,
+     "totaal_oppervlak_bruto": 5.12,
+     "totaal_oppervlak_netto": 5.12,
+     "volume_bruto": 0.48,
+     "volume_netto": 0.48,
+     "zijvlak_rondom": 4.8
+    },
+    "waarschuwingen": []
+   }
+  },
+  "2NpMdy14bPShgpj8u6Wzh$": {
+   "eigenschappen": {
+    "Qto_WallBaseQuantities": {
+     "GrossSideArea": 13.5,
+     "GrossVolume": 1.35,
+     "Height": 2700.0,
+     "Length": 5000.0,
+     "NetSideArea": 13.5,
+     "NetVolume": 1.35,
+     "Width": 100.0
+    }
+   },
+   "element": {
+    "global_id": "2NpMdy14bPShgpj8u6Wzh$",
+    "ifc_klasse": "IfcWall",
+    "materiaal": "Kalkzandsteen",
+    "naam": "Kalkzandsteenwand",
+    "type_naam": "Kalkzandsteenwand 100",
+    "verdieping": "00 Begane grond"
+   },
+   "maten": {
+    "eenheden": {
+     "bovenvlak": "m2",
+     "dikte": "m",
+     "hoogte": "m",
+     "lengte": "m",
+     "totaal_oppervlak_bruto": "m2",
+     "totaal_oppervlak_netto": "m2",
+     "volume_bruto": "m3",
+     "volume_netto": "m3",
+     "zijvlak_bruto_per_zijde": "m2",
+     "zijvlak_netto_per_zijde": "m2"
+    },
+    "global_id": "2NpMdy14bPShgpj8u6Wzh$",
+    "labels": {
+     "bovenvlak": "Bovenvlak bruto",
+     "dikte": "Dikte",
+     "hoogte": "Hoogte",
+     "lengte": "Lengte",
+     "totaal_oppervlak_bruto": "Totaal oppervlak bruto",
+     "totaal_oppervlak_netto": "Totaal oppervlak netto (incl. dagkanten)",
+     "volume_bruto": "Volume bruto",
+     "volume_netto": "Volume netto (bruto − sparingen)",
+     "zijvlak_bruto_per_zijde": "Zijvlak bruto, 1 zijde",
+     "zijvlak_netto_per_zijde": "Zijvlak netto, 1 zijde (bruto − sparingen)"
+    },
+    "soort": "wand",
+    "sparingen": [],
+    "vergelijking": [
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 5.0,
+      "ifc_naam": "Length",
+      "ifc_waarde": 5.0,
+      "maat": "lengte"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 2.7,
+      "ifc_naam": "Height",
+      "ifc_waarde": 2.7,
+      "maat": "hoogte"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 0.1,
+      "ifc_naam": "Width",
+      "ifc_waarde": 0.1,
+      "maat": "dikte"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 1.35,
+      "ifc_naam": "GrossVolume",
+      "ifc_waarde": 1.35,
+      "maat": "volume_bruto"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 1.35,
+      "ifc_naam": "NetVolume",
+      "ifc_waarde": 1.35,
+      "maat": "volume_netto"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 13.5,
+      "ifc_naam": "GrossSideArea",
+      "ifc_waarde": 13.5,
+      "maat": "zijvlak_bruto_per_zijde"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 13.5,
+      "ifc_naam": "NetSideArea",
+      "ifc_waarde": 13.5,
+      "maat": "zijvlak_netto_per_zijde"
+     }
+    ],
+    "waarden": {
+     "bovenvlak": 0.5,
+     "dikte": 0.1,
+     "hoogte": 2.7,
+     "lengte": 5.0,
+     "totaal_oppervlak_bruto": 28.54,
+     "totaal_oppervlak_netto": 28.54,
+     "volume_bruto": 1.35,
+     "volume_netto": 1.35,
+     "zijvlak_bruto_per_zijde": 13.5,
+     "zijvlak_netto_per_zijde": 13.5
+    },
+    "waarschuwingen": []
+   }
+  },
+  "2R3DE3rzbP68QC_SQx5BnI": {
+   "eigenschappen": {
+    "Qto_SlabBaseQuantities": {
+     "Depth": 250.0,
+     "GrossArea": 80.0,
+     "GrossVolume": 20.0,
+     "Length": 10000.0,
+     "NetArea": 80.0,
+     "NetVolume": 20.0,
+     "Width": 8000.0
+    }
+   },
+   "element": {
+    "global_id": "2R3DE3rzbP68QC_SQx5BnI",
+    "ifc_klasse": "IfcSlab",
+    "materiaal": "Beton C30/37",
+    "naam": "Betonvloer",
+    "type_naam": "Betonvloer 250",
+    "verdieping": "00 Begane grond"
+   },
+   "maten": {
+    "eenheden": {
+     "bovenvlak": "m2",
+     "bovenvlak_netto": "m2",
+     "breedte": "m",
+     "dikte": "m",
+     "lengte": "m",
+     "omtrek": "m1",
+     "totaal_oppervlak_bruto": "m2",
+     "totaal_oppervlak_netto": "m2",
+     "volume_bruto": "m3",
+     "volume_netto": "m3",
+     "zijvlak_rondom": "m2"
+    },
+    "global_id": "2R3DE3rzbP68QC_SQx5BnI",
+    "labels": {
+     "bovenvlak": "Bovenvlak bruto",
+     "bovenvlak_netto": "Bovenvlak netto (bruto − sparingen)",
+     "breedte": "Breedte",
+     "dikte": "Dikte",
+     "lengte": "Lengte",
+     "omtrek": "Omtrek",
+     "totaal_oppervlak_bruto": "Totaal oppervlak bruto",
+     "totaal_oppervlak_netto": "Totaal oppervlak netto (incl. dagkanten)",
+     "volume_bruto": "Volume bruto",
+     "volume_netto": "Volume netto (bruto − sparingen)",
+     "zijvlak_rondom": "Zijvlak rondom"
+    },
+    "soort": "vloer",
+    "sparingen": [],
+    "vergelijking": [
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 10.0,
+      "ifc_naam": "Length",
+      "ifc_waarde": 10.0,
+      "maat": "lengte"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 8.0,
+      "ifc_naam": "Width",
+      "ifc_waarde": 8.0,
+      "maat": "breedte"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 0.25,
+      "ifc_naam": "Depth",
+      "ifc_waarde": 0.25,
+      "maat": "dikte"
+     },
+     {
+      "afwijking_procent": null,
+      "eigen": 36.0,
+      "ifc_naam": null,
+      "ifc_waarde": null,
+      "maat": "omtrek"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 80.0,
+      "ifc_naam": "GrossArea",
+      "ifc_waarde": 80.0,
+      "maat": "bovenvlak"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 80.0,
+      "ifc_naam": "NetArea",
+      "ifc_waarde": 80.0,
+      "maat": "bovenvlak_netto"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 20.0,
+      "ifc_naam": "GrossVolume",
+      "ifc_waarde": 20.0,
+      "maat": "volume_bruto"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 20.0,
+      "ifc_naam": "NetVolume",
+      "ifc_waarde": 20.0,
+      "maat": "volume_netto"
+     }
+    ],
+    "waarden": {
+     "bovenvlak": 80.0,
+     "bovenvlak_netto": 80.0,
+     "breedte": 8.0,
+     "dikte": 0.25,
+     "lengte": 10.0,
+     "omtrek": 36.0,
+     "totaal_oppervlak_bruto": 169.0,
+     "totaal_oppervlak_netto": 169.0,
+     "volume_bruto": 20.0,
+     "volume_netto": 20.0,
+     "zijvlak_rondom": 9.0
+    },
+    "waarschuwingen": []
+   }
+  },
+  "3ygknnIQbUPOfvK7VbL1Gt": {
+   "eigenschappen": {
+    "Qto_WindowBaseQuantities": {
+     "Area": 1.5,
+     "Height": 1500.0,
+     "Perimeter": 5000.0,
+     "Width": 1000.0
+    }
+   },
+   "element": {
+    "global_id": "3ygknnIQbUPOfvK7VbL1Gt",
+    "ifc_klasse": "IfcWindow",
+    "materiaal": "Hout meranti",
+    "naam": "Houten kozijn",
+    "type_naam": "Houten kozijn 67x114",
+    "verdieping": "00 Begane grond"
+   },
+   "maten": {
+    "eenheden": {
+     "aantal": "st",
+     "breedte": "m",
+     "hoogte": "m",
+     "omtrek": "m1",
+     "oppervlak": "m2",
+     "volume_bruto": "m3"
+    },
+    "global_id": "3ygknnIQbUPOfvK7VbL1Gt",
+    "labels": {
+     "aantal": "Aantal",
+     "breedte": "Breedte",
+     "hoogte": "Hoogte",
+     "omtrek": "Omtrek",
+     "oppervlak": "Oppervlak buitenmaat",
+     "volume_bruto": "Volume bruto"
+    },
+    "soort": "kozijn",
+    "sparingen": [],
+    "vergelijking": [
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 1.0,
+      "ifc_naam": "Width",
+      "ifc_waarde": 1.0,
+      "maat": "breedte"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 1.5,
+      "ifc_naam": "Height",
+      "ifc_waarde": 1.5,
+      "maat": "hoogte"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 1.5,
+      "ifc_naam": "Area",
+      "ifc_waarde": 1.5,
+      "maat": "oppervlak"
+     },
+     {
+      "afwijking_procent": 0.0,
+      "eigen": 5.0,
+      "ifc_naam": "Perimeter",
+      "ifc_waarde": 5.0,
+      "maat": "omtrek"
+     }
+    ],
+    "waarden": {
+     "aantal": 1.0,
+     "breedte": 1.0,
+     "hoogte": 1.5,
+     "omtrek": 5.0,
+     "oppervlak": 1.5,
+     "volume_bruto": 0.036143016
+    },
+    "waarschuwingen": []
+   }
+  }
+ },
+ "elementen": [
+  {
+   "global_id": "1VZbGgyobSH8NIIWOZwp82",
+   "ifc_klasse": "IfcColumn",
+   "materiaal": "Beton C30/37",
+   "naam": "Betonkolom",
+   "soort": "kolom",
+   "type_naam": "Betonkolom 400x400",
+   "verdieping": "00 Begane grond"
+  },
+  {
+   "global_id": "2R3DE3rzbP68QC_SQx5BnI",
+   "ifc_klasse": "IfcSlab",
+   "materiaal": "Beton C30/37",
+   "naam": "Betonvloer",
+   "soort": "vloer",
+   "type_naam": "Betonvloer 250",
+   "verdieping": "00 Begane grond"
+  },
+  {
+   "global_id": "0ehALCh75R3u8YW7M7LDCr",
+   "ifc_klasse": "IfcWall",
+   "materiaal": "Beton C30/37",
+   "naam": "Betonwand",
+   "soort": "wand",
+   "type_naam": "Betonwand 300",
+   "verdieping": "00 Begane grond"
+  },
+  {
+   "global_id": "2NpMdy14bPShgpj8u6Wzh$",
+   "ifc_klasse": "IfcWall",
+   "materiaal": "Kalkzandsteen",
+   "naam": "Kalkzandsteenwand",
+   "soort": "wand",
+   "type_naam": "Kalkzandsteenwand 100",
+   "verdieping": "00 Begane grond"
+  },
+  {
+   "global_id": "3ygknnIQbUPOfvK7VbL1Gt",
+   "ifc_klasse": "IfcWindow",
+   "materiaal": "Hout meranti",
+   "naam": "Houten kozijn",
+   "soort": "kozijn",
+   "type_naam": "Houten kozijn 67x114",
+   "verdieping": "00 Begane grond"
+  }
+ ],
+ "upload": {
+  "bestandsnaam": "testmodel_ifc4.ifc",
+  "model_id": "demo",
+  "rapport": {
+   "aantal_elementen": 5,
+   "bestand": "testmodel_ifc4.ifc",
+   "lengte_eenheid": "mm",
+   "per_klasse": {
+    "IfcColumn": 1,
+    "IfcSlab": 1,
+    "IfcWall": 2,
+    "IfcWindow": 1
+   },
+   "schema_naam": "IFC4",
+   "verdiepingen": [
+    {
+     "aantal_elementen": 5,
+     "global_id": "1TNYDIlM9TkeDkYL0GLD$c",
+     "hoogte": 0.0,
+     "naam": "00 Begane grond"
+    }
+   ],
+   "zonder_geometrie": [],
+   "zonder_materiaal": [],
+   "zonder_verdieping": []
+  }
+ }
+}
