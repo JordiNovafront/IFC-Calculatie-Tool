@@ -117,9 +117,10 @@ def test_steekproef_staalconstructie(regels):
     assert r.hoeveelheden[0].verlies_procent == 10
 
 
-def test_steekproef_na_isolatie_zonder_eenheid(regels):
+def test_steekproef_na_isolatie_eenheid_via_correctie(regels):
+    """Template heeft geen eenheid; na correctie (Bastiaan: per m2) is het m2."""
     r = regels["37.01"]
-    assert r.eenheid is None
+    assert r.eenheid == "m2"
     assert any("eenheid" in w.lower() for w in r.waarschuwingen)
 
 

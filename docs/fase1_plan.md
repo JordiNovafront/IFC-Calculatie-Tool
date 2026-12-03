@@ -1,6 +1,6 @@
 # Plan fase 1 – IFC importeren, bekijken en meten
 
-Status: **plan, wacht op akkoord van Jordi**. Er is nog geen code van fase 1 geschreven.
+Status: **akkoord (Jordi, 03-12-2026)**, beslissingen 1 t/m 4: ja.
 
 Doel (uit het stappenplan): na fase 1 kun je een IFC-bestand openen, door het model draaien,
 elementen aanklikken en per element m² en m³ zien. Klopt het inlezen niet, dan klopt niets daarna.

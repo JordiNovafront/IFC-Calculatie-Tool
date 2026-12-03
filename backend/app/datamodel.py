@@ -62,6 +62,7 @@ class Calculatieregel(BaseModel):
     invoerkolommen: dict[str, str] = Field(default_factory=dict)  # kolom -> kopnaam, bijv. {"C": "lengte"}
     invoerrijen: list[int] = Field(default_factory=list)
     waarschuwingen: list[str] = Field(default_factory=list)  # opvallende zaken in het template
+    hoort_bij: Optional[str] = None  # id van de regel waar dit blok het vervolg van is (bijv. 21.08 -> 21.07)
 
     @property
     def eenheid(self) -> Optional[str]:

@@ -5,6 +5,9 @@ De INHOUD (titel, omschrijving, eenheid, verliespercentage) wordt uit de Excel z
 Komt een titelcel niet meer overeen met de YAML, dan is het template veranderd en stopt de lezer
 met een duidelijke foutmelding (MappingFout) in plaats van stilletjes verkeerde cellen te gebruiken.
 
+De `correcties` uit de YAML (zie backend/app/excel/correcties.py) worden alleen in het geheugen
+toegepast, zodat de lezer het template ziet zoals het na correctie hoort te zijn.
+
 De Excel wordt alleen gelezen, nooit opgeslagen.
 """
 from __future__ import annotations
@@ -15,6 +18,7 @@ import openpyxl
 import yaml
 
 from backend.app.datamodel import Calculatieregel, Hoeveelheidskolom
+from backend.app.excel.correcties import controleer_en_geef
 
 GELDIGE_EENHEDEN = {"m1", "m2", "m3", "st", "kg"}
 
@@ -57,10 +61,17 @@ def lees_calculatieregels(mapping_pad: Path | str, excel_pad: Path | str) -> lis
                                    if getattr(c, "coordinate", None) and c.value is not None}
             return bladen[tabblad].get(adres)
 
+        correcties = controleer_en_geef(mapping, cel)
+
+        def gecorrigeerd(tabblad: str, adres: str | None):
+            if adres is not None and (tabblad, adres) in correcties:
+                return correcties[(tabblad, adres)]
+            return cel(tabblad, adres)
+
         regels: list[Calculatieregel] = []
         for item in mapping["calculatieregels"]:
             rid, tabblad = item["id"], item["tabblad"]
-            titel = _tekst(cel(tabblad, item["titelcel"]))
+            titel = _tekst(gecorrigeerd(tabblad, item["titelcel"]))
             if titel != item["titel"]:
                 raise MappingFout(
                     f"Calculatieregel {rid}: cel {tabblad}!{item['titelcel']} bevat '{titel}', "
@@ -68,10 +79,10 @@ def lees_calculatieregels(mapping_pad: Path | str, excel_pad: Path | str) -> lis
 
             hoeveelheden = []
             for h in item["hoeveelheden"]:
-                if not str(cel(tabblad, h["totaalcel"]) or "").startswith("="):
+                if not str(gecorrigeerd(tabblad, h["totaalcel"]) or "").startswith("="):
                     raise MappingFout(f"Calculatieregel {rid}: totaalcel {tabblad}!{h['totaalcel']} bevat geen formule.")
-                eenheid = _tekst(cel(tabblad, h.get("eenheidcel")))
-                verlies = cel(tabblad, h.get("verliescel"))
+                eenheid = h.get("eenheid") or _tekst(gecorrigeerd(tabblad, h.get("eenheidcel")))
+                verlies = gecorrigeerd(tabblad, h.get("verliescel"))
                 hoeveelheden.append(Hoeveelheidskolom(
                     naam=h["naam"],
                     kolom=h["kolom"],
@@ -86,11 +97,12 @@ def lees_calculatieregels(mapping_pad: Path | str, excel_pad: Path | str) -> lis
                 hoofdstuk=str(item.get("hoofdstuk") or tabblad.lstrip("§").strip()),
                 tabblad=tabblad,
                 titel=titel,
-                omschrijving=_tekst(cel(tabblad, item.get("omschrijvingcel"))),
+                omschrijving=_tekst(gecorrigeerd(tabblad, item.get("omschrijvingcel"))),
                 hoeveelheden=hoeveelheden,
                 invoerkolommen={str(k): str(v) for k, v in (item.get("invoerkolommen") or {}).items()},
                 invoerrijen=list(item.get("invoerrijen") or []),
                 waarschuwingen=list(item.get("waarschuwingen") or []),
+                hoort_bij=item.get("hoort_bij"),
             ))
         return regels
     finally:

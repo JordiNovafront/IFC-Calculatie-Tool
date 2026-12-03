@@ -100,12 +100,12 @@
     }
   },
   "excel": {
-    "_uitleg": "Verwacht aantal calculatieregels (= blokken met een totaalformule) per tabblad in referentie/uittrekstaat_template.xlsx. Handmatig geteld; ter bevestiging door Bastiaan.",
+    "_uitleg": "Verwacht aantal calculatieregels (= blokken met een totaalformule) per tabblad in referentie/uittrekstaat_template.xlsx. Handmatig geteld (233); 234 na correctie: 22.29 Steigerwerk gesplitst in steiger (22.29) en schraagsteiger (22.30), akkoord Jordi 03-12-2026.",
     "template": "referentie/uittrekstaat_template.xlsx",
     "aantal_tabbladen": 32,
-    "aantal_calculatieregels": 233,
+    "aantal_calculatieregels": 234,
     "per_tabblad": {
-      "§12": 1, "§14": 1, "§15": 7, "§17": 2, "§20": 4, "§21": 22, "§22": 29, "§23": 12,
+      "§12": 1, "§14": 1, "§15": 7, "§17": 2, "§20": 4, "§21": 22, "§22": 30, "§23": 12,
       "§24": 3, "§25": 4, "§26": 1, "§30": 21, "§31": 6, "§32": 9, "§33": 6, "§34": 8,
       "§35": 8, "§36": 6, "§37": 1, "§38": 5, "§40": 18, "§41": 8, "§42": 3, "§43": 8,
       "§44": 8, "§45": 10, "§46": 11, "§48": 11

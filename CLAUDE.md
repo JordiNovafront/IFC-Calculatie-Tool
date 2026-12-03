@@ -9,7 +9,7 @@ Volledig stappenplan: `docs/stappenplan.md` (origineel: `referentie/Stappenplan_
 | Fase | Inhoud | Status | Tag |
 |---|---|---|---|
 | 0 | Projectopzet, datamodel, testmodel, excel_mapping.yaml | akkoord (Jordi, 02-12-2026; 89 tests groen) | `fase-0-akkoord` |
-| 1 | IFC importeren, viewer, meten, importrapport | bezig (plan, wacht op akkoord) | – |
+| 1 | IFC importeren, viewer, meten, importrapport | bezig (plan akkoord 03-12-2026) | – |
 | 2 | Elementen koppelen aan STABU (koppeltabel, handmatig, bewaren) | open | – |
 | 3 | Hoeveelheden berekenen, overzicht, ingekleurd 3D | open | – |
 | 4 | Meetinstellingen en aan/uitvinken, profiel "BMN standaard" | open | – |
@@ -83,18 +83,20 @@ leidend en wordt hij met de hand bijgehouden; opnieuw genereren overschrijft han
 backend/app/
   datamodel.py              Element, Calculatieregel, Koppeling, Meetinstellingen (pydantic)
   excel/calculatieregels.py leest calculatieregels uit de Excel via config/excel_mapping.yaml
+  excel/correcties.py       correcties op het template (in het geheugen en op de exportkopie)
 config/
   excel_mapping.yaml        opbouw van de uittrekstaat (tabbladen, rijen, kolommen, cellen)
   stabu_koppeling.xlsx      (fase 2) koppeltabel, beheer Bastiaan
 docs/
   stappenplan.md            het volledige stappenplan
-  fase1_plan.md             plan fase 1 (wacht op akkoord)
-  template_correcties.md    voorstel correcties template (wacht op akkoord)
+  fase1_plan.md             plan fase 1 (akkoord 03-12-2026)
+  template_correcties.md    correcties op het template (uitgevoerd)
   testmodel_handberekening.md  handberekening van het testmodel voor Bastiaan
   excel_analyse.md          gegenereerd: uitgelezen calculatieregels + controles op het template
   fase0_overzicht.html      gegenereerd: offline overzichtspagina controlemoment 0 (dubbelklikken)
 frontend/                   (fase 1) Vite + That Open Engine
-referentie/                 ALLEEN-LEZEN: template, stappenplan-PDF, later project-IFC's
+referentie/                 ALLEEN-LEZEN: template, stappenplan-PDF (géén project-IFC's: repo is openbaar)
+projecten/                  NIET IN GIT: echte project-IFC's en uploads (staat in .gitignore)
 tests/
   verwacht.json             verwachte waarden testmodel + verwacht aantal calculatieregels
   testmodel/                gegenereerde testmodellen (IFC4 + IFC2x3)
@@ -164,6 +166,15 @@ Elk bouwelement: materiaal (IfcMaterial), type, verdieping en base quantities.
   - Zijvlak kolom = rondom (omtrek × hoogte; testkolom 4,80 m²).
   - Zijvlak vloer = de kant van de vloer (omtrek × dikte; testvloer 9,00 m²), plus de omtrek (36,00 m1).
   - Na-isolatie (37.01) gaat per m²; formule en eenheid worden gecorrigeerd (`docs/template_correcties.md`).
+
+- **Plan fase 1 akkoord** (Jordi, 03-12-2026), met:
+  1. Demo op GitHub Pages met alleen het testmodel (stap 1g). Echte projecten alleen lokaal.
+  2. **Echte project-IFC's nooit in de repo** (de repo is openbaar). Ze staan in `projecten/` of op een
+     eigen pad; de laadtijdtest leest het pad uit `IFC_PROJECTMODEL` en draait op Jordi's eigen pc.
+     Project-IFC's ook niet aan Claude geven (cloudomgeving = externe dienst).
+  3. Versies vastgezet zoals in `docs/fase1_plan.md`.
+  4. Template-correcties uitgevoerd vóór fase 1 (`correcties:` in `config/excel_mapping.yaml`;
+     234 calculatieregels).
 
 ## Open vragen voor Bastiaan
 

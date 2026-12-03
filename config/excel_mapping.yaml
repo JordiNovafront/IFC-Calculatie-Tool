@@ -14,7 +14,12 @@
 #   invoerkolommen   kolom -> kopnaam van de invoervelden (maten, aantallen, kengetallen)
 #   hoeveelheden     uitkomsten van het blok; de eerste is de hoofdhoeveelheid
 #                    naam, kolom, eenheidcel, totaalcel, verliescel (optioneel)
-#   waarschuwingen   opvallende zaken in het template, ter beoordeling door Bastiaan
+#                    eenheid (optioneel): vaste eenheid als het template er geen heeft
+#   waarschuwingen   opvallende zaken in het template; "Gecorrigeerd: ..." = opgelost via 'correcties'
+#   hoort_bij        (optioneel) id van de regel waar dit blok het vervolg van is
+#
+# correcties (onderaan): fouten in het template, alleen toegepast in het geheugen en op de export-
+# kopie; het origineel blijft onaangeroerd. Zie docs/template_correcties.md.
 
 versie: 1
 standaard_template: referentie/uittrekstaat_template.xlsx
@@ -251,8 +256,8 @@ calculatieregels:
   - {naam: beton, kolom: M, eenheidcel: N60, totaalcel: M78, verliescel: M77}
   - {naam: tot. Wap., kolom: Q, eenheidcel: R60, totaalcel: Q78, verliescel: Q77}
   waarschuwingen:
-  - 'Kolom J: formules verschillen binnen het blok: J60 ''=I60*G60*D60'' / J61:J74 ''=G61*E61*D61''.'
-  - Invoerkolom P ('Wap.') wordt in geen enkele formule gebruikt.
+  - 'Gecorrigeerd: kolom J: formules verschillen binnen het blok: J60 ''=I60*G60*D60'' / J61:J74 ''=G61*E61*D61''.'
+  - 'Gecorrigeerd: invoerkolom P (''Wap.'') wordt in geen enkele formule gebruikt; tot. Wap. (Q) rekende met de lengte (G) i.p.v. het kengetal (P).'
 - id: '21.06'
   tabblad: §21
   titel: Aanbrengen opstorting
@@ -289,6 +294,7 @@ calculatieregels:
   - {naam: tot., kolom: G, eenheidcel: H110, totaalcel: G117, verliescel: G116}
   - {naam: beton, kolom: J, eenheidcel: K110, totaalcel: J117, verliescel: J116}
   - {naam: tot. Wap., kolom: N, eenheidcel: O110, totaalcel: N117, verliescel: N116}
+  hoort_bij: '21.07'
   waarschuwingen:
   - Geen titel boven de kopregel (rij 109); titel genomen uit A110.
 - id: '21.09'
@@ -403,8 +409,8 @@ calculatieregels:
   - {naam: beton, kolom: J, eenheidcel: K212, totaalcel: J217}
   - {naam: tot. Wap., kolom: N, eenheidcel: O212, totaalcel: N217}
   waarschuwingen:
-  - Totaalregel H217 noemt eenheid 'm1', invoerrijen 'm2'.
-  - Totaalformule G217 telt G203:G216, maar de invoerrijen van dit blok zijn G212:G215.
+  - 'Gecorrigeerd: totaalregel H217 noemt eenheid ''m1'', invoerrijen ''m2''.'
+  - 'Gecorrigeerd: totaalformule G217 telt G203:G216, maar de invoerrijen van dit blok zijn G212:G215.'
 - id: '21.19'
   tabblad: §21
   titel: Afwerken konusgaten
@@ -763,13 +769,24 @@ calculatieregels:
   titelcel: A291
   kopregel: 292
   omschrijvingcel: A293
-  invoerrijen: [293, 294, 295, 296, 298, 299, 300, 301]
+  invoerrijen: [293, 294, 295, 296]
   invoerkolommen: {A: Omschrijving, B: nr., C: lengte, D: hoogte, E: breedte, F: aantal}
   hoeveelheden:
-  - {naam: tot., kolom: G, totaalcel: G304}
+  - {naam: tot., kolom: G, eenheidcel: H304, totaalcel: G304}
   waarschuwingen:
-  - 'Kolom G: gemengde eenheden in de invoerrijen (m1, m2); totaal G304 telt ze op.'
-  - 'Kolom G: formules verschillen binnen het blok: G293:G296 ''=F293*D293*C293'' / G298:G301 ''=F298*C298''.'
+  - 'Gecorrigeerd: kolom G: gemengde eenheden (m1, m2); totaal G304 telde steiger en schraagsteiger op. Gesplitst in 22.29 en 22.30.'
+- id: '22.30'
+  tabblad: §22
+  titel: Schraagsteiger
+  titelcel: A298
+  kopregel: 292
+  omschrijvingcel: A298
+  invoerrijen: [298, 299, 300, 301]
+  invoerkolommen: {A: Omschrijving, B: nr., C: lengte, D: hoogte, E: breedte, F: aantal}
+  hoeveelheden:
+  - {naam: tot., kolom: G, eenheidcel: H302, totaalcel: G302}
+  waarschuwingen:
+  - 'Afgesplitst van 22.29 Steigerwerk; totaalregel 302 is een correctie (staat niet in het origineel).'
 - id: '23.01'
   tabblad: §23
   titel: PS-isolatievloer
@@ -1011,9 +1028,9 @@ calculatieregels:
   invoerkolommen: {A: Omschrijving, B: nr., C: lengte, D: hoogte, E: breedte, F: aantal}
   hoeveelheden:
   - {naam: tot., kolom: G, eenheidcel: H13, totaalcel: G18}
-  - {naam: aantal, kolom: F, totaalcel: F18}
+  - {naam: aantal, kolom: F, eenheid: st, totaalcel: F18}
   waarschuwingen:
-  - 'Kolom F (''aantal''): totaal F18 telt de invoer op; eenheid ontbreekt in het template.'
+  - 'Kolom F (''aantal''): totaal F18 telt de invoer op; eenheid ontbreekt in het template, vastgelegd als st.'
 - id: '30.03'
   tabblad: §30
   titel: Aluminium vliesgevels
@@ -1035,9 +1052,9 @@ calculatieregels:
   invoerkolommen: {A: Omschrijving, B: nr., C: lengte, D: hoogte, E: breedte, F: aantal}
   hoeveelheden:
   - {naam: tot., kolom: G, eenheidcel: H33, totaalcel: G38}
-  - {naam: aantal, kolom: F, totaalcel: F38}
+  - {naam: aantal, kolom: F, eenheid: st, totaalcel: F38}
   waarschuwingen:
-  - 'Kolom F (''aantal''): totaal F38 telt de invoer op; eenheid ontbreekt in het template.'
+  - 'Kolom F (''aantal''): totaal F38 telt de invoer op; eenheid ontbreekt in het template, vastgelegd als st.'
 - id: '30.05'
   tabblad: §30
   titel: Afhangen deuren in houten buitenkozijnen
@@ -1070,9 +1087,9 @@ calculatieregels:
   invoerkolommen: {A: Omschrijving, B: nr., C: lengte, D: hoogte, E: breedte, F: aantal}
   hoeveelheden:
   - {naam: tot., kolom: G, eenheidcel: H63, totaalcel: G68}
-  - {naam: aantal, kolom: F, totaalcel: F68}
+  - {naam: aantal, kolom: F, eenheid: st, totaalcel: F68}
   waarschuwingen:
-  - 'Kolom F (''aantal''): totaal F68 telt de invoer op; eenheid ontbreekt in het template.'
+  - 'Kolom F (''aantal''): totaal F68 telt de invoer op; eenheid ontbreekt in het template, vastgelegd als st.'
 - id: '30.08'
   tabblad: §30
   titel: Houten montage kozijn
@@ -1709,9 +1726,9 @@ calculatieregels:
   invoerrijen: [3, 4, 5, 6]
   invoerkolommen: {A: Omschrijving, B: nr., C: lengte, D: hoogte, E: breedte, F: aantal}
   hoeveelheden:
-  - {naam: tot., kolom: G, totaalcel: G8}
+  - {naam: tot., kolom: G, eenheidcel: H8, totaalcel: G8}
   waarschuwingen:
-  - 'Kolom G: eenheid ontbreekt in het template.'
+  - 'Gecorrigeerd: kolom G: eenheid ontbreekt in het template; formule was aantal x lengte (m1), na-isolatie gaat per m2.'
 - id: '38.01'
   tabblad: §38
   titel: Screens handbediend
@@ -2617,3 +2634,22 @@ calculatieregels:
   hoeveelheden:
   - {naam: tot., kolom: G, eenheidcel: H169, totaalcel: G174}
   waarschuwingen: []
+correcties:
+# Akkoord Jordi 03-12-2026 (Bastiaan: fouten per ongeluk, naar eigen inzien herstellen).
+- {tabblad: §21, cel: 'J61:J74', was: '=G{r}*E{r}*D{r}', wordt: '=I{r}*G{r}*D{r}',
+   reden: 'Bekisting m2 = zijden x lengte x hoogte, zoals J60; nu stond de betonformule erin.'}
+- {tabblad: §21, cel: 'Q60:Q74', was: '=M{r}*G{r}', wordt: '=M{r}*P{r}',
+   reden: 'Wapening kg = beton m3 x kengetal (kolom P Wap.), zoals bij de andere betonregels.'}
+- {tabblad: §21, cel: G217, was: '=SUM(G203:G216)', wordt: '=SUM(G212:G216)',
+   reden: 'Totaal kelderwanden telde ook rij 203-205 van de stalen strip (21.17) mee.'}
+- {tabblad: §21, cel: H217, was: m1, wordt: m2, reden: 'Eenheid totaal kelderwanden = m2, zoals de invoerrijen.'}
+- {tabblad: §22, cel: A302, was: null, wordt: Totaal schraagsteiger, reden: 'Eigen totaal voor schraagsteiger (22.30).'}
+- {tabblad: §22, cel: G302, was: null, wordt: '=SUM(G298:G301)', reden: 'Totaal schraagsteiger in m1.'}
+- {tabblad: §22, cel: H302, was: null, wordt: m1, reden: 'Eenheid schraagsteiger.'}
+- {tabblad: §22, cel: G304, was: '=SUM(G293:G303)', wordt: '=SUM(G293:G297)',
+   reden: 'Totaal steigerwerk alleen over de steiger (m2), niet meer opgeteld met schraagsteiger (m1).'}
+- {tabblad: §22, cel: H304, was: m2/m1, wordt: m2, reden: 'Eenheid steiger.'}
+- {tabblad: §37, cel: 'G3:G6', was: '=F{r}*C{r}', wordt: '=F{r}*D{r}*C{r}',
+   reden: 'Na-isolatie per m2 (Bastiaan): aantal x hoogte x lengte.'}
+- {tabblad: §37, cel: 'H3:H6', was: null, wordt: m2, reden: 'Eenheid na-isolatie.'}
+- {tabblad: §37, cel: H8, was: null, wordt: m2, reden: 'Eenheid na-isolatie.'}
