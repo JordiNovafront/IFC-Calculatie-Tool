@@ -12,6 +12,8 @@ Opbouw (zie CLAUDE.md en docs/testmodel_handberekening.md), lengte-eenheid mm:
   of tussenstijl, midden in de wanddikte (y = 0,093..0,207).
 Er is geen overlap tussen de elementen, zodat elk volume los na te rekenen is.
 
+Daarnaast testmodel_gedraaid_ifc4.ifc: hetzelfde model, 30 graden gedraaid om de oorsprong.
+
 Elk bouwelement krijgt materiaal (IfcMaterial), een type, de verdieping en base quantities.
 GlobalIds zijn vast (afgeleid van een vaste naam), zodat ze in tests/verwacht.json staan.
 """
@@ -54,12 +56,24 @@ VAST_TIJDSTIP = "2026-11-26T00:00:00+01:00"
 VAST_TIJDSTIP_UNIX = 1795647600  # zelfde moment, voor IfcOwnerHistory
 
 
-def maak_testmodel(schema: str) -> ifcopenshell.file:
-    """Bouw het testmodel. Reproduceerbaar: dezelfde invoer geeft byte-voor-byte hetzelfde bestand."""
+def draai_om_z(graden: float) -> np.ndarray:
+    """Rotatiematrix (4x4) om de verticale as, tegen de klok in."""
+    a = np.radians(graden)
+    m = np.eye(4)
+    m[:2, :2] = [[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]]
+    return m
+
+
+def maak_testmodel(schema: str, draaiing: float = 0.0) -> ifcopenshell.file:
+    """Bouw het testmodel. Reproduceerbaar: dezelfde invoer geeft byte-voor-byte hetzelfde bestand.
+
+    `draaiing` (graden) draait alle elementen om de oorsprong: alle maten blijven gelijk. Daarmee
+    testen we dat de tool langs de eigen assen van een element meet, niet langs de wereldassen.
+    """
     teller = itertools.count()
     hulp_guid = lambda: vaste_guid(f"{schema}/hulp/{next(teller)}")  # noqa: E731
     with mock.patch("ifcopenshell.guid.new", hulp_guid):
-        f = _bouw(schema)
+        f = _bouw(schema, draai_om_z(draaiing))
     f.header.file_name.time_stamp = VAST_TIJDSTIP
     for historie in f.by_type("IfcOwnerHistory"):
         historie.CreationDate = VAST_TIJDSTIP_UNIX
@@ -72,7 +86,7 @@ def maak_testmodel(schema: str) -> ifcopenshell.file:
     return f
 
 
-def _bouw(schema: str) -> ifcopenshell.file:
+def _bouw(schema: str, draai: np.ndarray) -> ifcopenshell.file:
     f = api.project.create_file(version=schema)
 
     # Eigenaar en applicatie (verplicht in IFC2x3 voor OwnerHistory).
@@ -123,7 +137,7 @@ def _bouw(schema: str) -> ifcopenshell.file:
             typ.ConstructionType, typ.OperationType = "WOOD", "SINGLE_PANEL"
             typ.ParameterTakesPrecedence, typ.Sizeable = False, False
         api.type.assign_type(f, related_objects=[el], relating_type=typ)
-        api.geometry.edit_object_placement(f, product=el, matrix=matrix)
+        api.geometry.edit_object_placement(f, product=el, matrix=draai @ matrix)
         api.geometry.assign_representation(f, product=el, representation=representatie)
         api.spatial.assign_container(f, products=[el], relating_structure=verdieping)
         api.material.assign_material(f, products=[el], type="IfcMaterial", material=materiaal)
@@ -158,7 +172,7 @@ def _bouw(schema: str) -> ifcopenshell.file:
                                      predefined_type="OPENING" if ifc4 else None)
     sparing.GlobalId = vaste_guid("raamsparing")
     sparing_rep = api.geometry.add_wall_representation(f, context=body, length=1.0, height=1.5, thickness=0.5)
-    api.geometry.edit_object_placement(f, product=sparing, matrix=plaatsing(x=4.5, y=-0.1, z=0.9))
+    api.geometry.edit_object_placement(f, product=sparing, matrix=draai @ plaatsing(x=4.5, y=-0.1, z=0.9))
     api.geometry.assign_representation(f, product=sparing, representation=sparing_rep)
     api.feature.add_feature(f, feature=sparing, element=wand)
 
@@ -214,9 +228,10 @@ def main() -> None:
     parser.add_argument("--uitvoer", type=Path, default=ROOT / "tests" / "testmodel")
     args = parser.parse_args()
     args.uitvoer.mkdir(parents=True, exist_ok=True)
-    for schema, bestand in (("IFC4", "testmodel_ifc4.ifc"), ("IFC2X3", "testmodel_ifc2x3.ifc")):
+    for schema, draaiing, bestand in (("IFC4", 0.0, "testmodel_ifc4.ifc"), ("IFC2X3", 0.0, "testmodel_ifc2x3.ifc"),
+                                      ("IFC4", 30.0, "testmodel_gedraaid_ifc4.ifc")):
         pad = args.uitvoer / bestand
-        maak_testmodel(schema).write(str(pad))
+        maak_testmodel(schema, draaiing).write(str(pad))
         print(f"Geschreven: {pad}")
 
 

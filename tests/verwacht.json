@@ -4,7 +4,8 @@
   "testmodel": {
     "bestanden": {
       "IFC4": "tests/testmodel/testmodel_ifc4.ifc",
-      "IFC2X3": "tests/testmodel/testmodel_ifc2x3.ifc"
+      "IFC2X3": "tests/testmodel/testmodel_ifc2x3.ifc",
+      "IFC4_GEDRAAID": "tests/testmodel/testmodel_gedraaid_ifc4.ifc"
     },
     "lengte_eenheid": "MILLIMETRE",
     "project": {"naam": "BMN testmodel", "global_id": "31z4_D4VfGdA8dzEpQZykw"},
@@ -26,6 +27,9 @@
         "volume_netto": 8.55,
         "zijvlak_bruto_per_zijde": 30.0,
         "zijvlak_netto_per_zijde": 28.5,
+        "bovenvlak": 3.0,
+        "totaal_oppervlak_bruto": 67.8,
+        "totaal_oppervlak_netto": 66.3,
         "sparingen": ["raamsparing"]
       },
       "betonvloer": {
@@ -41,6 +45,11 @@
         "volume_bruto": 20.0,
         "volume_netto": 20.0,
         "bovenvlak": 80.0,
+        "bovenvlak_netto": 80.0,
+        "zijvlak_rondom": 9.0,
+        "omtrek": 36.0,
+        "totaal_oppervlak_bruto": 169.0,
+        "totaal_oppervlak_netto": 169.0,
         "sparingen": []
       },
       "betonkolom": {
@@ -55,6 +64,10 @@
         "hoogte": 3.0,
         "volume_bruto": 0.48,
         "volume_netto": 0.48,
+        "zijvlak_rondom": 4.8,
+        "bovenvlak": 0.16,
+        "totaal_oppervlak_bruto": 5.12,
+        "totaal_oppervlak_netto": 5.12,
         "sparingen": []
       },
       "kalkzandsteenwand": {
@@ -71,6 +84,9 @@
         "volume_netto": 1.35,
         "zijvlak_bruto_per_zijde": 13.5,
         "zijvlak_netto_per_zijde": 13.5,
+        "bovenvlak": 0.5,
+        "totaal_oppervlak_bruto": 28.54,
+        "totaal_oppervlak_netto": 28.54,
         "sparingen": []
       },
       "houten_kozijn": {
@@ -104,8 +120,15 @@
         "hoogte": 1.5,
         "borstwering": 0.9,
         "oppervlak": 1.5,
-        "volume_in_wand": 0.45
+        "volume_in_wand": 0.45,
+        "dagkanten": 1.5,
+        "gevuld_met": "houten_kozijn"
       }
+    },
+    "fase_1": {
+      "_uitleg": "3D-blok: wand + vloer + kolom samen geselecteerd.",
+      "3d_blok_wand_vloer_kolom_bruto_m3": 29.48,
+      "3d_blok_wand_vloer_kolom_netto_m3": 29.03
     },
     "fase_3": {
       "betonmortel_netto_m3": 29.03,

@@ -1,0 +1,57 @@
+# ifc_hoeveelheden.yaml – welke maten de tool per soort element toont, en waar die in het IFC staan
+#
+# soorten:      IFC-klasse -> soort element. De eerste soort waarvan een klasse past, wint
+#               (subklassen tellen mee: IfcWallStandardCase is ook een IfcWall).
+#               Klassen die nergens staan, worden "overig".
+# base_quantities: per soort welke base quantity (IfcElementQuantity) bij onze maat hoort.
+#               Meerdere namen = de eerste die in het model staat wordt gebruikt.
+#               Lengtes, oppervlakken en volumes worden omgerekend naar m, m2, m3.
+#
+# Beslissingen Bastiaan (02-12-2026): voorlopig bruto; sparingen apart opgegeven;
+# zijvlak kolom = rondom; zijvlak vloer = de kant (plus omtrek in m1).
+
+versie: 1
+
+soorten:
+  wand: [IfcWall, IfcCurtainWall]
+  vloer: [IfcSlab, IfcRoof, IfcCovering, IfcRamp]
+  kolom: [IfcColumn, IfcPile]
+  balk: [IfcBeam, IfcMember, IfcFooting]
+  kozijn: [IfcWindow, IfcDoor]
+
+base_quantities:
+  wand:
+    lengte: [Length]
+    hoogte: [Height]
+    dikte: [Width]
+    volume_bruto: [GrossVolume]
+    volume_netto: [NetVolume]
+    zijvlak_bruto_per_zijde: [GrossSideArea]
+    zijvlak_netto_per_zijde: [NetSideArea]
+  vloer:
+    lengte: [Length]
+    breedte: [Width]
+    dikte: [Depth]
+    omtrek: [Perimeter]
+    bovenvlak: [GrossArea]
+    bovenvlak_netto: [NetArea]
+    volume_bruto: [GrossVolume]
+    volume_netto: [NetVolume]
+  kolom:
+    hoogte: [Length]
+    zijvlak_rondom: [OuterSurfaceArea]
+    volume_bruto: [GrossVolume]
+    volume_netto: [NetVolume]
+  balk:
+    lengte: [Length]
+    zijvlak_rondom: [OuterSurfaceArea]
+    volume_bruto: [GrossVolume]
+    volume_netto: [NetVolume]
+  kozijn:
+    breedte: [Width]
+    hoogte: [Height]
+    oppervlak: [Area]
+    omtrek: [Perimeter]
+  overig:
+    volume_bruto: [GrossVolume]
+    volume_netto: [NetVolume]
