@@ -9,7 +9,7 @@ Volledig stappenplan: `docs/stappenplan.md` (origineel: `referentie/Stappenplan_
 | Fase | Inhoud | Status | Tag |
 |---|---|---|---|
 | 0 | Projectopzet, datamodel, testmodel, excel_mapping.yaml | akkoord (Jordi, 02-12-2026; 89 tests groen) | `fase-0-akkoord` |
-| 1 | IFC importeren, viewer, meten, importrapport | bezig (plan akkoord 03-12-2026) | – |
+| 1 | IFC importeren, viewer, meten, importrapport | wacht op akkoord (03-12-2026; pytest 311, Vitest 15, Playwright 9+2 groen) | – |
 | 2 | Elementen koppelen aan STABU (koppeltabel, handmatig, bewaren) | open | – |
 | 3 | Hoeveelheden berekenen, overzicht, ingekleurd 3D | open | – |
 | 4 | Meetinstellingen en aan/uitvinken, profiel "BMN standaard" | open | – |
@@ -75,7 +75,12 @@ cd frontend && npm run dev                        # ontwikkelen met Vite (proxy 
 cd frontend && npm test                           # Vitest (rekenfuncties)
 cd frontend && npm run e2e                        # Playwright (bouwt eerst; eigen server op :8765, tijdelijke projectenmap)
 IFC_PROJECTMODEL=<pad> npm run e2e -- -g laadtijd # laadtijd echt project, alleen op Jordi's pc
+cd frontend && npm run e2e:demo                   # browsertests online demo (statisch, zonder backend)
+.venv/bin/python tools/maak_demo_data.py          # demodata testmodel opnieuw (na wijziging rekenregels)
 ```
+
+Online demo (GitHub Pages, alleen testmodel): `vite build --mode demo` → `frontend/dist-demo`, gepubliceerd door
+`.github/workflows/demo-pages.yml`. In demo-modus leest `src/api.ts` `demo/testmodel.json` i.p.v. de server.
 
 Frontend-aandachtspunten (That Open 3.6): `import "@thatopen/fragments/inline"` + `FragmentsManager.getWorker()`
 geeft een lokale worker; `IfcLoader.setup({autoSetWasm:false, wasm:{path:<eigen>/wasm/, absolute:true}})`,
@@ -115,7 +120,8 @@ docs/
 frontend/                   Vite + TypeScript + That Open Engine
   src/viewer.ts             3D-viewer, selectie, meten;  src/main.ts  pagina en panelen-logica
   src/paneel.ts             html van eigenschappen, 3D-blok, importrapport
-  src/opmaak.ts, modelboom.ts  losse functies (Vitest);  e2e/  Playwright-tests
+  src/opmaak.ts, modelboom.ts  losse functies (Vitest);  e2e/  Playwright-tests;  e2e-demo/  demo-tests
+  demo-data/testmodel.json  vooraf berekende waarden testmodel (gegenereerd, in git)
 start.sh / start.bat        tool starten
 referentie/                 ALLEEN-LEZEN: template, stappenplan-PDF (géén project-IFC's: repo is openbaar)
 projecten/                  NIET IN GIT: echte project-IFC's en uploads (staat in .gitignore)
@@ -126,6 +132,7 @@ tools/
   maak_testmodel.py         genereert het testmodel met IfcOpenShell
   genereer_excel_mapping.py eenmalige scan van het template → excel_mapping.yaml
   maak_overzicht.py         maakt docs/fase0_overzicht.html
+  maak_demo_data.py         vooraf berekende testmodelwaarden voor de online demo
 ```
 
 ## Datamodel (backend/app/datamodel.py)
@@ -203,3 +210,5 @@ Elk bouwelement: materiaal (IfcMaterial), type, verdieping en base quantities.
 
 1. Welk echt project gebruiken we voor de laadtijd (hoe lang het openen van een groot model duurt)
    en de steekproef van 5 elementen? Lokaal aanleveren, niet via GitHub. (fase 1)
+2. "Vlak meten" geeft het vlak zoals het in het model staat, dus mét aftrek van sparingen in dat vlak
+   (wand: 28,50 m² i.p.v. 30,00). Is dat gewenst, of liever bruto (buitenrand) met de sparing apart? (fase 1)

@@ -3,6 +3,15 @@
 Voor controlemoment 1 (Jordi en Bastiaan). Alles draait op de eigen computer; er gaat geen
 projectdata naar internet.
 
+## Online demo (alleen het testmodel)
+
+https://jordinovafront.github.io/IFC-Calculatie-Tool/ → knop **Testmodel openen**. Werkt zonder
+installatie, met vooraf door de backend berekende waarden (`frontend/demo-data/testmodel.json`).
+Eigen IFC-bestanden worden in de online demo geweigerd; die gaan alleen via de lokale tool.
+Bijwerken na een wijziging in de rekenregels: `.venv/bin/python tools/maak_demo_data.py` en committen
+(een test waarschuwt als de demodata verouderd is). Publiceren gaat vanzelf via
+`.github/workflows/demo-pages.yml` (GitHub → Settings → Pages → Source: **GitHub Actions**).
+
 ## Eenmalig installeren
 
 Nodig: [uv](https://docs.astral.sh/uv/) (Python) en [Node.js](https://nodejs.org/) 20 of nieuwer.
@@ -60,4 +69,5 @@ De test meldt `LAADTIJD: … s voor … elementen` (richtwaarde: onder 60 s).
 cd frontend && npm test               # rekenfuncties (Vitest)
 cd frontend && npx playwright install chromium   # eenmalig
 cd frontend && npm run e2e            # browsertests (bouwt eerst de webpagina)
+cd frontend && npm run e2e:demo       # browsertests van de online demo
 ```
