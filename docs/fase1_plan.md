@@ -33,9 +33,9 @@ Versies (gecontroleerd op npm, 02-12-2026) worden vastgezet:
 | `@thatopen/components` | 3.6.0 |
 | `@thatopen/components-front` | 3.6.1 |
 | `@thatopen/fragments` | 3.6.1 |
-| `web-ifc` | 0.0.81 |
-| `three` | binnen de peer-eis `>=0.182` |
-| Vite | een versie van minstens twee weken oud (de nieuwste, 8.4.1, is van vandaag) |
+| `web-ifc` | 0.0.79 *(uitgevoerd: 0.0.81 was nog geen twee weken oud)* |
+| `three` | 0.187.0 (binnen de peer-eis `>=0.182`) |
+| Vite | 8.3.8 (TypeScript 6.0.3, Vitest 5.1.0) |
 | `@playwright/test` | 1.63.0 (sluit aan op de voorgeïnstalleerde browser) |
 | Node | 22 |
 

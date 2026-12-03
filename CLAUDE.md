@@ -68,7 +68,19 @@ chmod a-w referentie/*.xlsx referentie/*.pdf        # optioneel: referentie/ sch
 .venv/bin/python tools/maak_testmodel.py          # testmodel IFC4 + IFC2x3 opnieuw genereren
 .venv/bin/python tools/genereer_excel_mapping.py  # excel_mapping.yaml opnieuw genereren uit het template
 .venv/bin/python tools/maak_overzicht.py          # docs/fase0_overzicht.html opnieuw maken
+./start.sh   (Windows: start.bat)                 # tool starten: bouwt zo nodig de webpagina, opent de browser
+.venv/bin/python -m backend.app.main --open       # alleen de server (POORT, IFC_PROJECTEN_MAP instelbaar)
+cd frontend && npm ci && npm run build            # webpagina bouwen (frontend/dist, door de server geleverd)
+cd frontend && npm run dev                        # ontwikkelen met Vite (proxy /api → :8000)
+cd frontend && npm test                           # Vitest (rekenfuncties)
+cd frontend && npm run e2e                        # Playwright (bouwt eerst; eigen server op :8765, tijdelijke projectenmap)
+IFC_PROJECTMODEL=<pad> npm run e2e -- -g laadtijd # laadtijd echt project, alleen op Jordi's pc
 ```
+
+Frontend-aandachtspunten (That Open 3.6): `import "@thatopen/fragments/inline"` + `FragmentsManager.getWorker()`
+geeft een lokale worker; `IfcLoader.setup({autoSetWasm:false, wasm:{path:<eigen>/wasm/, absolute:true}})`,
+anders haalt That Open bestanden van unpkg. `npm` heeft `legacy-peer-deps=true` nodig (`.npmrc`).
+"Vlak" van de raycast geeft alleen de buitenrand: vlak meten telt daarom zelf de driehoeken van het element.
 
 `tools/maak_overzicht.py` maakt `docs/fase0_overzicht.html`: losse, offline overzichtspagina voor het
 controlemoment van Bastiaan (draait ook de tests). Dit is niet de tool zelf.
@@ -84,22 +96,32 @@ backend/app/
   datamodel.py              Element, Calculatieregel, Koppeling, Meetinstellingen (pydantic)
   excel/calculatieregels.py leest calculatieregels uit de Excel via config/excel_mapping.yaml
   excel/correcties.py       correcties op het template (in het geheugen en op de exportkopie)
+  ifc/inlezen.py            IFC openen, elementen + importrapport
+  ifc/maten.py              rekenregels per element (maten, sparingen, base-quantity-controle, 3D-blok)
+  projecten.py              opslag van uploads in de projectenmap
+  main.py                   FastAPI-server (API + webpagina uit frontend/dist)
 config/
   excel_mapping.yaml        opbouw van de uittrekstaat (tabbladen, rijen, kolommen, cellen)
+  ifc_hoeveelheden.yaml     soorten (IFC-klassen) en koppeling base quantities → onze maten
   stabu_koppeling.xlsx      (fase 2) koppeltabel, beheer Bastiaan
 docs/
   stappenplan.md            het volledige stappenplan
   fase1_plan.md             plan fase 1 (akkoord 03-12-2026)
+  fase1_demo.md             installeren, starten en demo controlemoment 1
   template_correcties.md    correcties op het template (uitgevoerd)
   testmodel_handberekening.md  handberekening van het testmodel voor Bastiaan
   excel_analyse.md          gegenereerd: uitgelezen calculatieregels + controles op het template
   fase0_overzicht.html      gegenereerd: offline overzichtspagina controlemoment 0 (dubbelklikken)
-frontend/                   (fase 1) Vite + That Open Engine
+frontend/                   Vite + TypeScript + That Open Engine
+  src/viewer.ts             3D-viewer, selectie, meten;  src/main.ts  pagina en panelen-logica
+  src/paneel.ts             html van eigenschappen, 3D-blok, importrapport
+  src/opmaak.ts, modelboom.ts  losse functies (Vitest);  e2e/  Playwright-tests
+start.sh / start.bat        tool starten
 referentie/                 ALLEEN-LEZEN: template, stappenplan-PDF (géén project-IFC's: repo is openbaar)
 projecten/                  NIET IN GIT: echte project-IFC's en uploads (staat in .gitignore)
 tests/
   verwacht.json             verwachte waarden testmodel + verwacht aantal calculatieregels
-  testmodel/                gegenereerde testmodellen (IFC4 + IFC2x3)
+  testmodel/                gegenereerde testmodellen (IFC4, IFC2x3, IFC4 30° gedraaid)
 tools/
   maak_testmodel.py         genereert het testmodel met IfcOpenShell
   genereer_excel_mapping.py eenmalige scan van het template → excel_mapping.yaml

@@ -1,6 +1,7 @@
 """De webserver van de hoeveelhedentool (lokaal).
 
-Starten:  .venv/bin/python -m backend.app.main   en open http://localhost:8000
+Starten:  start.bat (Windows) of ./start.sh, of: .venv/bin/python -m backend.app.main [--open]
+          en open http://localhost:8000 (met --open gaat de browser vanzelf open)
 
 De server levert de API (/api/...) en, als die gebouwd is, de webpagina uit frontend/dist.
 Alles draait op de eigen computer; er gaat niets naar internet.
@@ -108,10 +109,19 @@ def maak_app() -> FastAPI:
 
 
 def main() -> None:
+    import sys
+    import threading
+    import webbrowser
+
     import uvicorn
 
     poort = int(os.environ.get("POORT", "8000"))
-    print(f"IFC-hoeveelhedentool draait op http://localhost:{poort}  (stoppen: Ctrl+C)")
+    adres = f"http://localhost:{poort}"
+    if not FRONTEND.is_dir():
+        print("Let op: de webpagina is nog niet gebouwd (cd frontend && npm ci && npm run build). Alleen de API draait.")
+    print(f"IFC-hoeveelhedentool draait op {adres}  (stoppen: Ctrl+C)")
+    if "--open" in sys.argv[1:]:
+        threading.Timer(1.5, webbrowser.open, args=[adres]).start()
     uvicorn.run(maak_app(), host="127.0.0.1", port=poort, log_level="warning")
 
 
