@@ -9,7 +9,7 @@
     "lengte_eenheid": "MILLIMETRE",
     "project": {"naam": "BMN testmodel", "global_id": "31z4_D4VfGdA8dzEpQZykw"},
     "verdieping": {"naam": "00 Begane grond", "global_id": "1TNYDIlM9TkeDkYL0GLD$c", "peil": 0.0},
-    "aantal_bouwelementen": 4,
+    "aantal_bouwelementen": 5,
     "aantal_sparingen": 1,
     "elementen": {
       "betonwand": {
@@ -71,6 +71,26 @@
         "volume_netto": 1.35,
         "zijvlak_bruto_per_zijde": 13.5,
         "zijvlak_netto_per_zijde": 13.5,
+        "sparingen": []
+      },
+      "houten_kozijn": {
+        "_uitleg": "Eenvoudig houten kozijn 67x114 mm rondom, zonder glas of tussenstijl, in de raamsparing (Bastiaan, 02-12-2026). Volume = houtvolume.",
+        "global_id": "3ygknnIQbUPOfvK7VbL1Gt",
+        "ifc_klasse": "IfcWindow",
+        "naam": "Houten kozijn",
+        "type_naam": "Houten kozijn 67x114",
+        "materiaal": "Hout meranti",
+        "verdieping": "00 Begane grond",
+        "in_sparing": "raamsparing",
+        "aantal": 1,
+        "breedte": 1.0,
+        "hoogte": 1.5,
+        "profiel_breedte": 0.067,
+        "profiel_diepte": 0.114,
+        "oppervlak": 1.5,
+        "omtrek": 5.0,
+        "volume_bruto": 0.036143016,
+        "volume_netto": 0.036143016,
         "sparingen": []
       }
     },

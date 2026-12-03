@@ -45,7 +45,7 @@ def test_lengte_eenheid_mm(model, verwacht):
     assert (lengte.Prefix, lengte.Name) == ("MILLI", "METRE")
 
 
-def test_vier_bouwelementen_en_een_sparing(model, verwacht):
+def test_bouwelementen_en_sparing(model, verwacht):
     _, f = model
     tm = verwacht["testmodel"]
     assert len(_bouwelementen(f)) == tm["aantal_bouwelementen"]
@@ -59,7 +59,10 @@ def test_een_verdieping(model, verwacht):
     assert verdiepingen[0].GlobalId == verwacht["testmodel"]["verdieping"]["global_id"]
 
 
-@pytest.mark.parametrize("sleutel", ["betonwand", "betonvloer", "betonkolom", "kalkzandsteenwand"])
+ALLE = ["betonwand", "betonvloer", "betonkolom", "kalkzandsteenwand", "houten_kozijn"]
+
+
+@pytest.mark.parametrize("sleutel", ALLE)
 def test_element_eigenschappen(model, verwacht, sleutel):
     _, f = model
     v = verwacht["testmodel"]["elementen"][sleutel]
@@ -108,6 +111,7 @@ BASE_QUANTITIES = {
                    "GrossArea": "bovenvlak", "NetArea": "bovenvlak",
                    "GrossVolume": "volume_bruto", "NetVolume": "volume_netto"},
     "betonkolom": {"Length": "hoogte", "GrossVolume": "volume_bruto", "NetVolume": "volume_netto"},
+    "houten_kozijn": {"Width": "breedte", "Height": "hoogte", "Area": "oppervlak", "Perimeter": "omtrek"},
 }
 
 
@@ -123,12 +127,12 @@ def test_base_quantities(model, verwacht, sleutel):
     for ifc_naam, verwacht_veld in BASE_QUANTITIES[sleutel].items():
         assert ifc_naam in gevonden, f"{sleutel}: base quantity {ifc_naam} ontbreekt"
         waarde = gevonden[ifc_naam]
-        if ifc_naam in ("Length", "Height", "Width", "Depth"):
+        if ifc_naam in ("Length", "Height", "Width", "Depth", "Perimeter"):
             waarde *= lengte_factor
         assert waarde == pytest.approx(v[verwacht_veld], rel=1e-6), ifc_naam
 
 
-@pytest.mark.parametrize("sleutel", ["betonwand", "betonvloer", "betonkolom", "kalkzandsteenwand"])
+@pytest.mark.parametrize("sleutel", ALLE)
 def test_zelfcontrole_geometrie_netto_volume(model, verwacht, sleutel):
     """De geometrie in het testmodel geeft het verwachte netto volume (sparing afgetrokken)."""
     _, f = model
@@ -138,3 +142,26 @@ def test_zelfcontrole_geometrie_netto_volume(model, verwacht, sleutel):
     volume = us.get_volume(shape.geometry)  # geom levert meters
     tol = verwacht["tolerantie_procent"] / 100
     assert volume == pytest.approx(v["volume_netto"], rel=tol)
+
+
+def test_kozijn_vult_de_raamsparing(model, verwacht):
+    """Het kozijn zit in de sparing (IfcRelFillsElement) en de wand blijft 8,55 m3 netto."""
+    _, f = model
+    tm = verwacht["testmodel"]
+    k = f.by_guid(tm["elementen"]["houten_kozijn"]["global_id"])
+    sparing = f.by_guid(tm["sparingen"]["raamsparing"]["global_id"])
+    assert ue.get_filled_void(k) == sparing
+    assert k.OverallWidth * uu.calculate_unit_scale(f) == pytest.approx(1.0)
+    assert k.OverallHeight * uu.calculate_unit_scale(f) == pytest.approx(1.5)
+
+
+def test_kozijn_ligt_in_de_sparing(model, verwacht):
+    """Het kozijn ligt binnen de sparing: x 4,50-5,50, z 0,90-2,40, binnen de wanddikte."""
+    _, f = model
+    k = f.by_guid(verwacht["testmodel"]["elementen"]["houten_kozijn"]["global_id"])
+    settings = ifcopenshell.geom.settings()
+    settings.set("use-world-coords", True)
+    shape = ifcopenshell.geom.create_shape(settings, k)
+    v = us.get_vertices(shape.geometry)
+    assert list(v.min(0).round(3)) == pytest.approx([4.5, 0.093, 0.9])
+    assert list(v.max(0).round(3)) == pytest.approx([5.5, 0.207, 2.4])

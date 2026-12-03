@@ -132,7 +132,8 @@ tools/
 Eén verdieping "00 Begane grond", lengte-eenheid mm, vaste GlobalIds (in `tests/verwacht.json`).
 Betonvloer 10×8×0,25 m (bovenkant = peil 0), betonwand 10×3×0,30 m óp de vloer langs de rand,
 raamsparing 1,00×1,50 m in de wand (borstwering 0,90 m), betonkolom 0,40×0,40×3,00 m vrij op de vloer,
-kalkzandsteenwand 5,00×2,70×0,10 m vrij op de vloer. Geen overlap tussen elementen.
+kalkzandsteenwand 5,00×2,70×0,10 m vrij op de vloer, houten kozijn (IfcWindow, 67×114 mm, buitenmaat
+1,00×1,50 m) in de raamsparing. Geen overlap tussen elementen.
 Elk bouwelement: materiaal (IfcMaterial), type, verdieping en base quantities.
 
 ## Beslissingen

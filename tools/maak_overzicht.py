@@ -95,6 +95,9 @@ def plattegrond(kaders_: dict, verwacht: dict) -> str:
     # sparing alleen tekenen binnen de wanddikte
     ks_wand = {"min": np.array([ks["min"][0], wand["min"][1], 0]), "max": np.array([ks["max"][0], wand["max"][1], 0])}
     stukken.append(f'<g data-guid="{sp["global_id"]}"><title>{E(sp["naam"])}</title>{rect(ks_wand, "sparing")}</g>')
+    kz = tm["elementen"]["houten_kozijn"]
+    stukken.append(f'<g data-guid="{kz["global_id"]}"><title>{E(kz["naam"])}</title>'
+                   f'{rect(kaders_[kz["global_id"]], "hout")}</g>')
 
     def label(x, y, tekst, anker="middle"):
         return (f'<text x="{m + x * s:.1f}" y="{m + (hoogte_y - y) * s:.1f}" text-anchor="{anker}" '
@@ -122,6 +125,8 @@ def aanzicht_wand(kaders_: dict, verwacht: dict) -> str:
     s, m = 56, 40
     w = kaders_[tm["elementen"]["betonwand"]["global_id"]]
     sp = kaders_[tm["sparingen"]["raamsparing"]["global_id"]]
+    kz = tm["elementen"]["houten_kozijn"]
+    kk, p = kaders_[kz["global_id"]], kz["profiel_breedte"]
     lengte, hoogte = w["max"][0] - w["min"][0], w["max"][2] - w["min"][2]
     b, h = lengte * s + 2 * m, hoogte * s + 2 * m
 
@@ -133,10 +138,16 @@ def aanzicht_wand(kaders_: dict, verwacht: dict) -> str:
         f'<rect x="{m}" y="{z(hoogte)}" width="{lengte * s}" height="{hoogte * s}" class="beton"/>'
         f'<rect x="{m + sp["min"][0] * s}" y="{z(sp["max"][2])}" width="{(sp["max"][0] - sp["min"][0]) * s}" '
         f'height="{(sp["max"][2] - sp["min"][2]) * s}" class="sparing"/>'
+        f'<g data-guid="{kz["global_id"]}"><title>{E(kz["naam"])}</title>'
+        f'<rect x="{m + kk["min"][0] * s:.1f}" y="{z(kk["max"][2]):.1f}" width="{(kk["max"][0] - kk["min"][0]) * s:.1f}" '
+        f'height="{(kk["max"][2] - kk["min"][2]) * s:.1f}" class="hout"/>'
+        f'<rect x="{m + (kk["min"][0] + p) * s:.1f}" y="{z(kk["max"][2] - p):.1f}" '
+        f'width="{(kk["max"][0] - kk["min"][0] - 2 * p) * s:.1f}" height="{(kk["max"][2] - kk["min"][2] - 2 * p) * s:.1f}" '
+        f'class="sparing"/></g>'
         f'<line x1="{m}" y1="{z(0)}" x2="{m + lengte * s}" y2="{z(0)}" class="peil"/>'
         f'<text x="{m - 6}" y="{z(0) + 4}" text-anchor="end" class="maattekst">±0</text>'
         f'<text x="{m + 5 * s}" y="{z(sp["max"][2]) - 8}" text-anchor="middle" class="label">'
-        f'raamsparing 1,00 × 1,50 m</text>'
+        f'raamsparing 1,00 × 1,50 m met houten kozijn 67 × 114</text>'
         f'<text x="{m + 5 * s}" y="{z(0.45)}" text-anchor="middle" class="maattekst">borstwering 0,90</text>'
         f'<line x1="{m}" y1="{h - 12}" x2="{m + lengte * s}" y2="{h - 12}" class="maat"/>'
         f'<text x="{m + 5 * s}" y="{h - 16}" text-anchor="middle" class="maattekst">10,00 m</text>'
@@ -152,6 +163,8 @@ def handberekening_rijen(verwacht: dict) -> list[tuple[str, str, str, str]]:
     sp = verwacht["testmodel"]["sparingen"]["raamsparing"]
     f3, f4 = verwacht["testmodel"]["fase_3"], verwacht["testmodel"]["fase_4"]
     w, v, k, z = el["betonwand"], el["betonvloer"], el["betonkolom"], el["kalkzandsteenwand"]
+    kz = el["houten_kozijn"]
+    binnen_b, binnen_h = kz["breedte"] - 2 * kz["profiel_breedte"], kz["hoogte"] - 2 * kz["profiel_breedte"]
     return [
         ("Betonwand volume bruto", f"{nl(w['lengte'])} × {nl(w['hoogte'])} × {nl(w['dikte'])}", nl(w["volume_bruto"]), "m³"),
         ("Raamsparing oppervlak", f"{nl(sp['breedte'])} × {nl(sp['hoogte'])}", nl(sp["oppervlak"]), "m²"),
@@ -163,6 +176,11 @@ def handberekening_rijen(verwacht: dict) -> list[tuple[str, str, str, str]]:
         ("Betonkolom volume", f"{nl(k['lengte'])} × {nl(k['breedte'])} × {nl(k['hoogte'])}", nl(k["volume_bruto"]), "m³"),
         ("Kalkzandsteenwand volume", f"{nl(z['lengte'])} × {nl(z['hoogte'])} × {nl(z['dikte'])}", nl(z["volume_bruto"]), "m³"),
         ("Kalkzandsteenwand zijvlak per zijde", f"{nl(z['lengte'])} × {nl(z['hoogte'])}", nl(z["zijvlak_bruto_per_zijde"]), "m²"),
+        ("Houten kozijn oppervlak buitenmaat", f"{nl(kz['breedte'])} × {nl(kz['hoogte'])}", nl(kz["oppervlak"]), "m²"),
+        ("Houten kozijn omtrek buitenmaat", f"2 × ({nl(kz['breedte'])} + {nl(kz['hoogte'])})", nl(kz["omtrek"]), "m1"),
+        ("Houten kozijn houtvolume (67 × 114)",
+         f"({nl(kz['oppervlak'])} − {nl(binnen_b, 3)} × {nl(binnen_h, 3)}) × {nl(kz['profiel_diepte'], 3)}",
+         nl(kz["volume_bruto"], 3), "m³"),
         ("Fase 3 · Betonmortel netto (wand + vloer + kolom)", f"{nl(w['volume_netto'])} + {nl(v['volume_netto'])} + {nl(k['volume_netto'])}", nl(f3["betonmortel_netto_m3"]), "m³"),
         ("Fase 3 · Bekisting betonwand 2 zijden netto (zonder dagkanten)", f"2 × {nl(w['zijvlak_netto_per_zijde'])}", nl(f3["bekisting_betonwand_2_zijden_netto_m2"]), "m²"),
         ("Fase 3 · Lijmwerk kalkzandsteen", f"{nl(z['lengte'])} × {nl(z['hoogte'])}", nl(f3["lijmwerk_kalkzandsteen_m2"]), "m²"),
@@ -172,12 +190,12 @@ def handberekening_rijen(verwacht: dict) -> list[tuple[str, str, str, str]]:
 
 
 DONKER = ("--bg:#13171c;--kaart:#1b2128;--tekst:#e6eaef;--zacht:#9aa6b4;--lijn:#2c343e;--accent:#6aa7ec;"
-          "--beton:#6f8297;--vloer:#3a4552;--kzs:#a87c4c;--sparing:#13171c;--waarsch:#f0a34a;"
+          "--beton:#6f8297;--vloer:#3a4552;--kzs:#a87c4c;--hout:#9b6b3d;--sparing:#13171c;--waarsch:#f0a34a;"
           "--waarsch-bg:#2e2416;--ok:#5cc386")
 
 CSS = """
 :root{--bg:#f6f7f9;--kaart:#fff;--tekst:#1c2430;--zacht:#5b6675;--lijn:#dfe3e8;--accent:#1f5fa8;
---beton:#8fa3b8;--vloer:#d5dde6;--kzs:#d9a66b;--sparing:#fff;--waarsch:#b25b00;--waarsch-bg:#fff4e5;--ok:#1f7a3f}
+--beton:#8fa3b8;--vloer:#d5dde6;--kzs:#d9a66b;--hout:#b07a45;--sparing:#fff;--waarsch:#b25b00;--waarsch-bg:#fff4e5;--ok:#1f7a3f}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){DONKER}}
 :root[data-theme="dark"]{DONKER}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tekst);
@@ -195,7 +213,7 @@ padding:18px;margin:16px 0}h2{font-size:18px;margin:0 0 4px}.uitleg{color:var(--
 .tekeningen{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:760px){.tekeningen{grid-template-columns:1fr}}
 figure{margin:0}figcaption{font-size:13px;color:var(--zacht);margin-top:4px}svg{width:100%;height:auto;display:block}
 svg .vloer{fill:var(--vloer);stroke:var(--zacht);stroke-width:1}svg .beton{fill:var(--beton);stroke:var(--tekst);stroke-width:1}
-svg .kzs{fill:var(--kzs);stroke:var(--tekst);stroke-width:1}svg .sparing{fill:var(--sparing);stroke:var(--tekst);
+svg .kzs{fill:var(--kzs);stroke:var(--tekst);stroke-width:1}svg .hout{fill:var(--hout);stroke:var(--tekst);stroke-width:1}svg .sparing{fill:var(--sparing);stroke:var(--tekst);
 stroke-dasharray:4 3}svg .label{font-size:12px;fill:var(--tekst)}svg .maattekst{font-size:11px;fill:var(--zacht)}
 svg .maat,svg .peil{stroke:var(--zacht);stroke-width:1}svg .peil{stroke-dasharray:6 4}
 svg g[data-guid]:hover rect{stroke:var(--accent);stroke-width:2.5}

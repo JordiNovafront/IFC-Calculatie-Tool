@@ -15,10 +15,12 @@ Eén verdieping **00 Begane grond** (peil 0,00). Lengte-eenheid in het model: mm
 | Raamsparing | IfcOpeningElement | – | – | in de betonwand, x 4,50–5,50, borstwering 0,90 m |
 | Betonkolom | IfcColumn | Betonkolom 400x400 | Beton C30/37 | vrij op de vloer, hart x 5,00 / y 4,00 |
 | Kalkzandsteenwand | IfcWall | Kalkzandsteenwand 100 | Kalkzandsteen | vrij op de vloer, x 2–7, y 6,00–6,10 |
+| Houten kozijn | IfcWindow | Houten kozijn 67x114 | Hout meranti | in de raamsparing, buitenmaat 1,00 × 1,50 m, midden in de wanddikte |
 
 Bewust **geen overlap** tussen elementen (de wand staat óp de vloer, niet erdoorheen), zodat elk
 getal los is na te rekenen. Overlap bij aansluitingen testen we apart in fase 3.
-De sparing is een lege opening zonder kozijn.
+In de sparing zit een eenvoudig houten kozijn: kozijnhout 67 × 114 mm rondom, zonder glas en zonder
+tussenstijl (toegevoegd op verzoek van Bastiaan, 03-12-2026). Het kozijn verandert niets aan de betonwand.
 
 ## Berekening
 
@@ -35,8 +37,16 @@ De sparing is een lege opening zonder kozijn.
 | Betonkolom volume | 0,40 × 0,40 × 3,00 | **0,48 m³** |
 | Kalkzandsteenwand volume | 5,00 × 2,70 × 0,10 | **1,35 m³** |
 | Kalkzandsteenwand zijvlak per zijde | 5,00 × 2,70 | **13,50 m²** |
+| Houten kozijn aantal | – | **1 st** |
+| Houten kozijn oppervlak buitenmaat | 1,00 × 1,50 | **1,50 m²** |
+| Houten kozijn omtrek buitenmaat | 2 × (1,00 + 1,50) | **5,00 m1** |
+| Houten kozijn houtvolume | (1,50 − 0,866 × 1,366) × 0,114 | 0,036 m³ |
 
 ## Totalen voor latere fases
+
+*Let op:* deze totalen zijn van fase 0. Bastiaan heeft intussen besloten: beton per element benoemen
+(geen losse post betonmortel) en voorlopig bruto rekenen met de sparingen apart. De waarden voor
+fase 3 en 4 worden in het plan van fase 3 herzien.
 
 | Fase | Post | Berekening | Uitkomst |
 |---|---|---|---|

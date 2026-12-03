@@ -8,6 +8,8 @@ Opbouw (zie CLAUDE.md en docs/testmodel_handberekening.md), lengte-eenheid mm:
 - Raamsparing 1,00 x 1,50 m in de betonwand, x = 4,50..5,50, borstwering 0,90 m.
 - Betonkolom 0,40 x 0,40 m, 3,00 m hoog, vrij op de vloer (midden op x = 5,00, y = 4,00).
 - Kalkzandsteenwand 5,00 m lang, 2,70 m hoog, 0,10 m dik, vrij op de vloer (x = 2..7, y = 6,00..6,10).
+- Houten kozijn in de raamsparing: buitenmaat 1,00 x 1,50 m, kozijnhout 67 x 114 mm rondom, zonder glas
+  of tussenstijl, midden in de wanddikte (y = 0,093..0,207).
 Er is geen overlap tussen de elementen, zodat elk volume los na te rekenen is.
 
 Elk bouwelement krijgt materiaal (IfcMaterial), een type, de verdieping en base quantities.
@@ -104,9 +106,10 @@ def _bouw(schema: str) -> ifcopenshell.file:
     ifc4 = schema != "IFC2X3"
     beton = api.material.add_material(f, name="Beton C30/37", category="concrete" if ifc4 else None)
     kzs = api.material.add_material(f, name="Kalkzandsteen", category="masonry" if ifc4 else None)
+    hout = api.material.add_material(f, name="Hout meranti", category="wood" if ifc4 else None)
 
     qto_naam = {"IfcWall": "Qto_WallBaseQuantities", "IfcSlab": "Qto_SlabBaseQuantities",
-                "IfcColumn": "Qto_ColumnBaseQuantities"}
+                "IfcColumn": "Qto_ColumnBaseQuantities", "IfcWindow": "Qto_WindowBaseQuantities"}
 
     def bouwelement(sleutel, klasse, naam, type_klasse, type_naam, materiaal, representatie, matrix,
                     hoeveelheden, predefined_type=None):
@@ -116,6 +119,9 @@ def _bouw(schema: str) -> ifcopenshell.file:
         el.GlobalId = vaste_guid(sleutel)
         type_predefined = predefined_type if ifc4 else {"IfcWallType": "STANDARD"}.get(type_klasse, predefined_type)
         typ = api.root.create_entity(f, ifc_class=type_klasse, name=type_naam, predefined_type=type_predefined)
+        if type_klasse == "IfcWindowStyle":  # IFC2x3: verplichte attributen
+            typ.ConstructionType, typ.OperationType = "WOOD", "SINGLE_PANEL"
+            typ.ParameterTakesPrecedence, typ.Sizeable = False, False
         api.type.assign_type(f, related_objects=[el], relating_type=typ)
         api.geometry.edit_object_placement(f, product=el, matrix=matrix)
         api.geometry.assign_representation(f, product=el, representation=representatie)
@@ -155,6 +161,30 @@ def _bouw(schema: str) -> ifcopenshell.file:
     api.geometry.edit_object_placement(f, product=sparing, matrix=plaatsing(x=4.5, y=-0.1, z=0.9))
     api.geometry.assign_representation(f, product=sparing, representation=sparing_rep)
     api.feature.add_feature(f, feature=sparing, element=wand)
+
+    # Houten kozijn in de raamsparing: hol rechthoekig profiel 1000 x 1500 mm, hout 67 mm breed,
+    # 114 mm diep geëxtrudeerd dwars door de wand. De plaatsing draait het profiel rechtop:
+    # lokale x = wereld-x, lokale y = omhoog, extrusie (lokale z) = wereld -y.
+    kozijn_profiel = f.create_entity(
+        "IfcRectangleHollowProfileDef", ProfileType="AREA", ProfileName="Kozijn 67x114",
+        Position=f.create_entity("IfcAxis2Placement2D", Location=f.create_entity(
+            "IfcCartesianPoint", Coordinates=(0.0, 0.0))),
+        XDim=1.0 * mm, YDim=1.5 * mm, WallThickness=0.067 * mm)
+    kozijn_rep = api.geometry.add_profile_representation(f, context=body, profile=kozijn_profiel, depth=0.114)
+    kozijn_matrix = plaatsing(x=5.0, y=0.207, z=1.65)
+    kozijn_matrix[:3, :3] = np.array([[1.0, 0.0, 0.0], [0.0, 0.0, -1.0], [0.0, 1.0, 0.0]])
+    kozijn = bouwelement(
+        "houten_kozijn", "IfcWindow", "Houten kozijn", "IfcWindowType" if ifc4 else "IfcWindowStyle",
+        "Houten kozijn 67x114", hout, kozijn_rep, kozijn_matrix,
+        {"Width": 1.0 * mm, "Height": 1.5 * mm, "Area": 1.5, "Perimeter": 5.0 * mm},
+        predefined_type="WINDOW" if ifc4 else None)
+    kozijn.OverallWidth, kozijn.OverallHeight = 1.0 * mm, 1.5 * mm
+    if ifc4:
+        kozijn.PartitioningType = None
+    api.feature.add_filling(f, opening=sparing, element=kozijn)
+    if not ifc4:  # add_filling vult in IFC2x3 geen (verplichte) OwnerHistory in
+        vulling = kozijn.FillsVoids[0]
+        vulling.OwnerHistory = vulling.OwnerHistory or sparing.OwnerHistory
 
     # Betonkolom 0,40 x 0,40 m, 3,00 m hoog (profiel in projecteenheid mm, hart op de plaatsing).
     # Position is verplicht in IFC2x3 (optioneel in IFC4); altijd invullen.

@@ -1,7 +1,7 @@
 """verwacht.json is volledig en rekenkundig consistent (de handberekening klopt met zichzelf)."""
 import pytest
 
-ELEMENTEN = ["betonwand", "betonvloer", "betonkolom", "kalkzandsteenwand"]
+ELEMENTEN = ["betonwand", "betonvloer", "betonkolom", "kalkzandsteenwand", "houten_kozijn"]
 
 
 def test_alle_elementen_aanwezig(verwacht):
@@ -28,6 +28,16 @@ def test_bruto_volumes_uit_maten(verwacht):
     assert v["lengte"] * v["breedte"] == pytest.approx(v["bovenvlak"])
     k = el["betonkolom"]
     assert k["lengte"] * k["breedte"] * k["hoogte"] == pytest.approx(k["volume_bruto"])
+
+
+def test_kozijn_uit_maten(verwacht):
+    k = verwacht["testmodel"]["elementen"]["houten_kozijn"]
+    b, h, p, d = k["breedte"], k["hoogte"], k["profiel_breedte"], k["profiel_diepte"]
+    assert b * h == pytest.approx(k["oppervlak"])
+    assert 2 * (b + h) == pytest.approx(k["omtrek"])
+    assert (b * h - (b - 2 * p) * (h - 2 * p)) * d == pytest.approx(k["volume_bruto"])
+    sp = verwacht["testmodel"]["sparingen"][k["in_sparing"]]
+    assert (sp["breedte"], sp["hoogte"]) == (b, h)  # kozijn vult de sparing precies
 
 
 def test_netto_is_bruto_min_sparing(verwacht):
