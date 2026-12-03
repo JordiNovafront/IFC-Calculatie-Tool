@@ -5,7 +5,7 @@ name: Demo op GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["frontend/**", "tests/testmodel/**", ".github/workflows/demo-pages.yml"]
+    paths: ["frontend/**", "tests/testmodel/**", "docs/fase0_overzicht.html", ".github/workflows/demo-pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -36,6 +36,11 @@ jobs:
       - name: Demo bouwen
         working-directory: frontend
         run: npm run build:demo
+      - name: Overzichtspagina fase 0 meenemen (bestaande links blijven werken)
+        run: |
+          mkdir -p frontend/dist-demo/docs
+          cp docs/fase0_overzicht.html frontend/dist-demo/docs/fase0_overzicht.html
+          cp docs/fase0_overzicht.html frontend/dist-demo/fase0_overzicht.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
