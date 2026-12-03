@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IFC-hoeveelheden BMN</title>
+  <link rel="stylesheet" href="./src/stijl.css">
+</head>
+<body>
+  <header class="balk">
+    <div class="titel"><strong>IFC-hoeveelhedentool</strong><span class="sub">BMN De Klerk · fase 1</span></div>
+    <div class="acties">
+      <label class="knop primair">IFC openen<input type="file" accept=".ifc" hidden></label>
+      <div class="meetknoppen" role="group" aria-label="Gereedschap">
+        <button type="button" data-modus="selecteren" class="knop actief" aria-pressed="true">Selecteren</button>
+        <button type="button" data-modus="vlak" class="knop" aria-pressed="false">Vlak meten</button>
+        <button type="button" data-modus="polygoon" class="knop" aria-pressed="false">Polygoon meten</button>
+        <button type="button" data-modus="lengte" class="knop" aria-pressed="false">Lengte meten</button>
+      </div>
+    </div>
+    <div class="status" data-testid="status" aria-live="polite">Nog geen model geopend. Sleep een IFC-bestand hierheen of klik op "IFC openen".</div>
+  </header>
+
+  <main class="indeling">
+    <aside class="links">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="boom">Modelboom</button>
+        <button role="tab" aria-selected="false" data-tab="rapport">Importrapport</button>
+      </div>
+      <section data-paneel="boom" data-testid="modelboom" class="paneel">
+        <div class="boom-kop">
+          <input type="search" placeholder="Zoeken op naam, type, materiaal…" aria-label="Zoeken">
+          <div class="indeling-keuze" role="radiogroup" aria-label="Indeling">
+            <label><input type="radio" name="indeling" value="verdieping" checked> Verdieping</label>
+            <label><input type="radio" name="indeling" value="klasse"> IFC-klasse</label>
+          </div>
+        </div>
+        <div class="boom-lijst"><p class="leeg">Open een IFC-bestand om de elementen te zien.</p></div>
+      </section>
+      <section data-paneel="rapport" data-testid="importrapport" class="paneel" hidden></section>
+    </aside>
+
+    <div class="midden">
+      <div id="viewer" data-testid="viewer"></div>
+      <div class="sleep-overlay" hidden>Laat los om het IFC-bestand te openen</div>
+      <div class="meethulp" hidden></div>
+    </div>
+
+    <aside class="rechts">
+      <section class="paneel" data-testid="eigenschappen"><p class="leeg">Klik op een element in het model of in de modelboom.</p></section>
+      <section class="paneel" data-testid="3d-blok" hidden></section>
+      <section class="paneel" data-testid="metingen" hidden></section>
+    </aside>
+  </main>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

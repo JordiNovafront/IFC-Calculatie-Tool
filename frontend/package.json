@@ -1,0 +1,28 @@
+{
+  "name": "ifc-hoeveelheden-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "e2e": "playwright test --trace off"
+  },
+  "dependencies": {
+    "@thatopen/components": "3.6.0",
+    "@thatopen/components-front": "3.6.1",
+    "@thatopen/fragments": "3.6.1",
+    "camera-controls": "3.1.2",
+    "potree-core": "2.0.17",
+    "three": "0.187.0",
+    "web-ifc": "0.0.79"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/three": "0.187.0",
+    "typescript": "6.0.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  }
+}
