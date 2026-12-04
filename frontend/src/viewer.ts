@@ -5,10 +5,15 @@ import * as OBF from "@thatopen/components-front";
 import * as FRAGS from "@thatopen/fragments";
 import * as THREE from "three";
 import { lengtePolylijn, oppervlakDriehoeken, oppervlakPolygoon, type Punt } from "./opmaak";
+import { naarIfcRichting, zoekVlak, type Vlak } from "./vlak";
 
 export type Modus = "selecteren" | "vlak" | "polygoon" | "lengte";
 
-export interface Meting { soort: "vlak" | "polygoon" | "lengte"; waarde: number; eenheid: "m2" | "m1" }
+/** Een meting. Bij "vlak": waarde = bruto; netto en sparingen apart (bruto onbekend: alleen netto). */
+export interface Meting {
+  soort: "vlak" | "polygoon" | "lengte"; waarde: number; eenheid: "m2" | "m1";
+  netto?: number; sparingen?: number; brutoOnbekend?: boolean;
+}
 
 type Wereld = OBC.SimpleWorld<OBC.SimpleScene, OBC.OrthoPerspectiveCamera, OBF.RendererWith2D>;
 
@@ -24,6 +29,8 @@ export class Viewer {
   modus: Modus = "selecteren";
   onSelectie: (guids: string[]) => void = () => {};
   onMeting: (m: Meting) => void = () => {};
+  /** Vlakken (bruto/netto) van een element, op GlobalId; levert main.ts via de API. */
+  vlakkenVan: (guid: string) => Promise<Vlak[]> = async () => [];
   private model: FRAGS.FragmentsModel | null = null;
   private vlakMarkeringen = new THREE.Group();
   /** Tijdens selecteren vanuit de modelboom: gebeurtenissen van de highlighter niet doorgeven. */
@@ -129,8 +136,9 @@ export class Viewer {
   }
 
   /**
-   * Vlak meten: alle driehoeken van het aangeklikte element die in hetzelfde vlak liggen als het
-   * aangeklikte punt (zelfde richting, binnen 1 mm). Sparingen in dat vlak tellen dus niet mee.
+   * Vlak meten: netto = alle driehoeken van het aangeklikte element in hetzelfde vlak als het
+   * aangeklikte punt (zelfde richting, binnen 1 mm). Bruto en de sparingen in dat vlak komen uit de
+   * vlakken van de backend (Bastiaan, 04-12-2026: sparingen apart).
    */
   private async meetVlak() {
     const raycaster = this.components.get(OBC.Raycasters).get(this.wereld);
@@ -140,7 +148,7 @@ export class Viewer {
     if (!treffer || treffer.localId === undefined || !treffer.fragments) return;
     const normaal = this.vlakNormaal(treffer);
     if (!normaal) return;
-    const vlak = new THREE.Plane().setFromNormalAndCoplanarPoint(normaal, treffer.point);
+    const vlakIn3d = new THREE.Plane().setFromNormalAndCoplanarPoint(normaal, treffer.point);
     const meshes = (await treffer.fragments.getItemsGeometry([treffer.localId])).flat();
     const wereldMatrix = treffer.fragments.object.matrixWorld;
     const posities: number[] = [];
@@ -155,18 +163,23 @@ export class Viewer {
         n.crossVectors(ab.subVectors(b, a), ac.subVectors(c, a));
         if (n.lengthSq() < 1e-12) continue;
         n.normalize();
-        const opVlak = [a, b, c].every((v) => Math.abs(vlak.distanceToPoint(v)) < 0.001);
+        const opVlak = [a, b, c].every((v) => Math.abs(vlakIn3d.distanceToPoint(v)) < 0.001);
         if (opVlak && Math.abs(n.dot(normaal)) > 0.999) posities.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
       }
     }
     if (!posities.length) return;
-    const waarde = oppervlakDriehoeken(posities);
+    const netto = oppervlakDriehoeken(posities);
+    // Bruto en sparingen uit de vlakken van de backend (vorm zonder sparingen).
+    const [guid] = await treffer.fragments.getGuidsByLocalIds([treffer.localId]);
+    const vlak = guid ? zoekVlak(await this.vlakkenVan(guid).catch(() => []), naarIfcRichting(punt(normaal)), netto) : null;
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(posities), 3));
     this.vlakMarkeringen.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
       color: "#6528d7", transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthTest: false,
     })));
-    this.onMeting({ soort: "vlak", waarde, eenheid: "m2" });
+    this.onMeting(vlak
+      ? { soort: "vlak", waarde: vlak.bruto, netto, sparingen: Math.max(0, vlak.bruto - vlak.netto), eenheid: "m2" }
+      : { soort: "vlak", waarde: netto, netto, brutoOnbekend: true, eenheid: "m2" });
   }
 
   /** Richting van het aangeklikte vlak: uit de raycast, of uit de driehoeken van het vlak. */

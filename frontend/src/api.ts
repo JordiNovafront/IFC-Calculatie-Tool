@@ -1,5 +1,6 @@
 // Verbinding met de lokale backend (dezelfde computer).
 import type { BoomElement } from "./modelboom";
+import type { Vlak } from "./vlak";
 
 export interface VerdiepingInfo { global_id: string; naam: string | null; hoogte: number | null; aantal_elementen: number }
 export interface ElementVerwijzing { global_id: string; ifc_klasse: string; naam: string | null }
@@ -7,6 +8,7 @@ export interface Importrapport {
   bestand: string; schema_naam: string; lengte_eenheid: string; aantal_elementen: number;
   per_klasse: Record<string, number>; verdiepingen: VerdiepingInfo[];
   zonder_geometrie: ElementVerwijzing[]; zonder_materiaal: ElementVerwijzing[]; zonder_verdieping: ElementVerwijzing[];
+  vorm_in_onderdelen: ElementVerwijzing[];
 }
 export interface SparingMaten {
   global_id: string; naam: string | null; breedte: number; hoogte: number; oppervlak: number; volume: number;
@@ -16,6 +18,7 @@ export interface Vergelijking { maat: string; eigen: number; ifc_naam: string | 
 export interface ElementMaten {
   global_id: string; soort: string; waarden: Record<string, number>; eenheden: Record<string, string>;
   labels: Record<string, string>; sparingen: SparingMaten[]; vergelijking: Vergelijking[]; waarschuwingen: string[];
+  vlakken: Vlak[];
 }
 export interface ElementDetail {
   element: Omit<BoomElement, "soort">; maten: ElementMaten; eigenschappen: Record<string, Record<string, unknown>>;

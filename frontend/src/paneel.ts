@@ -85,6 +85,7 @@ export function rapportHtml(r: Importrapport): string {
     ${r.verdiepingen.map((v) => `<tr><td>${esc(v.naam ?? "(geen naam)")}</td><td class="getal">${v.hoogte === null ? "–" : `${getal(v.hoogte, 3)} m`}</td><td class="getal">${v.aantal_elementen}</td></tr>`).join("")}
     </table>
     ${lijstElementen("Elementen zonder geometrie", r.zonder_geometrie, "Geen elementen zonder geometrie.")}
+    ${(r.vorm_in_onderdelen ?? []).length ? lijstElementen("Vorm in onderdelen (bijv. lagen; volume = som van de onderdelen)", r.vorm_in_onderdelen, "") : ""}
     ${lijstElementen("Elementen zonder materiaal", r.zonder_materiaal, "Geen elementen zonder materiaal.")}
     ${lijstElementen("Elementen zonder verdieping", r.zonder_verdieping, "Geen elementen zonder verdieping.")}`;
 }

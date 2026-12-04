@@ -84,7 +84,7 @@ test("importrapport toont aantallen per klasse en verdiepingen", async ({ page }
   await expect(rapport).toContainText("Geen elementen zonder geometrie");
 });
 
-test("vlak meten: zijvlak van de betonwand aanklikken geeft 28,50 m² (met sparing)", async ({ page }) => {
+test("vlak meten: zijvlak van de betonwand bruto 30,00 m², sparingen 1,50 m² apart, netto 28,50 m²", async ({ page }) => {
   await laadTestmodel(page);
   await page.evaluate(() => (window as any).__ifcTool.kijkNaarVoorkant());
   await page.getByRole("button", { name: "Vlak meten" }).click();
@@ -96,7 +96,10 @@ test("vlak meten: zijvlak van de betonwand aanklikken geeft 28,50 m² (met spari
   await page.mouse.move(vak!.x + punt.x, vak!.y + punt.y);
   await page.waitForTimeout(800);
   await page.mouse.dblclick(vak!.x + punt.x, vak!.y + punt.y);
-  await expect(page.getByTestId("metingen")).toContainText("28,50 m²");
+  const meting = page.getByTestId("meting-1");
+  await expect(meting.getByTestId("bruto")).toContainText("30,00 m²");
+  await expect(meting.getByTestId("sparingen")).toContainText("1,50 m²");
+  await expect(meting.getByTestId("netto")).toContainText("28,50 m²");
 });
 
 async function dubbelklikOpWand(page: Page, rel: [number, number, number]) {

@@ -6,6 +6,7 @@ IFC4, IFC2x3 en het 30 graden gedraaide model.
 """
 import shutil
 
+import numpy as np
 import pytest
 
 import ifcopenshell
@@ -150,3 +151,23 @@ def test_controle_netto_waarschuwt_bij_verschil():
     assert controle_netto(8.55, 8.55) is None
     melding = controle_netto(8.55, 8.20)
     assert melding and "4,3 %" in melding
+
+
+def test_vlakken_betonwand_bruto_netto(gemeten, verwacht):
+    """Vlak meten (Bastiaan, 04-12-2026: sparingen apart): per vlak bruto (zonder sparingen) en netto."""
+    _, maten = gemeten
+    w = maten[verwacht["testmodel"]["elementen"]["betonwand"]["global_id"]]
+    zijvlakken = [v for v in w.vlakken if v.bruto == pytest.approx(30.0, rel=0.01)]
+    assert len(zijvlakken) == 2
+    assert all(v.netto == pytest.approx(28.5, rel=0.01) for v in zijvlakken)
+    # de twee zijvlakken kijken tegenover elkaar
+    assert np.dot(zijvlakken[0].normaal, zijvlakken[1].normaal) == pytest.approx(-1.0, abs=1e-3)
+    boven = [v for v in w.vlakken if v.normaal[2] > 0.999 and v.bruto > 0]  # borstwering in de sparing: bruto 0
+    assert len(boven) == 1 and boven[0].bruto == pytest.approx(3.0, rel=0.01) and boven[0].netto == pytest.approx(3.0, rel=0.01)
+
+
+def test_vlakken_vloer_zonder_sparing(gemeten, verwacht):
+    _, maten = gemeten
+    v = maten[verwacht["testmodel"]["elementen"]["betonvloer"]["global_id"]]
+    boven = [x for x in v.vlakken if x.normaal[2] > 0.999]
+    assert len(boven) == 1 and boven[0].bruto == pytest.approx(80.0, rel=0.01) == boven[0].netto

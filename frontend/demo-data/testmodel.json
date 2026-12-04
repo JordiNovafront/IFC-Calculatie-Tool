@@ -110,6 +110,98 @@
       "maat": "zijvlak_netto_per_zijde"
      }
     ],
+    "vlakken": [
+     {
+      "bruto": 30.0,
+      "netto": 28.5,
+      "normaal": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 30.0,
+      "netto": 28.5,
+      "normaal": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 3.0,
+      "netto": 3.0,
+      "normaal": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "bruto": 3.0,
+      "netto": 3.0,
+      "normaal": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "bruto": 0.9,
+      "netto": 0.9,
+      "normaal": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 0.9,
+      "netto": 0.9,
+      "normaal": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 0.0,
+      "netto": 0.45,
+      "normaal": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 0.0,
+      "netto": 0.45,
+      "normaal": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 0.0,
+      "netto": 0.3,
+      "normaal": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "bruto": 0.0,
+      "netto": 0.3,
+      "normaal": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     }
+    ],
     "waarden": {
      "bovenvlak": 3.0,
      "dikte": 0.3,
@@ -197,6 +289,62 @@
       "ifc_naam": "NetVolume",
       "ifc_waarde": 0.48,
       "maat": "volume_netto"
+     }
+    ],
+    "vlakken": [
+     {
+      "bruto": 1.2,
+      "netto": 1.2,
+      "normaal": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 1.2,
+      "netto": 1.2,
+      "normaal": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 1.2,
+      "netto": 1.2,
+      "normaal": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 1.2,
+      "netto": 1.2,
+      "normaal": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 0.16,
+      "netto": 0.16,
+      "normaal": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "bruto": 0.16,
+      "netto": 0.16,
+      "normaal": [
+       0.0,
+       0.0,
+       -1.0
+      ]
      }
     ],
     "waarden": {
@@ -310,6 +458,62 @@
       "ifc_naam": "NetSideArea",
       "ifc_waarde": 13.5,
       "maat": "zijvlak_netto_per_zijde"
+     }
+    ],
+    "vlakken": [
+     {
+      "bruto": 13.5,
+      "netto": 13.5,
+      "normaal": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 13.5,
+      "netto": 13.5,
+      "normaal": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 0.5,
+      "netto": 0.5,
+      "normaal": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "bruto": 0.5,
+      "netto": 0.5,
+      "normaal": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "bruto": 0.27,
+      "netto": 0.27,
+      "normaal": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 0.27,
+      "netto": 0.27,
+      "normaal": [
+       1.0,
+       0.0,
+       0.0
+      ]
      }
     ],
     "waarden": {
@@ -435,6 +639,62 @@
       "maat": "volume_netto"
      }
     ],
+    "vlakken": [
+     {
+      "bruto": 80.0,
+      "netto": 80.0,
+      "normaal": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "bruto": 80.0,
+      "netto": 80.0,
+      "normaal": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "bruto": 2.5,
+      "netto": 2.5,
+      "normaal": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 2.5,
+      "netto": 2.5,
+      "normaal": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 2.0,
+      "netto": 2.0,
+      "normaal": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 2.0,
+      "netto": 2.0,
+      "normaal": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     }
+    ],
     "waarden": {
      "bovenvlak": 80.0,
      "bovenvlak_netto": 80.0,
@@ -518,6 +778,98 @@
       "maat": "omtrek"
      }
     ],
+    "vlakken": [
+     {
+      "bruto": 0.317044,
+      "netto": 0.317044,
+      "normaal": [
+       0.0,
+       -1.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 0.317044,
+      "netto": 0.317044,
+      "normaal": [
+       0.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 0.171,
+      "netto": 0.171,
+      "normaal": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 0.171,
+      "netto": 0.171,
+      "normaal": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 0.155724,
+      "netto": 0.155724,
+      "normaal": [
+       -1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 0.155724,
+      "netto": 0.155724,
+      "normaal": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "bruto": 0.114,
+      "netto": 0.114,
+      "normaal": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "bruto": 0.114,
+      "netto": 0.114,
+      "normaal": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "bruto": 0.098724,
+      "netto": 0.098724,
+      "normaal": [
+       0.0,
+       0.0,
+       -1.0
+      ]
+     },
+     {
+      "bruto": 0.098724,
+      "netto": 0.098724,
+      "normaal": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    ],
     "waarden": {
      "aantal": 1.0,
      "breedte": 1.0,
@@ -599,6 +951,7 @@
      "naam": "00 Begane grond"
     }
    ],
+   "vorm_in_onderdelen": [],
    "zonder_geometrie": [],
    "zonder_materiaal": [],
    "zonder_verdieping": []

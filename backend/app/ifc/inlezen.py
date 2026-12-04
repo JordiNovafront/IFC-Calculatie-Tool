@@ -53,6 +53,8 @@ class Importrapport(BaseModel):
     per_klasse: dict[str, int]
     verdiepingen: list[VerdiepingInfo]
     zonder_geometrie: list[ElementVerwijzing] = Field(default_factory=list)
+    # zelf geen 3D-vorm, maar wel onderdelen met een vorm (bijv. een wand die in lagen is opgesplitst)
+    vorm_in_onderdelen: list[ElementVerwijzing] = Field(default_factory=list)
     zonder_materiaal: list[ElementVerwijzing] = Field(default_factory=list)
     zonder_verdieping: list[ElementVerwijzing] = Field(default_factory=list)
 
@@ -131,9 +133,22 @@ def verdieping_van(el: ifcopenshell.entity_instance) -> Optional[ifcopenshell.en
     return None
 
 
+# Representaties die geen 3D-vorm zijn (alleen een as, een omtrek op de grond, een omhullende, tekst).
+GEEN_VORM = {"Axis", "FootPrint", "Box", "Annotation", "Profile", "Reference", "Clearance", "Lighting",
+             "CoG", "Survey"}
+
+
 def heeft_geometrie(el: ifcopenshell.entity_instance) -> bool:
+    """Heeft het element zelf een 3D-vorm? Alleen een as of plattegrondlijn telt niet."""
     rep = el.Representation
-    return bool(rep is not None and rep.Representations and any(r.Items for r in rep.Representations))
+    return bool(rep is not None and rep.Representations and any(
+        r.Items and r.RepresentationIdentifier not in GEEN_VORM for r in rep.Representations))
+
+
+def onderdelen(el: ifcopenshell.entity_instance) -> list:
+    """De onderdelen waarin een element is opgesplitst (bijv. lagen van een wand: IfcBuildingElementPart)."""
+    return [o for rel in (getattr(el, "IsDecomposedBy", None) or []) for o in rel.RelatedObjects
+            if o.is_a("IfcElement")]
 
 
 def lengte_eenheid(f: ifcopenshell.file) -> str:
@@ -172,7 +187,7 @@ def lees_ifc(pad: Path | str) -> IfcModel:
         raise IfcLeesFout(f"'{pad.name}': IFC-versie {schema} wordt niet ondersteund (wel IFC2x3 en IFC4).")
 
     elementen: list[Element] = []
-    zonder_geo, zonder_mat, zonder_verd = [], [], []
+    zonder_geo, zonder_mat, zonder_verd, in_onderdelen = [], [], [], []
     per_verdieping: Counter[int] = Counter()
     for el in f.by_type("IfcElement"):
         if not is_element(el):
@@ -186,7 +201,10 @@ def lees_ifc(pad: Path | str) -> IfcModel:
         elementen.append(element)
         verwijzing = ElementVerwijzing(global_id=el.GlobalId, ifc_klasse=el.is_a(), naam=element.naam)
         if not heeft_geometrie(el):
-            zonder_geo.append(verwijzing)
+            if any(heeft_geometrie(o) for o in onderdelen(el)):
+                in_onderdelen.append(verwijzing)
+            else:
+                zonder_geo.append(verwijzing)
         if element.materiaal is None:
             zonder_mat.append(verwijzing)
         if verdieping is None:
@@ -209,5 +227,6 @@ def lees_ifc(pad: Path | str) -> IfcModel:
         per_klasse=dict(sorted(Counter(e.ifc_klasse for e in elementen).items())),
         verdiepingen=verdiepingen,
         zonder_geometrie=zonder_geo, zonder_materiaal=zonder_mat, zonder_verdieping=zonder_verd,
+        vorm_in_onderdelen=in_onderdelen,
     )
     return IfcModel(pad, f, elementen, rapport)

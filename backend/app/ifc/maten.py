@@ -27,7 +27,7 @@ import ifcopenshell.geom
 import ifcopenshell.util.placement as up
 import ifcopenshell.util.unit as uu
 
-from backend.app.ifc.inlezen import IfcModel
+from backend.app.ifc.inlezen import IfcModel, onderdelen
 
 ROOT = Path(__file__).resolve().parents[3]
 CONFIG_PAD = ROOT / "config" / "ifc_hoeveelheden.yaml"
@@ -81,6 +81,14 @@ class Vergelijking(BaseModel):
     afwijking_procent: Optional[float] = None  # (IFC − eigen) / eigen x 100
 
 
+class Vlak(BaseModel):
+    """Eén plat vlak van een element (alle driehoeken in hetzelfde vlak samen), voor "vlak meten"."""
+
+    normaal: tuple[float, float, float]  # richting in wereldassen van het IFC (z omhoog)
+    bruto: float  # m2, zonder sparingen
+    netto: float  # m2, zoals het element er met sparingen uitziet
+
+
 class ElementMaten(BaseModel):
     global_id: str
     soort: str
@@ -90,6 +98,7 @@ class ElementMaten(BaseModel):
     sparingen: list[SparingMaten] = Field(default_factory=list)
     vergelijking: list[Vergelijking] = Field(default_factory=list)
     waarschuwingen: list[str] = Field(default_factory=list)
+    vlakken: list[Vlak] = Field(default_factory=list)
 
 
 # --- configuratie -------------------------------------------------------------------------------
@@ -146,6 +155,27 @@ def elementassen(el: ifcopenshell.entity_instance) -> np.ndarray:
     z = np.array([0.0, 0.0, 1.0])
     y = np.cross(z, x)
     return np.vstack([x, y, z])
+
+
+def balkassen(el: ifcopenshell.entity_instance, punten: np.ndarray) -> np.ndarray:
+    """Elementassen van een balk: x langs de balk zelf, z zo veel mogelijk omhoog.
+
+    De plaatsing van een balk ligt niet altijd langs de balk (vaak loopt de balk langs de lokale
+    z- of y-as). We nemen daarom van de drie assen van de plaatsing de as waarlangs het element het
+    langst is. Bij een schuine balk wordt de lengte dus langs de helling gemeten.
+    """
+    if el.ObjectPlacement is None or len(punten) == 0:
+        return elementassen(el)
+    matrix = up.get_local_placement(el.ObjectPlacement)[:3, :3]
+    kandidaten = [matrix[:, i] / np.linalg.norm(matrix[:, i]) for i in range(3)]
+    lengtes = [float(np.ptp(punten @ a)) for a in kandidaten]
+    x = kandidaten[int(np.argmax(lengtes))]
+    omhoog = np.array([0.0, 0.0, 1.0])
+    z = omhoog - np.dot(omhoog, x) * x
+    if np.linalg.norm(z) < 1e-6:  # balk staat rechtop: gewone elementassen
+        return elementassen(el)
+    z /= np.linalg.norm(z)
+    return np.vstack([x, np.cross(z, x), z])
 
 
 def _vorm(ruw: tuple[np.ndarray, np.ndarray], assen: np.ndarray) -> Vorm:
@@ -230,6 +260,48 @@ def afmetingen(vorm: Vorm) -> tuple[float, float, float]:
     """Lengte (langs het element), breedte/dikte (dwars) en hoogte (verticaal) van de omhullende doos."""
     lx, ly, lz = (vorm.max - vorm.min)
     return float(lx), float(ly), float(lz)
+
+
+# --- vlak meten -------------------------------------------------------------------------------
+
+def _vlakoppervlakken(punten: np.ndarray, driehoeken: np.ndarray) -> dict[tuple, tuple[np.ndarray, float]]:
+    """Driehoeken per plat vlak samenvoegen: {(richting, afstand): (normaal, oppervlak m2)}."""
+    if len(driehoeken) == 0:
+        return {}
+    a, b, c = (punten[driehoeken[:, i]] for i in range(3))
+    v = np.cross(b - a, c - a) / 2.0
+    opp = np.linalg.norm(v, axis=1)
+    ok = opp > 1e-9
+    n = v[ok] / opp[ok, None]
+    d = np.einsum("ij,ij->i", n, a[ok])
+    sleutels = np.column_stack([np.round(n, 3), np.round(d, 3)]) + 0.0
+    uit: dict[tuple, tuple[np.ndarray, float]] = {}
+    for sleutel, normaal, o in zip(map(tuple, sleutels), n, opp[ok]):
+        if sleutel in uit:
+            uit[sleutel] = (uit[sleutel][0], uit[sleutel][1] + float(o))
+        else:
+            uit[sleutel] = (normaal, float(o))
+    return uit
+
+
+def vlakken(bruto: tuple[np.ndarray, np.ndarray], netto: Optional[tuple[np.ndarray, np.ndarray]] = None,
+            minimaal_m2: float = 0.001, maximaal: int = 60) -> list[Vlak]:
+    """De platte vlakken van een element met hun oppervlak bruto (zonder sparingen) en netto.
+
+    Voor "vlak meten" in de viewer: Bastiaan (04-12-2026) wil het vlak bruto zien met de sparingen
+    apart. Sparingen in het vlak = bruto - netto. Een vlak dat alleen netto bestaat (bijv. een
+    dagkant in een sparing) heeft bruto 0. Zonder sparingen is netto gelijk aan bruto.
+    """
+    b = _vlakoppervlakken(*bruto)
+    n = _vlakoppervlakken(*netto) if netto is not None else {k: v for k, v in b.items()}
+    uit = []
+    for sleutel in set(b) | set(n):
+        normaal = (b.get(sleutel) or n[sleutel])[0]
+        bo, ne = b.get(sleutel, (None, 0.0))[1], n.get(sleutel, (None, 0.0))[1]
+        if max(bo, ne) >= minimaal_m2:
+            uit.append(Vlak(normaal=tuple(round(float(x), 6) for x in normaal), bruto=bo, netto=ne))
+    uit.sort(key=lambda v: -max(v.bruto, v.netto))
+    return uit[:maximaal]
 
 
 # --- rekenregels: sparingen ---------------------------------------------------------------------
@@ -407,7 +479,7 @@ def meet_model(model: IfcModel, config: Optional[dict] = None) -> dict[str, Elem
             m.waarschuwingen.append("Dit element heeft geen geometrie (of die kon niet gelezen worden); "
                                     "er zijn geen maten berekend.")
             continue
-        assen = elementassen(el)
+        assen = balkassen(el, shape[0]) if soort == "balk" else elementassen(el)
         b = _vorm(shape, assen)
         diepte = 2 if soort == "vloer" else int(np.argmin(b.max - b.min))
 
@@ -430,6 +502,7 @@ def meet_model(model: IfcModel, config: Optional[dict] = None) -> dict[str, Elem
         m.labels = {k: LABELS[k][0] for k in m.waarden}
 
         n_shape = netto_shapes.get(el.id())
+        m.vlakken = vlakken(shape, n_shape)
         if n_shape is not None and "volume_netto" in m.waarden:
             melding = controle_netto(m.waarden["volume_netto"], volume(_vorm(n_shape, assen)))
             if melding:
@@ -437,7 +510,28 @@ def meet_model(model: IfcModel, config: Optional[dict] = None) -> dict[str, Elem
 
         koppeling = config.get("base_quantities", {}).get(soort, {})
         m.vergelijking = vergelijk(m.waarden, base_quantities(el, schalen), koppeling)
+
+    for el in elementen:
+        delen = [uit[o.GlobalId] for o in onderdelen(el) if o.GlobalId in uit]
+        if el.GlobalId in uit and not uit[el.GlobalId].waarden and any(d.waarden for d in delen):
+            uit[el.GlobalId] = volume_uit_onderdelen(uit[el.GlobalId], delen)
     return uit
+
+
+def volume_uit_onderdelen(m: ElementMaten, delen: list[ElementMaten]) -> ElementMaten:
+    """Element zonder eigen vorm, opgesplitst in onderdelen (bijv. de lagen van een wand).
+
+    Het volume is de som van de onderdelen. De andere maten (zijvlak, lengte, ...) staan per
+    onderdeel; hoe die voor het hele element tellen is een keuze voor Bastiaan.
+    """
+    met_maten = [d for d in delen if d.waarden]
+    vol = sum(d.waarden.get("volume_bruto", 0.0) for d in met_maten)
+    m.waarden = {"volume_bruto": vol}
+    m.eenheden = {"volume_bruto": "m3"}
+    m.labels = {"volume_bruto": "Volume (som van de onderdelen)"}
+    m.waarschuwingen = [f"De vorm van dit element zit in {len(met_maten)} onderdelen (bijv. lagen). "
+                        "Het volume is de som daarvan; de overige maten staan per onderdeel."]
+    return m
 
 
 def som_3d_blok(maten: Iterable[ElementMaten]) -> dict[str, float]:

@@ -30,6 +30,7 @@ function zetStatus(tekst: string, soort: "" | "ok" | "fout" = "") {
 const viewer = await Viewer.maak($("#viewer"));
 viewer.onSelectie = (guids) => void toonSelectie(guids);
 viewer.onMeting = (m) => { metingen.push(m); toonMetingen(); };
+viewer.vlakkenVan = async (guid) => (modelId ? (await api.element(modelId, guid)).maten.vlakken ?? [] : []);
 
 // ---- IFC openen ----
 async function openBestand(bestand: File) {
@@ -168,7 +169,7 @@ document.querySelectorAll<HTMLButtonElement>(".tabs [role=tab]").forEach((tab) =
 // ---- Meten ----
 const HULP: Record<Modus, string> = {
   selecteren: "",
-  vlak: "Vlak meten: dubbelklik op een vlak van een element. Sparingen in dat vlak worden afgetrokken.",
+  vlak: "Vlak meten: dubbelklik op een vlak van een element. Je ziet bruto, de sparingen in dat vlak apart, en netto.",
   polygoon: "Polygoon meten: dubbelklik punt voor punt; Enter = afronden, Esc = afbreken.",
   lengte: "Lengte meten: dubbelklik op het beginpunt en daarna op het eindpunt. Esc = afbreken.",
 };
@@ -186,14 +187,32 @@ document.querySelectorAll<HTMLButtonElement>("[data-modus]").forEach((knop) =>
     meethulp.hidden = !HULP[modus];
   }));
 
+function metingRij(m: Meting, i: number): string {
+  const kop = `<td>${i + 1}. ${NAAM[m.soort]}</td>`;
+  if (m.soort !== "vlak") return `<tr data-testid="meting-${i + 1}">${kop}<td class="getal" colspan="3">${metEenheid(m.waarde, m.eenheid)}</td></tr>`;
+  const bruto = m.brutoOnbekend ? `<span class="klein">onbekend</span>` : metEenheid(m.waarde, "m2");
+  const sparingen = m.brutoOnbekend ? "–" : metEenheid(m.sparingen ?? 0, "m2");
+  return `<tr data-testid="meting-${i + 1}">${kop}<td class="getal" data-testid="bruto">${bruto}</td>
+    <td class="getal" data-testid="sparingen">${sparingen}</td><td class="getal" data-testid="netto">${metEenheid(m.netto ?? m.waarde, "m2")}</td></tr>`;
+}
+
 function toonMetingen() {
   paneelMetingen.hidden = !metingen.length;
   if (!metingen.length) return;
-  const som = (s: Meting["eenheid"]) => metingen.filter((m) => m.eenheid === s).reduce((t, m) => t + m.waarde, 0);
-  paneelMetingen.innerHTML = `<h3>Metingen</h3><table>
-    ${metingen.map((m, i) => `<tr><td>${i + 1}. ${NAAM[m.soort]}</td><td class="getal">${metEenheid(m.waarde, m.eenheid)}</td></tr>`).join("")}
-    <tr><th>Totaal oppervlak</th><th class="getal">${metEenheid(som("m2"), "m2")}</th></tr>
-    <tr><th>Totaal lengte</th><th class="getal">${metEenheid(som("m1"), "m1")}</th></tr></table>
+  const vlakken = metingen.filter((m) => m.soort === "vlak");
+  const som = (f: (m: Meting) => number, lijst = metingen) => lijst.reduce((t, m) => t + f(m), 0);
+  const polygonen = som((m) => (m.soort === "polygoon" ? m.waarde : 0));
+  const lengtes = som((m) => (m.soort === "lengte" ? m.waarde : 0));
+  paneelMetingen.innerHTML = `<h3>Metingen</h3>
+    <table><tr><th></th><th class="getal">Bruto</th><th class="getal">Sparingen</th><th class="getal">Netto</th></tr>
+    ${metingen.map(metingRij).join("")}
+    ${vlakken.length ? `<tr><th>Totaal vlakken</th><th class="getal">${vlakken.some((m) => m.brutoOnbekend) ? "–" : metEenheid(som((m) => m.waarde, vlakken), "m2")}</th>
+      <th class="getal">${vlakken.some((m) => m.brutoOnbekend) ? "–" : metEenheid(som((m) => m.sparingen ?? 0, vlakken), "m2")}</th>
+      <th class="getal">${metEenheid(som((m) => m.netto ?? m.waarde, vlakken), "m2")}</th></tr>` : ""}
+    ${polygonen ? `<tr><th>Totaal polygonen</th><th class="getal" colspan="3">${metEenheid(polygonen, "m2")}</th></tr>` : ""}
+    ${lengtes ? `<tr><th>Totaal lengte</th><th class="getal" colspan="3">${metEenheid(lengtes, "m1")}</th></tr>` : ""}
+    </table>
+    <p class="klein">Vlak meten: bruto = het vlak zonder sparingen; sparingen apart; netto = bruto − sparingen.</p>
     <button type="button" class="knop" data-actie="wis">Metingen wissen</button>`;
   paneelMetingen.querySelector("[data-actie=wis]")!.addEventListener("click", () => {
     metingen = []; viewer.wisMetingen(); toonMetingen();

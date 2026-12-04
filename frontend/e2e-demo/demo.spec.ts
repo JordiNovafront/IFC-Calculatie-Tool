@@ -8,7 +8,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const verwacht = JSON.parse(readFileSync(join(ROOT, "tests", "verwacht.json"), "utf-8"));
 const el = verwacht.testmodel.elementen;
 
-test("demo: testmodel openen, wand 9,00 / 8,55 m³, 3D-blok, vlak meten 28,50 m², niets extern", async ({ page }) => {
+test("demo: testmodel openen, wand 9,00 / 8,55 m³, 3D-blok, vlak meten 30,00 bruto / 1,50 sparing / 28,50 netto, niets extern", async ({ page }) => {
   const extern: string[] = [];
   page.on("request", (r) => {
     const url = new URL(r.url());
@@ -37,7 +37,9 @@ test("demo: testmodel openen, wand 9,00 / 8,55 m³, 3D-blok, vlak meten 28,50 m�
   await page.mouse.move(vak.x + punt.x, vak.y + punt.y);
   await page.waitForTimeout(500);
   await page.mouse.dblclick(vak.x + punt.x, vak.y + punt.y);
-  await expect(page.getByTestId("metingen")).toContainText("28,50 m²");
+  await expect(page.getByTestId("meting-1").getByTestId("bruto")).toContainText("30,00 m²");
+  await expect(page.getByTestId("meting-1").getByTestId("sparingen")).toContainText("1,50 m²");
+  await expect(page.getByTestId("meting-1").getByTestId("netto")).toContainText("28,50 m²");
   expect(extern).toEqual([]);
 });
 
