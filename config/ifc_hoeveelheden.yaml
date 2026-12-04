@@ -29,9 +29,11 @@ base_quantities:
     zijvlak_bruto_per_zijde: [GrossSideArea]
     zijvlak_netto_per_zijde: [NetSideArea]
   vloer:
+    # IFC-norm Qto_SlabBaseQuantities: Width = dikte van de vloer; Length en Depth = de twee
+    # richtingen van de plattegrond (gecorrigeerd 04-12-2026 na het eerste projectmodel).
     lengte: [Length]
-    breedte: [Width]
-    dikte: [Depth]
+    breedte: [Depth]
+    dikte: [Width]
     omtrek: [Perimeter]
     bovenvlak: [GrossArea]
     bovenvlak_netto: [NetArea]

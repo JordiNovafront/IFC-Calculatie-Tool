@@ -9,7 +9,7 @@ Volledig stappenplan: `docs/stappenplan.md` (origineel: `referentie/Stappenplan_
 | Fase | Inhoud | Status | Tag |
 |---|---|---|---|
 | 0 | Projectopzet, datamodel, testmodel, excel_mapping.yaml | akkoord (Jordi, 02-12-2026; 89 tests groen) | `fase-0-akkoord` |
-| 1 | IFC importeren, viewer, meten, importrapport | wacht op akkoord (03-12-2026; pytest 311, Vitest 15, Playwright 9+2 groen) | – |
+| 1 | IFC importeren, viewer, meten, importrapport | wacht op akkoord (04-12-2026; pytest 322, Vitest 20, Playwright 9+2 groen) | – |
 | 2 | Elementen koppelen aan STABU (koppeltabel, handmatig, bewaren) | open | – |
 | 3 | Hoeveelheden berekenen, overzicht, ingekleurd 3D | open | – |
 | 4 | Meetinstellingen en aan/uitvinken, profiel "BMN standaard" | open | – |
@@ -85,7 +85,8 @@ Online demo (GitHub Pages, alleen testmodel): `vite build --mode demo` → `fron
 Frontend-aandachtspunten (That Open 3.6): `import "@thatopen/fragments/inline"` + `FragmentsManager.getWorker()`
 geeft een lokale worker; `IfcLoader.setup({autoSetWasm:false, wasm:{path:<eigen>/wasm/, absolute:true}})`,
 anders haalt That Open bestanden van unpkg. `npm` heeft `legacy-peer-deps=true` nodig (`.npmrc`).
-"Vlak" van de raycast geeft alleen de buitenrand: vlak meten telt daarom zelf de driehoeken van het element.
+"Vlak" van de raycast geeft alleen de buitenrand: vlak meten telt daarom zelf de driehoeken van het element (netto)
+en zoekt bruto in `maten.vlakken` van de backend (`src/vlak.ts`, richting three→IFC = (x, −z, y)).
 
 `tools/maak_overzicht.py` maakt `docs/fase0_overzicht.html`: losse, offline overzichtspagina voor het
 controlemoment van Bastiaan (draait ook de tests). Dit is niet de tool zelf.
@@ -206,9 +207,35 @@ Elk bouwelement: materiaal (IfcMaterial), type, verdieping en base quantities.
   4. Template-correcties uitgevoerd vóór fase 1 (`correcties:` in `config/excel_mapping.yaml`;
      234 calculatieregels).
 
+- **Antwoorden fase 1, deel 2** (Jordi, 04-12-2026):
+  - Jordi heeft een echt projectmodel aan deze sessie gegeven voor de laadtijd en de steekproef
+    (uitzondering op beslissing 2 hieronder, door Jordi zelf). Het staat alleen in `projecten/` (niet in
+    git); naam, getallen en uitkomsten komen niet in de repo of online. Laadtijd: ruim onder de 60 s.
+    Lessen zijn nagebouwd met eigen kleine modellen in `tests/test_projectmodel_lessen.py`.
+  - **Vlak meten: sparingen apart** (bruto = vlak zonder sparingen, sparingen apart, netto).
+- **Correcties na de steekproef** (04-12-2026, geen bouwkundige keuzes):
+  - balklengte langs de balk zelf (de plaatsing ligt niet altijd langs de balk);
+  - gat al in de vorm (Brep) + IfcOpeningElement: niet dubbel aftrekken; bruto = vorm + sparingen;
+  - elementen met alleen een as en hun vorm in onderdelen: apart in het importrapport, volume = som;
+  - vloer: `Width` = dikte (IFC-norm), `Depth` = breedte; dikte en bovenvlak loodrecht op de plaat
+    (schuin dak: kopse kant telt niet als bovenvlak).
+
 ## Open vragen voor Bastiaan
 
-1. Welk echt project gebruiken we voor de laadtijd (hoe lang het openen van een groot model duurt)
-   en de steekproef van 5 elementen? Lokaal aanleveren, niet via GitHub. (fase 1)
-2. "Vlak meten" geeft het vlak zoals het in het model staat, dus mét aftrek van sparingen in dat vlak
-   (wand: 28,50 m² i.p.v. 30,00). Is dat gewenst, of liever bruto (buitenrand) met de sparing apart? (fase 1)
+Uit de steekproef op een echt projectmodel (04-12-2026). De concrete getallen staan niet in de repo
+(openbaar); Jordi heeft ze. De tool rekent met de getekende 3D-vorm; base quantities komen uit het
+tekenprogramma.
+
+1. **Wandlengte bij aansluitingen**: bij een deel van de wanden wijkt de IFC-lengte af van de getekende
+   vorm na de wandaansluiting. Rekenen we met de getekende vorm, of moet de overlap bij aansluitingen mee?
+2. **Zijvlak van een balk**: de tool telt nu alleen de verticale zijkanten; het IFC (OuterSurfaceArea) telt
+   rondom, inclusief onder- en bovenkant. Welke is goed (bijv. bekisting of conservering staal)?
+3. **Elementen in lagen**: elementen met hun vorm in onderdelen (lagen per materiaal,
+   IfcBuildingElementPart). De tool toont nu het volume als som. Koppelen we straks het geheel of per laag
+   (bijv. binnenblad, isolatie, buitenblad)? (fase 2)
+4. **Gaten in een vloer zonder sparing**: sommige vloeren hebben een gat in de vorm zelf (geen losse
+   sparing). Telt zo'n gat als sparing (bruto = met het gat dicht)? En hoort de rand van het gat bij de omtrek?
+5. **Kozijnmaat**: bij een deel van de kozijnen verschilt de kozijnmaat (OverallWidth) van de buitenmaat in
+   de base quantities. Welke maat aanhouden?
+6. **Lamellen/voorzetwanden**: getekende vorm dunner dan de nominale dikte in het IFC. Volume uit de vorm
+   aanhouden?

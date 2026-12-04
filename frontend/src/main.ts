@@ -126,7 +126,7 @@ boomLijst.addEventListener("click", (e) => {
       ? (selectie.includes(guid) ? selectie.filter((g) => g !== guid) : [...selectie, guid])
       : [guid];
     selectie = nieuw;
-    await viewer.selecteer(nieuw);
+    await viewer.selecteer(nieuw, false, !ctrl);  // gewone klik: inzoomen op het element
     await toonSelectie(nieuw);
   }).catch((fout) => zetStatus(`Selecteren mislukt: ${(fout as Error).message}`, "fout"));
 });

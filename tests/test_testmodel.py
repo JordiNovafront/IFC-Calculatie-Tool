@@ -107,7 +107,7 @@ BASE_QUANTITIES = {
     "kalkzandsteenwand": {"Length": "lengte", "Height": "hoogte", "Width": "dikte",
                           "GrossVolume": "volume_bruto", "NetVolume": "volume_netto",
                           "GrossSideArea": "zijvlak_bruto_per_zijde", "NetSideArea": "zijvlak_netto_per_zijde"},
-    "betonvloer": {"Length": "lengte", "Width": "breedte", "Depth": "dikte",
+    "betonvloer": {"Length": "lengte", "Width": "dikte", "Depth": "breedte",
                    "GrossArea": "bovenvlak", "NetArea": "bovenvlak",
                    "GrossVolume": "volume_bruto", "NetVolume": "volume_netto"},
     "betonkolom": {"Length": "hoogte", "GrossVolume": "volume_bruto", "NetVolume": "volume_netto"},

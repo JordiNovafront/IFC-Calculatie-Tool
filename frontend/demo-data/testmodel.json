@@ -534,13 +534,13 @@
   "2R3DE3rzbP68QC_SQx5BnI": {
    "eigenschappen": {
     "Qto_SlabBaseQuantities": {
-     "Depth": 250.0,
+     "Depth": 8000.0,
      "GrossArea": 80.0,
      "GrossVolume": 20.0,
      "Length": 10000.0,
      "NetArea": 80.0,
      "NetVolume": 20.0,
-     "Width": 8000.0
+     "Width": 250.0
     }
    },
    "element": {
@@ -592,14 +592,14 @@
      {
       "afwijking_procent": 0.0,
       "eigen": 8.0,
-      "ifc_naam": "Width",
+      "ifc_naam": "Depth",
       "ifc_waarde": 8.0,
       "maat": "breedte"
      },
      {
       "afwijking_procent": 0.0,
       "eigen": 0.25,
-      "ifc_naam": "Depth",
+      "ifc_naam": "Width",
       "ifc_waarde": 0.25,
       "maat": "dikte"
      },

@@ -43,11 +43,13 @@ wordt nooit gewijzigd.
 6. Tabblad **Importrapport**: aantallen per IFC-klasse, verdiepingen, en lijsten van elementen zonder
    geometrie, materiaal of verdieping (bij het testmodel leeg).
 7. **Meten** (knoppen bovenaan, steeds met dubbelklikken):
-   - *Vlak meten*: dubbelklik op de voorkant van de betonwand → **28,50 m²** (sparing telt niet mee).
+   - *Vlak meten*: dubbelklik op de voorkant van de betonwand → bruto **30,00 m²**, sparingen **1,50 m²**
+     apart, netto **28,50 m²** (Bastiaan: sparingen apart).
    - *Polygoon meten*: dubbelklik de vier hoeken van de wand (de meting springt naar de hoekpunten),
      Enter → 30,00 m². Esc breekt af.
    - *Lengte meten*: dubbelklik begin- en eindpunt.
-   - De metingen staan rechts onder elkaar met een totaal; "Metingen wissen" maakt de lijst leeg.
+   - De metingen staan rechts onder elkaar met totalen; "Metingen wissen" maakt de lijst leeg.
+   - Klik in de modelboom zoomt in op het element (Ctrl+klik niet).
    - Terug naar aanklikken: knop *Selecteren*.
 
 ## Laadtijd van een echt project (alleen op de eigen pc)

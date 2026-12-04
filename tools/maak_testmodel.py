@@ -154,7 +154,8 @@ def _bouw(schema: str, draai: np.ndarray) -> ifcopenshell.file:
         f, context=body, depth=0.25, polyline=[(0.0, 0.0), (10.0, 0.0), (10.0, 8.0), (0.0, 8.0)])
     bouwelement("betonvloer", "IfcSlab", "Betonvloer", "IfcSlabType", "Betonvloer 250", beton, vloer_rep,
                 plaatsing(z=-0.25),
-                {"Length": 10 * mm, "Width": 8 * mm, "Depth": 0.25 * mm, "GrossArea": 80.0, "NetArea": 80.0,
+                # IFC-norm Qto_SlabBaseQuantities: Width = dikte; Length en Depth = richtingen in de plattegrond
+                {"Length": 10 * mm, "Width": 0.25 * mm, "Depth": 8 * mm, "GrossArea": 80.0, "NetArea": 80.0,
                  "GrossVolume": 20.0, "NetVolume": 20.0},
                 predefined_type="FLOOR")
 

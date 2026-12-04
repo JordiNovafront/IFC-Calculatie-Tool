@@ -203,12 +203,12 @@ export class Viewer {
   }
 
   /** Selecteer elementen op GlobalId (vanuit de modelboom). */
-  async selecteer(guids: string[], toevoegen = false) {
+  async selecteer(guids: string[], toevoegen = false, inzoomen = false) {
     const map = await this.fragments.guidsToModelIdMap(guids);
     this.stil = true;
     try {
       if (!toevoegen) await this.highlighter.clear("select");
-      if (Object.keys(map).length) await this.highlighter.highlightByID("select", map, !toevoegen, false);
+      if (Object.keys(map).length) await this.highlighter.highlightByID("select", map, !toevoegen, inzoomen);
       await this.fragments.core.update(true);
     } finally {
       this.stil = false;

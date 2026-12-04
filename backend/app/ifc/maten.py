@@ -225,6 +225,41 @@ def bovenvlak(vorm: Vorm) -> float:
     return float(opp[nz > SCHUIN].sum())
 
 
+def plaatrichting(vorm: Vorm) -> np.ndarray:
+    """Richting loodrecht op een plaat (vloer, dak): de normaal van het grootste platte vlak."""
+    v = vorm.vlakvectoren
+    opp = np.linalg.norm(v, axis=1)
+    ok = opp > 1e-12
+    n = v[ok] / opp[ok, None]
+    n = np.where(n[:, 2:3] < 0, -n, n)  # boven- en onderkant tellen als dezelfde richting
+    sleutels, terug = np.unique(np.round(n, 3), axis=0, return_inverse=True)
+    totaal = np.bincount(terug.reshape(-1), weights=opp[ok])
+    richting = sleutels[int(np.argmax(totaal))].astype(float)
+    return richting / np.linalg.norm(richting)
+
+
+def dikte_plaat(vorm: Vorm) -> float:
+    """Dikte van een vloer of dak in m, loodrecht op het plaatvlak gemeten.
+
+    Bij een vlakke vloer is dat gewoon de hoogte; bij een schuin dak de echte plaatdikte (niet de
+    hoogte inclusief de helling). Bij een plaat met afschot: de grootste dikte.
+    """
+    return float(np.ptp(vorm.punten @ plaatrichting(vorm)))
+
+
+def bovenvlak_plaat(vorm: Vorm) -> float:
+    """Bovenvlak van een vloer of dak in m2: vlakken die naar boven kijken, zonder de kopse kanten.
+
+    Bij een schuin dak kijkt de kopse kant aan de onderkant ook een beetje omhoog; die staat haaks op
+    het dakvlak en telt dus niet mee.
+    """
+    v = vorm.vlakvectoren
+    opp = np.linalg.norm(v, axis=1)
+    n = np.divide(v, opp[:, None], out=np.zeros_like(v), where=opp[:, None] > 0)
+    niet_kops = np.abs(n @ plaatrichting(vorm)) > SCHUIN
+    return float(opp[(n[:, 2] > SCHUIN) & niet_kops].sum())
+
+
 def totaal_oppervlak(vorm: Vorm) -> float:
     """Het oppervlak van alle buitenvlakken samen (boven, onder, zijkanten, koppen), in m2."""
     return float(np.linalg.norm(vorm.vlakvectoren, axis=1).sum())
@@ -281,6 +316,21 @@ def _vlakoppervlakken(punten: np.ndarray, driehoeken: np.ndarray) -> dict[tuple,
             uit[sleutel] = (uit[sleutel][0], uit[sleutel][1] + float(o))
         else:
             uit[sleutel] = (normaal, float(o))
+    return uit
+
+
+def vlakken_met_sparingen_terug(lijst: list[Vlak], dieptericting: np.ndarray, sparing_opp: float) -> list[Vlak]:
+    """Gat al in de vorm: tel de sparingen weer op bij het grootste vlak aan elke kant (de zijvlakken).
+
+    Alleen de twee grote vlakken dwars op de diepte van het element (bij een wand: de zijvlakken)
+    krijgen hun bruto terug; de vlakken die er al stonden zijn netto.
+    """
+    uit = [v.model_copy() for v in lijst]
+    for teken in (1, -1):
+        kant = [v for v in uit if teken * float(np.dot(v.normaal, dieptericting)) > RICHTING]
+        if kant:
+            grootste = max(kant, key=lambda v: v.netto)
+            grootste.bruto = grootste.netto + sparing_opp
     return uit
 
 
@@ -425,8 +475,24 @@ def _vormen(f: ifcopenshell.file, producten: list, bruto: bool) -> dict[int, tup
     return uit
 
 
-def _maten_voor(soort: str, b: Vorm, sparingen: list[SparingMaten], el) -> dict[str, float]:
+def sparingen_zitten_in_vorm(volume_vorm_zonder: float, volume_vorm_met: float,
+                             sparingen: list[SparingMaten]) -> bool:
+    """Zit het gat van de sparingen al in de vorm van het element zelf?
+
+    Sommige programma's exporteren een wand mét gat (als Brep) én met een losse sparing
+    (IfcOpeningElement). Dan is de vorm "zonder sparingen" al netto. Dat herkennen we doordat het
+    weglaten van de sparingen de vorm (bijna) niet verandert, terwijl de sparingen wel inhoud hebben.
+    """
+    inhoud = sum(s.volume for s in sparingen)
+    return inhoud > 1e-6 and (volume_vorm_zonder - volume_vorm_met) < 0.05 * inhoud
+
+
+def _maten_voor(soort: str, b: Vorm, sparingen: list[SparingMaten], el, in_vorm: bool = False) -> dict[str, float]:
+    """Maten per soort. in_vorm: het gat zit al in de vorm, dan is de vorm netto en bruto = vorm + sparingen."""
     lx, ly, lz = afmetingen(b)
+    sp_vol = sum(s.volume for s in sparingen) if in_vorm else 0.0
+    sp_opp = sum(s.oppervlak for s in sparingen) if in_vorm else 0.0
+    sp_dag = sum(s.dagkanten for s in sparingen) if in_vorm else 0.0
     w: dict[str, float] = {}
     if soort == "kozijn":
         schaal = uu.calculate_unit_scale(el.file)
@@ -435,20 +501,20 @@ def _maten_voor(soort: str, b: Vorm, sparingen: list[SparingMaten], el) -> dict[
         return {"aantal": 1.0, "breedte": breedte, "hoogte": hoogte, "oppervlak": breedte * hoogte,
                 "omtrek": 2 * (breedte + hoogte), "volume_bruto": volume(b)}
 
-    vb = volume(b)
+    vb = volume(b) + sp_vol
     w["volume_bruto"] = vb
     w["volume_netto"] = netto(vb, (s.volume for s in sparingen))
-    to = totaal_oppervlak(b)
+    to = totaal_oppervlak(b) + 2 * sp_opp - sp_dag
     w["totaal_oppervlak_bruto"] = to
     w["totaal_oppervlak_netto"] = to - 2 * sum(s.oppervlak for s in sparingen) + sum(s.dagkanten for s in sparingen)
     if soort == "wand":
         w.update(lengte=lx, hoogte=lz, dikte=ly, bovenvlak=bovenvlak(b))
-        zb = zijvlak_per_zijde(b)
+        zb = zijvlak_per_zijde(b) + sp_opp
         w["zijvlak_bruto_per_zijde"] = zb
         w["zijvlak_netto_per_zijde"] = netto(zb, (s.oppervlak for s in sparingen))
     elif soort == "vloer":
-        bv = bovenvlak(b)
-        w.update(lengte=lx, breedte=ly, dikte=lz, bovenvlak=bv,
+        bv = bovenvlak_plaat(b) + sp_opp
+        w.update(lengte=lx, breedte=ly, dikte=dikte_plaat(b), bovenvlak=bv,
                  bovenvlak_netto=netto(bv, (s.oppervlak for s in sparingen)),
                  zijvlak_rondom=zijvlak_rondom(b), omtrek=omtrek_bovenaanzicht(b))
     elif soort in ("kolom", "balk"):
@@ -497,12 +563,18 @@ def meet_model(model: IfcModel, config: Optional[dict] = None) -> dict[str, Elem
                 volume=vol, dagkanten=dagkanten(b, o, diepte),
                 gevuld_met=vulling.Name if vulling is not None else None))
 
-        m.waarden = _maten_voor(soort, b, m.sparingen, el)
+        n_shape = netto_shapes.get(el.id())
+        in_vorm = n_shape is not None and sparingen_zitten_in_vorm(volume(b), volume(_vorm(n_shape, assen)), m.sparingen)
+        if in_vorm:
+            m.waarschuwingen.append("De sparingen zitten al in de vorm van dit element (zo geëxporteerd). "
+                                    "Bruto is teruggerekend: vorm + opgegeven sparingen; netto = de vorm.")
+        m.waarden = _maten_voor(soort, b, m.sparingen, el, in_vorm)
         m.eenheden = {k: LABELS[k][1] for k in m.waarden}
         m.labels = {k: LABELS[k][0] for k in m.waarden}
 
-        n_shape = netto_shapes.get(el.id())
         m.vlakken = vlakken(shape, n_shape)
+        if in_vorm:
+            m.vlakken = vlakken_met_sparingen_terug(m.vlakken, assen[diepte], sum(s.oppervlak for s in m.sparingen))
         if n_shape is not None and "volume_netto" in m.waarden:
             melding = controle_netto(m.waarden["volume_netto"], volume(_vorm(n_shape, assen)))
             if melding:
