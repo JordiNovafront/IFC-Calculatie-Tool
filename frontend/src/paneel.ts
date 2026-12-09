@@ -21,7 +21,7 @@ export function eigenschappenHtml(d: ElementDetail): string {
   const sparingen = m.sparingen.length ? `
     <h3>Opgegeven sparingen</h3>
     <table data-testid="sparingen"><tr><th>Sparing</th><th>b × h</th><th>Opp. / volume</th><th>Dagkanten</th></tr>
-    ${m.sparingen.map((s) => `<tr><td>${esc(s.naam ?? s.global_id)}${s.gevuld_met ? `<div class="klein">gevuld met: ${esc(s.gevuld_met)}</div>` : ""}</td>
+    ${m.sparingen.map((s) => `<tr><td>${esc(s.naam ?? s.global_id)}${s.gevuld_met ? `<div class="klein">gevuld met: ${esc(s.gevuld_met)}</div>` : ""}${s.al_in_vorm ? `<div class="klein">gat zit al in de vorm</div>` : ""}</td>
       <td class="getal">${getal(s.breedte)} ×<br>${getal(s.hoogte)} m</td><td class="getal">${metEenheid(s.oppervlak, "m2")}<div class="klein">${metEenheid(s.volume, "m3", 3)}</div></td><td class="getal">${metEenheid(s.dagkanten, "m2")}</td></tr>`).join("")}
     </table>` : "";
   const vergelijking = m.vergelijking.length ? `
@@ -76,7 +76,7 @@ export function rapportHtml(r: Importrapport): string {
     <h2>Importrapport</h2>
     <dl class="kenmerken">
       <dt>Bestand</dt><dd>${esc(r.bestand)}</dd><dt>Schema</dt><dd>${esc(r.schema_naam)}</dd>
-      <dt>Eenheid</dt><dd>${esc(r.lengte_eenheid)}</dd><dt>Elementen</dt><dd>${r.aantal_elementen}</dd>
+      <dt>Eenheid</dt><dd>${esc(r.lengte_eenheid)}</dd><dt>Elementen</dt><dd>${r.aantal_elementen}</dd>${r.aantal_onderdelen ? `<dt>Onderdelen</dt><dd data-testid="aantal-onderdelen">${r.aantal_onderdelen} (lagen; tellen niet los)</dd>` : ""}
     </dl>
     <h3>Per IFC-klasse</h3>
     <table>${klassen.map(([k, n]) => `<tr data-testid="klasse-${esc(k)}"><td>${esc(k)}</td><td class="getal">${n}</td></tr>`).join("")}</table>
@@ -85,7 +85,7 @@ export function rapportHtml(r: Importrapport): string {
     ${r.verdiepingen.map((v) => `<tr><td>${esc(v.naam ?? "(geen naam)")}</td><td class="getal">${v.hoogte === null ? "–" : `${getal(v.hoogte, 3)} m`}</td><td class="getal">${v.aantal_elementen}</td></tr>`).join("")}
     </table>
     ${lijstElementen("Elementen zonder geometrie", r.zonder_geometrie, "Geen elementen zonder geometrie.")}
-    ${(r.vorm_in_onderdelen ?? []).length ? lijstElementen("Vorm in onderdelen (bijv. lagen; volume = som van de onderdelen)", r.vorm_in_onderdelen, "") : ""}
+    ${(r.vorm_in_onderdelen ?? []).length ? lijstElementen("Element in lagen (telt als 1 element; maten van de lagen samen)", r.vorm_in_onderdelen, "") : ""}
     ${lijstElementen("Elementen zonder materiaal", r.zonder_materiaal, "Geen elementen zonder materiaal.")}
     ${lijstElementen("Elementen zonder verdieping", r.zonder_verdieping, "Geen elementen zonder verdieping.")}`;
 }

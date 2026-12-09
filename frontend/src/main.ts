@@ -1,6 +1,6 @@
 // Hoofdpagina: IFC openen, modelboom, eigenschappen, 3D-blok, importrapport en metingen.
 import * as api from "./api";
-import { filter, groepeer, type BoomElement, type Indeling } from "./modelboom";
+import { filter, groepeer, metOnderdelen, naarElementen, zonderOnderdelen, type BoomElement, type Indeling } from "./modelboom";
 import { metEenheid } from "./opmaak";
 import { blokHtml, eigenschappenHtml, rapportHtml } from "./paneel";
 import { Viewer, type Meting, type Modus } from "./viewer";
@@ -28,7 +28,13 @@ function zetStatus(tekst: string, soort: "" | "ok" | "fout" = "") {
 }
 
 const viewer = await Viewer.maak($("#viewer"));
-viewer.onSelectie = (guids) => void toonSelectie(guids);
+viewer.onSelectie = async (guids) => {
+  // Klik op een laag (onderdeel) = het hele element: dat oplichten met al zijn lagen.
+  const ouders = naarElementen(guids, elementen);
+  const oplichten = metOnderdelen(ouders, elementen);
+  if (oplichten.length !== guids.length || oplichten.some((g) => !guids.includes(g))) await viewer.selecteer(oplichten);
+  await toonSelectie(ouders);
+};
 viewer.onMeting = (m) => { metingen.push(m); toonMetingen(); };
 viewer.vlakkenVan = async (guid) => (modelId ? (await api.element(modelId, guid)).maten.vlakken ?? [] : []);
 
@@ -48,7 +54,7 @@ async function openBestand(bestand: File) {
     await toonSelectie([]);
     metingen = []; toonMetingen();
     const sec = ((performance.now() - start) / 1000).toLocaleString("nl-NL", { maximumFractionDigits: 1 });
-    zetStatus(`Model geladen: ${bestand.name} – ${elementen.length} elementen (${sec} s)`, "ok");
+    zetStatus(`Model geladen: ${bestand.name} – ${zonderOnderdelen(elementen).length} elementen (${sec} s)`, "ok");
   } catch (fout) {
     zetStatus(`Openen mislukt: ${(fout as Error).message}`, "fout");
   }
@@ -86,7 +92,7 @@ function indeling(): Indeling {
 
 function tekenBoom() {
   if (!elementen.length) return;
-  const groepen = groepeer(filter(elementen, zoekveld.value), indeling(), verdiepingVolgorde);
+  const groepen = groepeer(filter(zonderOnderdelen(elementen), zoekveld.value), indeling(), verdiepingVolgorde);
   boomLijst.replaceChildren();
   if (!groepen.length) { boomLijst.innerHTML = `<p class="leeg">Geen elementen gevonden.</p>`; return; }
   for (const g of groepen) {
@@ -126,7 +132,7 @@ boomLijst.addEventListener("click", (e) => {
       ? (selectie.includes(guid) ? selectie.filter((g) => g !== guid) : [...selectie, guid])
       : [guid];
     selectie = nieuw;
-    await viewer.selecteer(nieuw, false, !ctrl);  // gewone klik: inzoomen op het element
+    await viewer.selecteer(metOnderdelen(nieuw, elementen), false, !ctrl);  // gewone klik: inzoomen op het element
     await toonSelectie(nieuw);
   }).catch((fout) => zetStatus(`Selecteren mislukt: ${(fout as Error).message}`, "fout"));
 });

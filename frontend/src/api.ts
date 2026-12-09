@@ -5,7 +5,7 @@ import type { Vlak } from "./vlak";
 export interface VerdiepingInfo { global_id: string; naam: string | null; hoogte: number | null; aantal_elementen: number }
 export interface ElementVerwijzing { global_id: string; ifc_klasse: string; naam: string | null }
 export interface Importrapport {
-  bestand: string; schema_naam: string; lengte_eenheid: string; aantal_elementen: number;
+  bestand: string; schema_naam: string; lengte_eenheid: string; aantal_elementen: number; aantal_onderdelen?: number;
   per_klasse: Record<string, number>; verdiepingen: VerdiepingInfo[];
   zonder_geometrie: ElementVerwijzing[]; zonder_materiaal: ElementVerwijzing[]; zonder_verdieping: ElementVerwijzing[];
   vorm_in_onderdelen: ElementVerwijzing[];
@@ -13,6 +13,7 @@ export interface Importrapport {
 export interface SparingMaten {
   global_id: string; naam: string | null; breedte: number; hoogte: number; oppervlak: number; volume: number;
   dagkanten: number; gevuld_met: string | null;
+  al_in_vorm?: boolean;
 }
 export interface Vergelijking { maat: string; eigen: number; ifc_naam: string | null; ifc_waarde: number | null; afwijking_procent: number | null }
 export interface ElementMaten {

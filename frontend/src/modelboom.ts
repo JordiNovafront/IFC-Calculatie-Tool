@@ -8,6 +8,8 @@ export interface BoomElement {
   materiaal: string | null;
   verdieping: string | null;
   soort: string;
+  /** GlobalId van het element waar dit een onderdeel (laag) van is; telt niet los (Bastiaan, 09-12-2026). */
+  onderdeel_van?: string | null;
 }
 
 export type Indeling = "verdieping" | "klasse";
@@ -47,4 +49,22 @@ export function filter(elementen: BoomElement[], zoekterm: string): BoomElement[
   return elementen.filter((e) =>
     [e.naam, e.type_naam, e.ifc_klasse, e.materiaal, e.global_id].some((v) => v && v.toLowerCase().includes(z)),
   );
+}
+
+/** Alleen de elementen zelf: onderdelen (bijv. lagen van een wand) staan niet los in de modelboom. */
+export function zonderOnderdelen(elementen: BoomElement[]): BoomElement[] {
+  return elementen.filter((e) => !e.onderdeel_van);
+}
+
+/** Een aangeklikt onderdeel (laag) wordt het element waar het bij hoort. Volgorde blijft, dubbele vallen weg. */
+export function naarElementen(guids: string[], elementen: BoomElement[]): string[] {
+  const ouder = new Map(elementen.filter((e) => e.onderdeel_van).map((e) => [e.global_id, e.onderdeel_van!]));
+  return [...new Set(guids.map((g) => ouder.get(g) ?? g))];
+}
+
+/** De elementen plus hun onderdelen: om in 3D het hele element op te lichten (de lagen zijn de vorm). */
+export function metOnderdelen(guids: string[], elementen: BoomElement[]): string[] {
+  const kinderen = new Map<string, string[]>();
+  for (const e of elementen) if (e.onderdeel_van) kinderen.set(e.onderdeel_van, [...(kinderen.get(e.onderdeel_van) ?? []), e.global_id]);
+  return [...new Set(guids.flatMap((g) => [g, ...(kinderen.get(g) ?? [])]))];
 }

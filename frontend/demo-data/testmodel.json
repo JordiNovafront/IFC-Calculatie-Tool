@@ -17,6 +17,7 @@
     "ifc_klasse": "IfcWall",
     "materiaal": "Beton C30/37",
     "naam": "Betonwand",
+    "onderdeel_van": null,
     "type_naam": "Betonwand 300",
     "verdieping": "00 Begane grond"
    },
@@ -49,6 +50,7 @@
     "soort": "wand",
     "sparingen": [
      {
+      "al_in_vorm": false,
       "breedte": 1.0,
       "dagkanten": 1.5,
       "gevuld_met": "Houten kozijn",
@@ -232,6 +234,7 @@
     "ifc_klasse": "IfcColumn",
     "materiaal": "Beton C30/37",
     "naam": "Betonkolom",
+    "onderdeel_van": null,
     "type_naam": "Betonkolom 400x400",
     "verdieping": "00 Begane grond"
    },
@@ -378,6 +381,7 @@
     "ifc_klasse": "IfcWall",
     "materiaal": "Kalkzandsteen",
     "naam": "Kalkzandsteenwand",
+    "onderdeel_van": null,
     "type_naam": "Kalkzandsteenwand 100",
     "verdieping": "00 Begane grond"
    },
@@ -548,6 +552,7 @@
     "ifc_klasse": "IfcSlab",
     "materiaal": "Beton C30/37",
     "naam": "Betonvloer",
+    "onderdeel_van": null,
     "type_naam": "Betonvloer 250",
     "verdieping": "00 Begane grond"
    },
@@ -725,6 +730,7 @@
     "ifc_klasse": "IfcWindow",
     "materiaal": "Hout meranti",
     "naam": "Houten kozijn",
+    "onderdeel_van": null,
     "type_naam": "Houten kozijn 67x114",
     "verdieping": "00 Begane grond"
    },
@@ -888,6 +894,7 @@
    "ifc_klasse": "IfcColumn",
    "materiaal": "Beton C30/37",
    "naam": "Betonkolom",
+   "onderdeel_van": null,
    "soort": "kolom",
    "type_naam": "Betonkolom 400x400",
    "verdieping": "00 Begane grond"
@@ -897,6 +904,7 @@
    "ifc_klasse": "IfcSlab",
    "materiaal": "Beton C30/37",
    "naam": "Betonvloer",
+   "onderdeel_van": null,
    "soort": "vloer",
    "type_naam": "Betonvloer 250",
    "verdieping": "00 Begane grond"
@@ -906,6 +914,7 @@
    "ifc_klasse": "IfcWall",
    "materiaal": "Beton C30/37",
    "naam": "Betonwand",
+   "onderdeel_van": null,
    "soort": "wand",
    "type_naam": "Betonwand 300",
    "verdieping": "00 Begane grond"
@@ -915,6 +924,7 @@
    "ifc_klasse": "IfcWall",
    "materiaal": "Kalkzandsteen",
    "naam": "Kalkzandsteenwand",
+   "onderdeel_van": null,
    "soort": "wand",
    "type_naam": "Kalkzandsteenwand 100",
    "verdieping": "00 Begane grond"
@@ -924,6 +934,7 @@
    "ifc_klasse": "IfcWindow",
    "materiaal": "Hout meranti",
    "naam": "Houten kozijn",
+   "onderdeel_van": null,
    "soort": "kozijn",
    "type_naam": "Houten kozijn 67x114",
    "verdieping": "00 Begane grond"
@@ -934,6 +945,7 @@
   "model_id": "demo",
   "rapport": {
    "aantal_elementen": 5,
+   "aantal_onderdelen": 0,
    "bestand": "testmodel_ifc4.ifc",
    "lengte_eenheid": "mm",
    "per_klasse": {

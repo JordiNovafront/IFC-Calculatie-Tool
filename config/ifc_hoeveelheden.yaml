@@ -9,6 +9,8 @@
 #
 # Beslissingen Bastiaan (02-12-2026): voorlopig bruto; sparingen apart opgegeven;
 # zijvlak kolom = rondom; zijvlak vloer = de kant (plus omtrek in m1).
+# Beslissingen Bastiaan (09-12-2026): zijvlak balk = alleen de zijkanten; element in lagen = 1 element;
+# gat in een vloer = sparing (rand telt niet in de omtrek); voorzetwand: wanddikte uit het IFC (Width).
 
 versie: 1
 
@@ -45,8 +47,9 @@ base_quantities:
     volume_bruto: [GrossVolume]
     volume_netto: [NetVolume]
   balk:
+    # Zijvlak balk = alleen de zijkanten (Bastiaan, 09-12-2026). OuterSurfaceArea telt rondom
+    # (incl. onder- en bovenkant) en is dus geen vergelijking voor onze maat.
     lengte: [Length]
-    zijvlak_rondom: [OuterSurfaceArea]
     volume_bruto: [GrossVolume]
     volume_netto: [NetVolume]
   kozijn:

@@ -30,6 +30,9 @@ class Element(BaseModel):
     type_naam: Optional[str] = None
     materiaal: Optional[str] = None  # None = geen materiaal in het model (komt in het importrapport)
     verdieping: Optional[str] = None  # None = niet aan een verdieping gekoppeld
+    # GlobalId van het element waar dit een onderdeel van is (bijv. een laag van een wand). Zo'n onderdeel
+    # telt niet los mee: het element als geheel telt (Bastiaan, 09-12-2026: "1 element").
+    onderdeel_van: Optional[str] = None
 
 
 class Hoeveelheidskolom(BaseModel):

@@ -9,7 +9,7 @@ Volledig stappenplan: `docs/stappenplan.md` (origineel: `referentie/Stappenplan_
 | Fase | Inhoud | Status | Tag |
 |---|---|---|---|
 | 0 | Projectopzet, datamodel, testmodel, excel_mapping.yaml | akkoord (Jordi, 02-12-2026; 89 tests groen) | `fase-0-akkoord` |
-| 1 | IFC importeren, viewer, meten, importrapport | wacht op akkoord (04-12-2026; pytest 322, Vitest 20, Playwright 9+2 groen) | – |
+| 1 | IFC importeren, viewer, meten, importrapport | wacht op akkoord (09-12-2026; pytest 329, Vitest 23, Playwright 9+2 groen) | – |
 | 2 | Elementen koppelen aan STABU (koppeltabel, handmatig, bewaren) | open | – |
 | 3 | Hoeveelheden berekenen, overzicht, ingekleurd 3D | open | – |
 | 4 | Meetinstellingen en aan/uitvinken, profiel "BMN standaard" | open | – |
@@ -138,7 +138,8 @@ tools/
 
 ## Datamodel (backend/app/datamodel.py)
 
-- **Element**: `global_id`, `ifc_klasse`, `naam`, `type_naam`, `materiaal`, `verdieping`.
+- **Element**: `global_id`, `ifc_klasse`, `naam`, `type_naam`, `materiaal`, `verdieping`, `onderdeel_van`
+  (GlobalId van het element waar een laag/onderdeel bij hoort; onderdelen tellen niet los).
   Leeg materiaal/verdieping = `None` (komt in het importrapport, fase 1).
 - **Calculatieregel**: één blok in de uittrekstaat (titel + kopregel + invoerrijen + totaal).
   `id` = `<hoofdstuk>.<volgnummer>` (bijv. `21.05`), want titels zijn niet uniek.
@@ -216,26 +217,29 @@ Elk bouwelement: materiaal (IfcMaterial), type, verdieping en base quantities.
 - **Correcties na de steekproef** (04-12-2026, geen bouwkundige keuzes):
   - balklengte langs de balk zelf (de plaatsing ligt niet altijd langs de balk);
   - gat al in de vorm (Brep) + IfcOpeningElement: niet dubbel aftrekken; bruto = vorm + sparingen;
-  - elementen met alleen een as en hun vorm in onderdelen: apart in het importrapport, volume = som;
+  - elementen met alleen een as en hun vorm in onderdelen: apart in het importrapport (sinds 09-12: als 1 element gemeten);
   - vloer: `Width` = dikte (IFC-norm), `Depth` = breedte; dikte en bovenvlak loodrecht op de plaat
     (schuin dak: kopse kant telt niet als bovenvlak).
 
+- **Antwoorden Bastiaan op de open vragen van de steekproef** (via Jordi, 09-12-2026):
+  1. Wandlengte: de daadwerkelijke (getekende) lengte; overlap bij aansluitingen niet dubbel rekenen.
+  2. Zijvlak balk = alleen de zijkanten (maat `zijvlak_zijkanten`; geen vergelijking met OuterSurfaceArea).
+  3. Element in lagen = 1 element: maten van de lagen samen (raakvlakken tussen lagen en vlakken aan de
+     spouw tellen niet als buitenvlak). De lagen staan niet in de modelboom en tellen niet in het rapport;
+     een klik op een laag selecteert het element.
+  4. Gat in de vorm van een vloer (zonder losse sparing) = sparing ("Gat in de vorm"); bruto = met het gat
+     dicht. De rand van het gat telt niet in de omtrek en niet in het zijvlak rondom. Een gat telt alleen als
+     je er van boven dwars doorheen kijkt (bij lagen: door alle lagen).
+  5. Voorzetwand waarvan alleen de afwerkplaat is getekend: wanddikte uit het IFC (Width; regelwerk + plaat).
+     Regel in de tool: getekende dikte meer dan 10 % dunner dan Width → dikte = Width, volume = zijvlak × Width.
+- Omtrek in de plattegrond: punten op dezelfde plek in de plattegrond tellen als één punt (vloer met
+  afschot in treden: de overgangen tussen hoogtes zijn geen rand). (09-12-2026, geen bouwkundige keuze)
+
 ## Open vragen voor Bastiaan
 
-Uit de steekproef op een echt projectmodel (04-12-2026). De concrete getallen staan niet in de repo
-(openbaar); Jordi heeft ze. De tool rekent met de getekende 3D-vorm; base quantities komen uit het
-tekenprogramma.
+De concrete getallen van het projectmodel staan niet in de repo (openbaar); Jordi heeft ze.
 
-1. **Wandlengte bij aansluitingen**: bij een deel van de wanden wijkt de IFC-lengte af van de getekende
-   vorm na de wandaansluiting. Rekenen we met de getekende vorm, of moet de overlap bij aansluitingen mee?
-2. **Zijvlak van een balk**: de tool telt nu alleen de verticale zijkanten; het IFC (OuterSurfaceArea) telt
-   rondom, inclusief onder- en bovenkant. Welke is goed (bijv. bekisting of conservering staal)?
-3. **Elementen in lagen**: elementen met hun vorm in onderdelen (lagen per materiaal,
-   IfcBuildingElementPart). De tool toont nu het volume als som. Koppelen we straks het geheel of per laag
-   (bijv. binnenblad, isolatie, buitenblad)? (fase 2)
-4. **Gaten in een vloer zonder sparing**: sommige vloeren hebben een gat in de vorm zelf (geen losse
-   sparing). Telt zo'n gat als sparing (bruto = met het gat dicht)? En hoort de rand van het gat bij de omtrek?
-5. **Kozijnmaat**: bij een deel van de kozijnen verschilt de kozijnmaat (OverallWidth) van de buitenmaat in
-   de base quantities. Welke maat aanhouden?
-6. **Lamellen/voorzetwanden**: getekende vorm dunner dan de nominale dikte in het IFC. Volume uit de vorm
-   aanhouden?
+1. **Kozijnmaat** (uit de steekproef van 04-12-2026): bij een deel van de kozijnen verschilt de kozijnmaat
+   (OverallWidth) van de buitenmaat in de base quantities. Welke maat aanhouden?
+2. **Voorzetwand, ter bevestiging**: is de regel "getekende dikte meer dan 10 % dunner dan de IFC-dikte →
+   rekenen met de IFC-dikte" goed, ook voor andere wanden dan voorzetwanden?

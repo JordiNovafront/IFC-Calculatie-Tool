@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filter, groepeer, type BoomElement } from "./modelboom";
+import { filter, groepeer, metOnderdelen, naarElementen, zonderOnderdelen, type BoomElement } from "./modelboom";
 
 const elementen: BoomElement[] = [
   { global_id: "a", ifc_klasse: "IfcWall", naam: "Betonwand", type_naam: "Betonwand 300", materiaal: "Beton", verdieping: "00 BG", soort: "wand" },
@@ -29,5 +29,23 @@ describe("filter", () => {
     expect(filter(elementen, "ifcwall").map((e) => e.global_id)).toEqual(["a", "d"]);
     expect(filter(elementen, "beton").length).toBe(3);
     expect(filter(elementen, "").length).toBe(4);
+  });
+});
+
+describe("onderdelen (lagen) tellen niet los", () => {
+  const metLagen: BoomElement[] = [
+    ...elementen,
+    { global_id: "w", ifc_klasse: "IfcWall", naam: "Spouwmuur", type_naam: null, materiaal: null, verdieping: "00 BG", soort: "wand" },
+    { global_id: "w1", ifc_klasse: "IfcBuildingElementPart", naam: "Binnenblad", type_naam: null, materiaal: "Kalkzandsteen", verdieping: "00 BG", soort: "overig", onderdeel_van: "w" },
+    { global_id: "w2", ifc_klasse: "IfcBuildingElementPart", naam: "Isolatie", type_naam: null, materiaal: "PIR", verdieping: "00 BG", soort: "overig", onderdeel_van: "w" },
+  ];
+  it("modelboom zonder de lagen", () => {
+    expect(zonderOnderdelen(metLagen).map((e) => e.global_id)).toEqual(["a", "b", "c", "d", "w"]);
+  });
+  it("klik op een laag = het element", () => {
+    expect(naarElementen(["a", "w1", "w2"], metLagen)).toEqual(["a", "w"]);
+  });
+  it("element oplichten met zijn lagen", () => {
+    expect(metOnderdelen(["w", "a"], metLagen)).toEqual(["w", "w1", "w2", "a"]);
   });
 });

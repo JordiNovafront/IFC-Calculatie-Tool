@@ -6,6 +6,9 @@ in het model zit en somt op wat ontbreekt, zodat een modelfout herkend wordt als
 
 Wat telt als element: alle fysieke onderdelen (IfcElement), behalve sparingen en andere
 "features" (IfcFeatureElement) en virtuele elementen (IfcVirtualElement).
+
+Onderdelen van een element (bijv. de lagen van een wand, IfcBuildingElementPart) worden wel ingelezen
+(voor de 3D-weergave), maar tellen niet los: het element als geheel telt (Bastiaan, 09-12-2026).
 """
 from __future__ import annotations
 
@@ -49,7 +52,8 @@ class Importrapport(BaseModel):
     bestand: str
     schema_naam: str
     lengte_eenheid: str
-    aantal_elementen: int
+    aantal_elementen: int  # zonder de onderdelen
+    aantal_onderdelen: int = 0  # onderdelen van elementen (bijv. lagen), tellen niet los
     per_klasse: dict[str, int]
     verdiepingen: list[VerdiepingInfo]
     zonder_geometrie: list[ElementVerwijzing] = Field(default_factory=list)
@@ -151,6 +155,15 @@ def onderdelen(el: ifcopenshell.entity_instance) -> list:
             if o.is_a("IfcElement")]
 
 
+def onderdeel_van(el: ifcopenshell.entity_instance) -> Optional[ifcopenshell.entity_instance]:
+    """Het element waar dit element een onderdeel van is (bijv. de wand van een laag), of None."""
+    for rel in getattr(el, "Decomposes", None) or []:
+        ouder = rel.RelatingObject
+        if ouder.is_a("IfcElement") and is_element(ouder):
+            return ouder
+    return None
+
+
 def lengte_eenheid(f: ifcopenshell.file) -> str:
     eenheid = uu.get_project_unit(f, "LENGTHUNIT")
     if eenheid is None:
@@ -194,11 +207,15 @@ def lees_ifc(pad: Path | str) -> IfcModel:
             continue
         typ = ue.get_type(el)
         verdieping = verdieping_van(el)
+        ouder = onderdeel_van(el)
         element = Element(global_id=el.GlobalId, ifc_klasse=el.is_a(), naam=_tekst(el.Name),
                           type_naam=_tekst(typ.Name) if typ is not None else None,
                           materiaal=materiaal_naam(el),
-                          verdieping=_tekst(verdieping.Name) if verdieping is not None else None)
+                          verdieping=_tekst(verdieping.Name) if verdieping is not None else None,
+                          onderdeel_van=ouder.GlobalId if ouder is not None else None)
         elementen.append(element)
+        if ouder is not None:
+            continue  # een onderdeel telt niet los mee in het rapport
         verwijzing = ElementVerwijzing(global_id=el.GlobalId, ifc_klasse=el.is_a(), naam=element.naam)
         if not heeft_geometrie(el):
             if any(heeft_geometrie(o) for o in onderdelen(el)):
@@ -223,8 +240,9 @@ def lees_ifc(pad: Path | str) -> IfcModel:
 
     rapport = Importrapport(
         bestand=pad.name, schema_naam=schema, lengte_eenheid=lengte_eenheid(f),
-        aantal_elementen=len(elementen),
-        per_klasse=dict(sorted(Counter(e.ifc_klasse for e in elementen).items())),
+        aantal_elementen=sum(e.onderdeel_van is None for e in elementen),
+        aantal_onderdelen=sum(e.onderdeel_van is not None for e in elementen),
+        per_klasse=dict(sorted(Counter(e.ifc_klasse for e in elementen if e.onderdeel_van is None).items())),
         verdiepingen=verdiepingen,
         zonder_geometrie=zonder_geo, zonder_materiaal=zonder_mat, zonder_verdieping=zonder_verd,
         vorm_in_onderdelen=in_onderdelen,
