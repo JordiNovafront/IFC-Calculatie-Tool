@@ -51,6 +51,9 @@ wordt nooit gewijzigd.
    - De metingen staan rechts onder elkaar met totalen; "Metingen wissen" maakt de lijst leeg.
    - Klik in de modelboom zoomt in op het element (Ctrl+klik niet).
    - Terug naar aanklikken: knop *Selecteren*.
+8. **Alleen selectie**: selecteer bijv. de vloer en (Ctrl+klik) de kolom en klik op *Alleen selectie*: de rest
+   verdwijnt. Een andere selectie terwijl de knop aan staat, wordt meteen de zichtbare set. Nog een keer
+   klikken = alles weer zichtbaar. Bij een element in lagen blijven alle lagen zichtbaar.
 
 ## Laadtijd van een echt project (alleen op de eigen pc)
 

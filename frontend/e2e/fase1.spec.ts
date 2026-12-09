@@ -50,6 +50,28 @@ test("modelboom: verdieping met 5 elementen, zoeken op 'kolom' laat 1 element ov
   await expect(boom.getByTestId("groep-IfcColumn")).toContainText("(1)");
 });
 
+test("alleen selectie tonen: vloer en kolom zichtbaar, de rest verborgen; uit = alles weer zichtbaar", async ({ page }) => {
+  await laadTestmodel(page);
+  const knop = page.getByRole("button", { name: "Alleen selectie" });
+  await expect(knop).toBeDisabled();
+  const zichtbaar = () => page.evaluate(() => (window as any).__ifcTool.zichtbaar());
+  const alles = await zichtbaar();
+  expect(alles.length).toBeGreaterThanOrEqual(5);
+  const boom = page.getByTestId("modelboom");
+  await boom.locator(`[data-guid="${el.betonvloer.global_id}"]`).click();
+  await boom.locator(`[data-guid="${el.betonkolom.global_id}"]`).click({ modifiers: ["Control"] });
+  await expect(knop).toBeEnabled();
+  await knop.click();
+  await expect(knop).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(async () => (await zichtbaar()).sort()).toEqual([el.betonkolom.global_id, el.betonvloer.global_id].sort());
+  // andere selectie terwijl de knop aan staat: alleen die is zichtbaar
+  await boom.locator(`[data-guid="${el.betonwand.global_id}"]`).click();
+  await expect.poll(zichtbaar).toEqual([el.betonwand.global_id]);
+  await knop.click();
+  await expect(knop).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(async () => (await zichtbaar()).length).toBe(alles.length);
+});
+
 test("klik in de modelboom: element oplichten en paneel met eigenschappen", async ({ page }) => {
   await laadTestmodel(page);
   await page.getByTestId("modelboom").locator(`[data-guid="${el.betonvloer.global_id}"]`).click();

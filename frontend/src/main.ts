@@ -21,6 +21,8 @@ let verdiepingVolgorde: string[] = [];
 let selectie: string[] = [];
 let metingen: Meting[] = [];
 let selectieTeller = 0;
+let alleenSelectie = false;
+const knopAlleen = $<HTMLButtonElement>("[data-actie=alleen-selectie]");
 
 function zetStatus(tekst: string, soort: "" | "ok" | "fout" = "") {
   status.textContent = tekst;
@@ -50,6 +52,7 @@ async function openBestand(bestand: File) {
     elementen = await api.elementen(modelId);
     tekenBoom();
     zetStatus(`"${bestand.name}" wordt in 3D geladen…`);
+    zetAlleenSelectie(false);
     await viewer.laadIfc(new Uint8Array(await bestand.arrayBuffer()), bestand.name);
     await toonSelectie([]);
     metingen = []; toonMetingen();
@@ -142,6 +145,8 @@ let boomWachtrij: Promise<void> = Promise.resolve();
 async function toonSelectie(guids: string[]) {
   const teller = ++selectieTeller;
   selectie = guids;
+  knopAlleen.disabled = !guids.length && !alleenSelectie;
+  if (alleenSelectie && guids.length) await viewer.toonAlleen(metOnderdelen(guids, elementen));
   document.querySelectorAll(".boom-lijst [data-guid]").forEach((li) =>
     li.classList.toggle("gekozen", guids.includes((li as HTMLElement).dataset.guid!)));
   if (!modelId || !guids.length) {
@@ -163,6 +168,21 @@ async function toonSelectie(guids: string[]) {
     if (teller === selectieTeller) paneelEigenschappen.innerHTML = `<div class="waarsch">${(fout as Error).message}</div>`;
   }
 }
+
+// ---- Alleen selectie tonen ----
+function zetAlleenSelectie(aan: boolean) {
+  alleenSelectie = aan;
+  knopAlleen.setAttribute("aria-pressed", String(aan));
+  knopAlleen.classList.toggle("actief", aan);
+  knopAlleen.disabled = !aan && !selectie.length;
+}
+
+knopAlleen.addEventListener("click", async () => {
+  const aan = !alleenSelectie;
+  zetAlleenSelectie(aan);
+  if (aan) await viewer.toonAlleen(metOnderdelen(selectie, elementen));
+  else await viewer.toonAlles();
+});
 
 // ---- Tabs ----
 document.querySelectorAll<HTMLButtonElement>(".tabs [role=tab]").forEach((tab) =>
@@ -230,5 +250,6 @@ function toonMetingen() {
   schermpuntVan: (g: string, r: [number, number, number]) => viewer.schermpuntVan(g, r),
   kijkNaarVoorkant: () => viewer.kijkNaarVoorkant(),
   geselecteerd: () => viewer.geselecteerd(),
+  zichtbaar: () => viewer.zichtbaar(),
   aantalElementen: () => elementen.length,
 };

@@ -215,6 +215,26 @@ export class Viewer {
     }
   }
 
+  /** Alleen deze elementen tonen, de rest verbergen. */
+  async toonAlleen(guids: string[]) {
+    const map = await this.fragments.guidsToModelIdMap(guids);
+    await this.components.get(OBC.Hider).isolate(map);
+    await this.fragments.core.update(true);
+  }
+
+  /** Alle elementen weer tonen. */
+  async toonAlles() {
+    await this.components.get(OBC.Hider).set(true);
+    await this.fragments.core.update(true);
+  }
+
+  /** GlobalIds van de zichtbare elementen (voor de tests). */
+  async zichtbaar(): Promise<string[]> {
+    const lijst = await this.components.get(OBC.Hider).getVisibilityMap(true);
+    const map = Object.fromEntries(Object.entries(lijst).map(([m, ids]) => [m, new Set(ids)]));
+    return this.fragments.modelIdMapToGuids(map);
+  }
+
   async geselecteerd(): Promise<string[]> {
     return this.fragments.modelIdMapToGuids(this.highlighter.selection.select ?? {});
   }

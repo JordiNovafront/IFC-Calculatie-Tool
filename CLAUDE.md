@@ -9,7 +9,7 @@ Volledig stappenplan: `docs/stappenplan.md` (origineel: `referentie/Stappenplan_
 | Fase | Inhoud | Status | Tag |
 |---|---|---|---|
 | 0 | Projectopzet, datamodel, testmodel, excel_mapping.yaml | akkoord (Jordi, 02-12-2026; 89 tests groen) | `fase-0-akkoord` |
-| 1 | IFC importeren, viewer, meten, importrapport | wacht op akkoord (09-12-2026; pytest 329, Vitest 23, Playwright 9+2 groen) | – |
+| 1 | IFC importeren, viewer, meten, importrapport | wacht op akkoord (09-12-2026; pytest 329, Vitest 23, Playwright 10+2 groen) | – |
 | 2 | Elementen koppelen aan STABU (koppeltabel, handmatig, bewaren) | open | – |
 | 3 | Hoeveelheden berekenen, overzicht, ingekleurd 3D | open | – |
 | 4 | Meetinstellingen en aan/uitvinken, profiel "BMN standaard" | open | – |
@@ -232,6 +232,8 @@ Elk bouwelement: materiaal (IfcMaterial), type, verdieping en base quantities.
      je er van boven dwars doorheen kijkt (bij lagen: door alle lagen).
   5. Voorzetwand waarvan alleen de afwerkplaat is getekend: wanddikte uit het IFC (Width; regelwerk + plaat).
      Regel in de tool: getekende dikte meer dan 10 % dunner dan Width → dikte = Width, volume = zijvlak × Width.
+- Knop **Alleen selectie** (Jordi, 09-12-2026): alleen de geselecteerde elementen tonen (met hun lagen);
+  opnieuw klikken = alles tonen. That Open `OBC.Hider` (`isolate`, `set(true)`).
 - Omtrek in de plattegrond: punten op dezelfde plek in de plattegrond tellen als één punt (vloer met
   afschot in treden: de overgangen tussen hoogtes zijn geen rand). (09-12-2026, geen bouwkundige keuze)
 
