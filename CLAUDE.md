@@ -9,7 +9,7 @@ Volledig stappenplan: `docs/stappenplan.md` (origineel: `referentie/Stappenplan_
 | Fase | Inhoud | Status | Tag |
 |---|---|---|---|
 | 0 | Projectopzet, datamodel, testmodel, excel_mapping.yaml | akkoord (Jordi, 02-12-2026; 89 tests groen) | `fase-0-akkoord` |
-| 1 | IFC importeren, viewer, meten, importrapport | wacht op akkoord (09-12-2026; pytest 329, Vitest 23, Playwright 10+2 groen) | – |
+| 1 | IFC importeren, viewer, meten, importrapport | wacht op akkoord (09-12-2026; pytest 330, Vitest 23, Playwright 10+2 groen) | – |
 | 2 | Elementen koppelen aan STABU (koppeltabel, handmatig, bewaren) | open | – |
 | 3 | Hoeveelheden berekenen, overzicht, ingekleurd 3D | open | – |
 | 4 | Meetinstellingen en aan/uitvinken, profiel "BMN standaard" | open | – |
@@ -232,6 +232,11 @@ Elk bouwelement: materiaal (IfcMaterial), type, verdieping en base quantities.
      je er van boven dwars doorheen kijkt (bij lagen: door alle lagen).
   5. Voorzetwand waarvan alleen de afwerkplaat is getekend: wanddikte uit het IFC (Width; regelwerk + plaat).
      Regel in de tool: getekende dikte meer dan 10 % dunner dan Width → dikte = Width, volume = zijvlak × Width.
+- **Antwoorden Bastiaan** (via Jordi, 09-12-2026, tweede ronde):
+  - Kozijnen: de buitenste maten aanhouden → grootste van OverallWidth/OverallHeight en de base quantity
+    Width/Height (`buitenmaat_kozijn`); geen van beide in het IFC → de getekende vorm.
+  - Voorzetwand: rekenen in m² eenzijdig (maat "Zijvlak bruto, 1 zijde"). Dikte en volume blijven uit het IFC
+    (regel hierboven, ter informatie); de koppeling aan de calculatieregel volgt in fase 2.
 - Knop **Alleen selectie** (Jordi, 09-12-2026): alleen de geselecteerde elementen tonen (met hun lagen);
   opnieuw klikken = alles tonen. That Open `OBC.Hider` (`isolate`, `set(true)`).
 - Omtrek in de plattegrond: punten op dezelfde plek in de plattegrond tellen als één punt (vloer met
@@ -241,7 +246,6 @@ Elk bouwelement: materiaal (IfcMaterial), type, verdieping en base quantities.
 
 De concrete getallen van het projectmodel staan niet in de repo (openbaar); Jordi heeft ze.
 
-1. **Kozijnmaat** (uit de steekproef van 04-12-2026): bij een deel van de kozijnen verschilt de kozijnmaat
-   (OverallWidth) van de buitenmaat in de base quantities. Welke maat aanhouden?
-2. **Voorzetwand, ter bevestiging**: is de regel "getekende dikte meer dan 10 % dunner dan de IFC-dikte →
-   rekenen met de IFC-dikte" goed, ook voor andere wanden dan voorzetwanden?
+1. **Kozijn met uitstekende delen**: bij een paar kozijnen is de getekende vorm breder en hoger dan de
+   kozijnmaat (vermoedelijk een waterslag of vensterbank in het kozijn). De tool houdt nu de kozijnmaat aan.
+   Moet zo'n uitstekend deel mee in de buitenmaat?

@@ -328,6 +328,7 @@ def test_voorzetwand_rekent_met_wanddikte_uit_ifc(lessen):
     assert w["zijvlak_bruto_per_zijde"] == pytest.approx(7.5, rel=0.01)
     assert w["volume_bruto"] == pytest.approx(7.5 * 0.06, rel=0.01)
     assert any("60 mm" in x for x in m.waarschuwingen)
+    assert any("eenzijdig" in x for x in m.waarschuwingen)  # Bastiaan: voorzetwand in m2 eenzijdig
 
 
 def test_balk_alleen_zijkanten(lessen):

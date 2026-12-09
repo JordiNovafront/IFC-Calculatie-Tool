@@ -622,6 +622,17 @@ def wanddikte_uit_ifc(getekend: float, ifc_dikte: Optional[float], marge: float 
     return None
 
 
+def buitenmaat_kozijn(overall: Optional[float], base_quantity: Optional[float], getekend: float) -> float:
+    """Breedte of hoogte van een kozijn in m: de buitenste maat (Bastiaan, 09-12-2026).
+
+    Het IFC geeft twee maten: de kozijnmaat (OverallWidth/OverallHeight) en de base quantity
+    (Width/Height). Verschillen die, dan geldt de grootste. Staat geen van beide in het IFC, dan de
+    maat van de getekende vorm.
+    """
+    maten = [x for x in (overall, base_quantity) if x]
+    return max(maten) if maten else getekend
+
+
 def netto(bruto: float, sparingen: Iterable[float]) -> float:
     """Netto = bruto min de opgegeven sparingen."""
     return bruto - sum(sparingen)
@@ -721,7 +732,8 @@ def sparingen_zitten_in_vorm(volume_vorm_zonder: float, volume_vorm_met: float,
 
 
 def _maten_voor(soort: str, b: Vorm, sparingen: list[SparingMaten], el,
-                lagen: Optional[list[Vorm]] = None) -> dict[str, float]:
+                lagen: Optional[list[Vorm]] = None, bq: Optional[dict[str, float]] = None,
+                koppeling: Optional[dict[str, list[str]]] = None) -> dict[str, float]:
     """Maten per soort. Sparingen met al_in_vorm: het gat zit al in de vorm, bruto = vorm + die sparingen.
 
     lagen: de onderdelen van een element in lagen (de omtrek van een vloer is dan die van de grootste laag).
@@ -734,8 +746,14 @@ def _maten_voor(soort: str, b: Vorm, sparingen: list[SparingMaten], el,
     w: dict[str, float] = {}
     if soort == "kozijn":
         schaal = uu.calculate_unit_scale(el.file)
-        breedte = (el.OverallWidth * schaal) if getattr(el, "OverallWidth", None) else lx
-        hoogte = (el.OverallHeight * schaal) if getattr(el, "OverallHeight", None) else lz
+        bq, koppeling = bq or {}, koppeling or {}
+
+        def uit_bq(maat: str) -> Optional[float]:
+            return next((bq[n] for n in koppeling.get(maat, []) if n in bq), None)
+
+        ow, oh = getattr(el, "OverallWidth", None), getattr(el, "OverallHeight", None)
+        breedte = buitenmaat_kozijn(ow * schaal if ow else None, uit_bq("breedte"), lx)
+        hoogte = buitenmaat_kozijn(oh * schaal if oh else None, uit_bq("hoogte"), lz)
         return {"aantal": 1.0, "breedte": breedte, "hoogte": hoogte, "oppervlak": breedte * hoogte,
                 "omtrek": 2 * (breedte + hoogte), "volume_bruto": volume(b)}
 
@@ -843,9 +861,9 @@ def _meet_element(el, soort: str, bruto_shapes: dict, netto_shapes: dict, schale
                                     "Die tellen als sparing: bruto = met het gat dicht; de rand van het gat telt "
                                     "niet mee in de omtrek.")
 
-    m.waarden = _maten_voor(soort, b, m.sparingen, el, lagen)
     koppeling = config.get("base_quantities", {}).get(soort, {})
     bq = base_quantities(el, schalen)
+    m.waarden = _maten_voor(soort, b, m.sparingen, el, lagen, bq, koppeling)
     if soort == "wand" and el.is_a("IfcWall"):
         _wanddikte_uit_ifc_toepassen(m, bq, koppeling.get("dikte", []))
     m.eenheden = {k: LABELS[k][1] for k in m.waarden}
@@ -880,7 +898,8 @@ def _wanddikte_uit_ifc_toepassen(m: ElementMaten, bq: dict[str, float], namen: l
         s.dagkanten = s.dagkanten * dikte / getekend if getekend > 0 else s.dagkanten
     m.waarschuwingen.append(f"Alleen de afwerkplaat is getekend ({getekend * 1000:.0f} mm); de wand is "
                             f"{dikte * 1000:.0f} mm (regelwerk + plaat, wanddikte uit het IFC). Dikte en volume "
-                            "rekenen met de wanddikte uit het IFC.")
+                            "rekenen met de wanddikte uit het IFC. Voorzetwand rekenen in m² eenzijdig "
+                            "(Bastiaan, 09-12-2026): zie 'Zijvlak bruto, 1 zijde'.")
 
 
 def som_3d_blok(maten: Iterable[ElementMaten]) -> dict[str, float]:

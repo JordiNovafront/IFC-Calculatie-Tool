@@ -171,3 +171,12 @@ def test_vlakken_vloer_zonder_sparing(gemeten, verwacht):
     v = maten[verwacht["testmodel"]["elementen"]["betonvloer"]["global_id"]]
     boven = [x for x in v.vlakken if x.normaal[2] > 0.999]
     assert len(boven) == 1 and boven[0].bruto == pytest.approx(80.0, rel=0.01) == boven[0].netto
+
+
+def test_kozijnmaat_buitenste_maat():
+    """Bastiaan (09-12-2026): voor kozijnen de buitenste maten aanhouden."""
+    from backend.app.ifc.maten import buitenmaat_kozijn
+    assert buitenmaat_kozijn(1.684, 1.665, 1.9) == pytest.approx(1.684)  # OverallWidth groter
+    assert buitenmaat_kozijn(1.665, 1.684, 1.9) == pytest.approx(1.684)  # base quantity groter
+    assert buitenmaat_kozijn(None, 1.5, 1.9) == pytest.approx(1.5)
+    assert buitenmaat_kozijn(None, None, 1.9) == pytest.approx(1.9)  # niets in het IFC: getekende vorm
