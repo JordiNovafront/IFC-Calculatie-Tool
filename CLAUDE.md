@@ -10,7 +10,7 @@ Volledig stappenplan: `docs/stappenplan.md` (origineel: `referentie/Stappenplan_
 |---|---|---|---|
 | 0 | Projectopzet, datamodel, testmodel, excel_mapping.yaml | akkoord (Jordi, 02-12-2026; 89 tests groen) | `fase-0-akkoord` |
 | 1 | IFC importeren, viewer, meten, importrapport | akkoord (Jordi, 10-12-2026; pytest 331, Vitest 23, Playwright 10+2 groen) | `fase-1-akkoord` |
-| 2 | Elementen koppelen aan STABU (koppeltabel, handmatig, bewaren) | bezig (plan akkoord 10-12-2026, `docs/fase2_plan.md`) | – |
+| 2 | Elementen koppelen aan STABU (koppeltabel, handmatig, bewaren) | wacht op akkoord (pytest 363, Vitest 39, Playwright 14+3 groen) | – |
 | 3 | Hoeveelheden berekenen, overzicht, ingekleurd 3D | open | – |
 | 4 | Meetinstellingen en aan/uitvinken, profiel "BMN standaard" | open | – |
 | 5 | Export: ingevulde uittrekstaat + ingekleurd IFC met BMN_Calculatie | open | – |
@@ -44,7 +44,8 @@ Status: `open` / `bezig` / `wacht op akkoord` / `akkoord`. Werk deze tabel bij b
 - Backend: Python 3.12, FastAPI, IfcOpenShell 0.8.5, openpyxl 3.1.5, pydantic 2, PyYAML. Tests: pytest.
 - Frontend (vanaf fase 1): TypeScript, Vite, That Open Engine (`@thatopen/components`,
   `@thatopen/components-front`). Browsertests: Playwright.
-- Opslag: **SQLite, één bestand per project** (schema volgt in fase 2).
+- Opslag: **SQLite, één bestand per project** (`projectdb.py`). Automatische koppelingen worden niet bewaard
+  maar steeds opnieuw uit de koppeltabel berekend; alleen handmatige koppelingen staan in de database.
 
 ### IfcOpenShell 0.8.5 – aandachtspunten
 
@@ -76,7 +77,8 @@ cd frontend && npm test                           # Vitest (rekenfuncties)
 cd frontend && npm run e2e                        # Playwright (bouwt eerst; eigen server op :8765, tijdelijke projectenmap)
 IFC_PROJECTMODEL=<pad> npm run e2e -- -g laadtijd # laadtijd echt project, alleen op Jordi's pc
 cd frontend && npm run e2e:demo                   # browsertests online demo (statisch, zonder backend)
-.venv/bin/python tools/maak_demo_data.py          # demodata testmodel opnieuw (na wijziging rekenregels)
+.venv/bin/python tools/maak_demo_data.py          # demodata testmodel opnieuw (na wijziging rekenregels/koppeltabel)
+.venv/bin/python tools/maak_koppeltabel.py --meetwijzen  # alleen tabblad Meetwijzen van de koppeltabel bijwerken
 ```
 
 Online demo (GitHub Pages, alleen testmodel): `vite build --mode demo` → `frontend/dist-demo`, gepubliceerd door
@@ -104,17 +106,21 @@ backend/app/
   excel/correcties.py       correcties op het template (in het geheugen en op de exportkopie)
   ifc/inlezen.py            IFC openen, elementen + importrapport
   ifc/maten.py              rekenregels per element (maten, sparingen, base-quantity-controle, 3D-blok)
-  projecten.py              opslag van uploads in de projectenmap
+  koppelen.py               meetwijzen, koppeltabel inlezen + controles, automatisch voorstel, status
+  koppelbasis.py            calculatieregels + koppeltabel, opnieuw gelezen als een bestand wijzigt
+  projectdb.py              SQLite per project: modelversies, elementen per versie, handmatige koppelingen
+  projecten.py              projecten en modelversies in de projectenmap, koppelingen, versievergelijking
   main.py                   FastAPI-server (API + webpagina uit frontend/dist)
 config/
   excel_mapping.yaml        opbouw van de uittrekstaat (tabbladen, rijen, kolommen, cellen)
   ifc_hoeveelheden.yaml     soorten (IFC-klassen) en koppeling base quantities → onze maten
-  stabu_koppeling.xlsx      (fase 2) koppeltabel, beheer Bastiaan
+  stabu_koppeling.xlsx      koppeltabel (tabblad Koppeltabel + Meetwijzen), beheer Bastiaan
 docs/
   stappenplan.md            het volledige stappenplan
   fase1_plan.md             plan fase 1 (akkoord 03-12-2026)
   fase1_demo.md             installeren, starten en demo controlemoment 1
   fase2_plan.md             plan fase 2 (akkoord 10-12-2026)
+  fase2_demo.md             demo controlemoment 2 + uitleg koppeltabel voor Bastiaan
   template_correcties.md    correcties op het template (uitgevoerd)
   testmodel_handberekening.md  handberekening van het testmodel voor Bastiaan
   excel_analyse.md          gegenereerd: uitgelezen calculatieregels + controles op het template
@@ -122,11 +128,12 @@ docs/
 frontend/                   Vite + TypeScript + That Open Engine
   src/viewer.ts             3D-viewer, selectie, meten;  src/main.ts  pagina en panelen-logica
   src/paneel.ts             html van eigenschappen, 3D-blok, importrapport
+  src/koppelingen.ts        zoeken in regels, meetwijze-voorstel, filter niet gekoppeld (Vitest)
   src/opmaak.ts, modelboom.ts  losse functies (Vitest);  e2e/  Playwright-tests;  e2e-demo/  demo-tests
   demo-data/testmodel.json  vooraf berekende waarden testmodel (gegenereerd, in git)
 start.sh / start.bat        tool starten
 referentie/                 ALLEEN-LEZEN: template, stappenplan-PDF (géén project-IFC's: repo is openbaar)
-projecten/                  NIET IN GIT: echte project-IFC's en uploads (staat in .gitignore)
+projecten/                  NIET IN GIT: <project>/project.json, project.sqlite, <model_id>/<bestand>.ifc + model.json
 tests/
   verwacht.json             verwachte waarden testmodel + verwacht aantal calculatieregels
   testmodel/                gegenereerde testmodellen (IFC4, IFC2x3, IFC4 30° gedraaid)
@@ -135,6 +142,7 @@ tools/
   genereer_excel_mapping.py eenmalige scan van het template → excel_mapping.yaml
   maak_overzicht.py         maakt docs/fase0_overzicht.html
   maak_demo_data.py         vooraf berekende testmodelwaarden voor de online demo
+  maak_koppeltabel.py       startversie config/stabu_koppeling.xlsx (weigert zonder --overschrijf)
 ```
 
 ## Datamodel (backend/app/datamodel.py)
@@ -251,6 +259,9 @@ Elk bouwelement: materiaal (IfcMaterial), type, verdieping en base quantities.
   projecten met modelversies in SQLite; handmatig koppelen per element (handmatig wint); demo toont koppelingen
   alleen ter inzage; koppeltabel zoals in het plan (alle passende rijen tellen); startregels 21.05 voor betonwand
   en -kolom, 21.08 voor de betonvloer; **NL-SfB mag als voorwaarde** in de koppeltabel.
+
+- Element waarvan handmatig alle koppelingen zijn weggehaald: status "niet gekoppeld" (rood, telt niet mee),
+  maar het blijft handmatig (valt niet terug op de koppeltabel). (10-12-2026, geen bouwkundige keuze)
 
 ## Open vragen voor Bastiaan
 
