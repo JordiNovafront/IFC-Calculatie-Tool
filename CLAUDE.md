@@ -9,8 +9,8 @@ Volledig stappenplan: `docs/stappenplan.md` (origineel: `referentie/Stappenplan_
 | Fase | Inhoud | Status | Tag |
 |---|---|---|---|
 | 0 | Projectopzet, datamodel, testmodel, excel_mapping.yaml | akkoord (Jordi, 02-12-2026; 89 tests groen) | `fase-0-akkoord` |
-| 1 | IFC importeren, viewer, meten, importrapport | wacht op akkoord (09-12-2026; pytest 331, Vitest 23, Playwright 10+2 groen) | – |
-| 2 | Elementen koppelen aan STABU (koppeltabel, handmatig, bewaren) | open | – |
+| 1 | IFC importeren, viewer, meten, importrapport | akkoord (Jordi, 10-12-2026; pytest 331, Vitest 23, Playwright 10+2 groen) | `fase-1-akkoord` |
+| 2 | Elementen koppelen aan STABU (koppeltabel, handmatig, bewaren) | bezig: plan wacht op akkoord (`docs/fase2_plan.md`) | – |
 | 3 | Hoeveelheden berekenen, overzicht, ingekleurd 3D | open | – |
 | 4 | Meetinstellingen en aan/uitvinken, profiel "BMN standaard" | open | – |
 | 5 | Export: ingevulde uittrekstaat + ingekleurd IFC met BMN_Calculatie | open | – |
@@ -114,6 +114,7 @@ docs/
   stappenplan.md            het volledige stappenplan
   fase1_plan.md             plan fase 1 (akkoord 03-12-2026)
   fase1_demo.md             installeren, starten en demo controlemoment 1
+  fase2_plan.md             plan fase 2 (voorstel)
   template_correcties.md    correcties op het template (uitgevoerd)
   testmodel_handberekening.md  handberekening van het testmodel voor Bastiaan
   excel_analyse.md          gegenereerd: uitgelezen calculatieregels + controles op het template
