@@ -33,6 +33,7 @@ class Element(BaseModel):
     # GlobalId van het element waar dit een onderdeel van is (bijv. een laag van een wand). Zo'n onderdeel
     # telt niet los mee: het element als geheel telt (Bastiaan, 09-12-2026: "1 element").
     onderdeel_van: Optional[str] = None
+    nlsfb: Optional[str] = None  # NL-SfB-code uit het model (BIM basis ILS), bijv. "21.12"; None = geen
 
 
 class Hoeveelheidskolom(BaseModel):

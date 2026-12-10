@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Optional
 
 import ifcopenshell
+import ifcopenshell.util.classification as uc
 import ifcopenshell.util.element as ue
 import ifcopenshell.util.unit as uu
 from pydantic import BaseModel, Field
@@ -155,6 +156,21 @@ def onderdelen(el: ifcopenshell.entity_instance) -> list:
             if o.is_a("IfcElement")]
 
 
+def nlsfb_code(el: ifcopenshell.entity_instance) -> Optional[str]:
+    """NL-SfB-code van een element (BIM basis ILS), uit een classificatie met "SfB" in de naam.
+
+    Heeft het element zelf geen code, dan die van zijn type.
+    """
+    for ref in sorted(uc.get_references(el, should_inherit=True), key=lambda r: r.id()):
+        systeem = uc.get_classification(ref)
+        if systeem is not None and "sfb" in (getattr(systeem, "Name", None) or "").lower():
+            code = getattr(ref, "Identification", None) if ref.is_a("IfcClassificationReference") else None
+            code = code or getattr(ref, "ItemReference", None)  # IFC2x3
+            if _tekst(code):
+                return _tekst(code)
+    return None
+
+
 def onderdeel_van(el: ifcopenshell.entity_instance) -> Optional[ifcopenshell.entity_instance]:
     """Het element waar dit element een onderdeel van is (bijv. de wand van een laag), of None."""
     for rel in getattr(el, "Decomposes", None) or []:
@@ -212,7 +228,8 @@ def lees_ifc(pad: Path | str) -> IfcModel:
                           type_naam=_tekst(typ.Name) if typ is not None else None,
                           materiaal=materiaal_naam(el),
                           verdieping=_tekst(verdieping.Name) if verdieping is not None else None,
-                          onderdeel_van=ouder.GlobalId if ouder is not None else None)
+                          onderdeel_van=ouder.GlobalId if ouder is not None else None,
+                          nlsfb=nlsfb_code(el))
         elementen.append(element)
         if ouder is not None:
             continue  # een onderdeel telt niet los mee in het rapport

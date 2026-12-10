@@ -17,7 +17,7 @@ import ifcopenshell
 import openpyxl
 from pydantic import BaseModel
 
-from backend.app.datamodel import Calculatieregel
+from backend.app.datamodel import Calculatieregel, Element, Koppelbron, Koppeling
 from backend.app.excel.calculatieregels import laad_mapping
 from backend.app.ifc.maten import LABELS
 
@@ -173,3 +173,70 @@ def _controleer(waarde: dict, per_id: dict[str, Calculatieregel]):
         return (f"meetwijze '{meetwijze}' geeft {MEETWIJZEN[meetwijze].eenheid}, maar '{kolom.naam}' van "
                 f"{rid} is in {kolom.eenheid}.")
     return regel, (None if kolom is regel.hoeveelheden[0] else kolom.kolom)
+
+
+# --- automatisch voorstel -------------------------------------------------------------------------
+
+def _supertypen(klasse: str) -> set[str]:
+    """De klasse en al haar bovenliggende klassen (IfcWallStandardCase -> IfcWall -> IfcBuildingElement ...)."""
+    for schema in ("IFC4", "IFC2X3"):
+        try:
+            d = ifcopenshell.ifcopenshell_wrapper.schema_by_name(schema).declaration_by_name(klasse)
+        except RuntimeError:
+            continue
+        uit = set()
+        while d is not None:
+            uit.add(d.name())
+            d = d.supertype()
+        return uit
+    return {klasse}
+
+
+def past(regel: KoppelRegel, el: Element) -> bool:
+    """Past een rij van de koppeltabel op dit element? Alle ingevulde voorwaarden moeten kloppen.
+
+    - IFC-klasse: het element is van die klasse of een subklasse ervan;
+    - materiaal / typenaam: de tekst komt erin voor (hoofdletters maken niet uit); leeg element = past niet;
+    - NL-SfB: de code van het element begint met de opgegeven code.
+    """
+    if not _supertypen(el.ifc_klasse) & set(regel.ifc_klassen):
+        return False
+    for voorwaarde, waarde in ((regel.materiaal_bevat, el.materiaal), (regel.typenaam_bevat, el.type_naam)):
+        if voorwaarde and (not waarde or voorwaarde.lower() not in waarde.lower()):
+            return False
+    if regel.nlsfb_begint_met and not (el.nlsfb or "").startswith(regel.nlsfb_begint_met):
+        return False
+    return True
+
+
+def stel_koppelingen_voor(elementen: list[Element], tabel: list[KoppelRegel]) -> list[Koppeling]:
+    """Automatisch voorstel: per element de koppelingen van alle rijen die erop passen.
+
+    Onderdelen (bijv. lagen van een wand) worden niet los gekoppeld: het element als geheel telt.
+    Twee rijen met dezelfde regel en hoeveelheid geven één koppeling (de eerste rij wint).
+    """
+    uit: dict[tuple, Koppeling] = {}
+    for el in elementen:
+        if el.onderdeel_van:
+            continue
+        for regel in tabel:
+            if past(regel, el):
+                k = Koppeling(global_id=el.global_id, calculatieregel_id=regel.calculatieregel_id,
+                              hoeveelheidskolom=regel.hoeveelheidskolom, meetwijze=regel.meetwijze,
+                              bron=Koppelbron.automatisch)
+                uit.setdefault(k.sleutel, k)
+    return list(uit.values())
+
+
+def koppelstatus(elementen: list[Element], koppelingen: list[Koppeling], handmatig: set[str]) -> dict[str, str]:
+    """Status per element (zonder onderdelen): "handmatig", "automatisch" of "niet gekoppeld"."""
+    gekoppeld = {k.global_id for k in koppelingen}
+    uit = {}
+    for el in elementen:
+        if el.onderdeel_van:
+            continue
+        if el.global_id in handmatig:
+            uit[el.global_id] = "handmatig"
+        else:
+            uit[el.global_id] = "automatisch" if el.global_id in gekoppeld else "niet gekoppeld"
+    return uit
