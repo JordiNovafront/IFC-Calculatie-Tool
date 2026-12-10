@@ -10,6 +10,7 @@ De opbouw van de koppeltabel (tabblad, kopregel, kolomnamen) staat in config/exc
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Optional
 
@@ -177,7 +178,8 @@ def _controleer(waarde: dict, per_id: dict[str, Calculatieregel]):
 
 # --- automatisch voorstel -------------------------------------------------------------------------
 
-def _supertypen(klasse: str) -> set[str]:
+@lru_cache(maxsize=None)
+def _supertypen(klasse: str) -> frozenset[str]:
     """De klasse en al haar bovenliggende klassen (IfcWallStandardCase -> IfcWall -> IfcBuildingElement ...)."""
     for schema in ("IFC4", "IFC2X3"):
         try:
@@ -188,8 +190,8 @@ def _supertypen(klasse: str) -> set[str]:
         while d is not None:
             uit.add(d.name())
             d = d.supertype()
-        return uit
-    return {klasse}
+        return frozenset(uit)
+    return frozenset({klasse})
 
 
 def past(regel: KoppelRegel, el: Element) -> bool:

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from typing import Optional
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
@@ -18,9 +19,11 @@ from pydantic import BaseModel
 
 import ifcopenshell.util.element as ue
 
+from backend.app.datamodel import Koppeling
 from backend.app.ifc.inlezen import IfcLeesFout
 from backend.app.ifc.maten import som_3d_blok
-from backend.app.projecten import Geladen, Opslag
+from backend.app.koppelen import MEETWIJZEN
+from backend.app.projecten import Geladen, Opslag, ProjectNietGevonden
 
 ROOT = Path(__file__).resolve().parents[2]
 FRONTEND = ROOT / "frontend" / "dist"
@@ -28,6 +31,17 @@ FRONTEND = ROOT / "frontend" / "dist"
 
 class Selectie(BaseModel):
     global_ids: list[str]
+
+
+class NieuwProject(BaseModel):
+    naam: str
+
+
+class KoppelingWijziging(BaseModel):
+    global_ids: list[str]
+    calculatieregel_id: Optional[str] = None
+    hoeveelheidskolom: Optional[str] = None  # kolomletter; None = hoofdhoeveelheid
+    meetwijze: Optional[str] = None
 
 
 def _waarde(w):
@@ -60,14 +74,83 @@ def maak_app() -> FastAPI:
     def modellen():
         return opslag.lijst()
 
+    @app.get("/api/projecten")
+    def projecten():
+        return opslag.projecten()
+
+    @app.post("/api/projecten")
+    def nieuw_project(project: NieuwProject):
+        return opslag.maak_project(project.naam)
+
     @app.post("/api/modellen")
-    async def upload(request: Request, bestandsnaam: str):
+    async def upload(request: Request, bestandsnaam: str, project_id: Optional[str] = None):
         try:
-            geladen = await opslag.bewaar_upload(bestandsnaam, request.stream())
+            geladen = await opslag.bewaar_upload(bestandsnaam, request.stream(), project_id)
         except IfcLeesFout as fout:
             raise HTTPException(400, str(fout))
-        return {"model_id": geladen.model_id, "bestandsnaam": geladen.info["bestandsnaam"],
-                "rapport": geladen.model.rapport.model_dump()}
+        except ProjectNietGevonden as fout:
+            raise HTTPException(404, str(fout))
+        return {"model_id": geladen.model_id, "project_id": geladen.project_id,
+                "bestandsnaam": geladen.info["bestandsnaam"], "rapport": geladen.model.rapport.model_dump(),
+                "versievergelijking": opslag.versievergelijking(geladen)}
+
+    @app.get("/api/modellen/{model_id}/versievergelijking")
+    def versievergelijking(model_id: str):
+        return opslag.versievergelijking(model_of_404(model_id))
+
+    @app.get("/api/calculatieregels")
+    def calculatieregels():
+        basis = opslag.koppelbasis.huidig()
+        return {"regels": [{"id": r.id, "hoofdstuk": r.hoofdstuk, "titel": r.titel,
+                            "hoeveelheden": [{"naam": h.naam, "kolom": h.kolom, "eenheid": h.eenheid}
+                                             for h in r.hoeveelheden]} for r in basis.regels],
+                "meetwijzen": [{"naam": m.naam, "eenheid": m.eenheid, "omschrijving": m.omschrijving}
+                               for m in MEETWIJZEN.values()]}
+
+    def _elementen_of_400(g: Geladen, global_ids: list[str]) -> list[str]:
+        onbekend = [i for i in global_ids if i not in g.maten or g.model.element(i).onderdeel_van]
+        if onbekend or not global_ids:
+            raise HTTPException(400, f"Onbekende elementen: {', '.join(onbekend) or '(geen gekozen)'}")
+        return global_ids
+
+    @app.get("/api/modellen/{model_id}/koppelingen")
+    def koppelingen(model_id: str):
+        return opslag.koppelingen(model_of_404(model_id))
+
+    @app.post("/api/modellen/{model_id}/koppelingen/toevoegen")
+    def koppeling_toevoegen(model_id: str, w: KoppelingWijziging):
+        g = model_of_404(model_id)
+        ids = _elementen_of_400(g, w.global_ids)
+        regel = opslag.koppelbasis.huidig().regel(w.calculatieregel_id or "")
+        if regel is None:
+            raise HTTPException(400, f"Calculatieregel '{w.calculatieregel_id}' bestaat niet.")
+        kolom = regel.hoeveelheidskolom(w.hoeveelheidskolom)
+        if kolom is None:
+            raise HTTPException(400, f"Calculatieregel {regel.id} heeft geen hoeveelheidskolom {w.hoeveelheidskolom}.")
+        meetwijze = MEETWIJZEN.get(w.meetwijze or "")
+        if meetwijze is None:
+            raise HTTPException(400, f"Onbekende meetwijze '{w.meetwijze}'.")
+        if kolom.eenheid and meetwijze.eenheid != kolom.eenheid:
+            raise HTTPException(400, f"Meetwijze '{meetwijze.naam}' geeft {meetwijze.eenheid}, maar '{kolom.naam}' "
+                                     f"van {regel.id} is in {kolom.eenheid}.")
+        hoofd = kolom is regel.hoeveelheden[0]
+        opslag.wijzig_koppelingen(g, ids, toevoegen=Koppeling(
+            global_id=ids[0], calculatieregel_id=regel.id, hoeveelheidskolom=None if hoofd else kolom.kolom,
+            meetwijze=meetwijze.naam))
+        return opslag.koppelingen(g)
+
+    @app.post("/api/modellen/{model_id}/koppelingen/verwijderen")
+    def koppeling_verwijderen(model_id: str, w: KoppelingWijziging):
+        g = model_of_404(model_id)
+        opslag.wijzig_koppelingen(g, _elementen_of_400(g, w.global_ids),
+                                  verwijderen=(w.calculatieregel_id or "", w.hoeveelheidskolom))
+        return opslag.koppelingen(g)
+
+    @app.post("/api/modellen/{model_id}/koppelingen/automatisch")
+    def koppeling_automatisch(model_id: str, w: KoppelingWijziging):
+        g = model_of_404(model_id)
+        opslag.terug_naar_automatisch(g, _elementen_of_400(g, w.global_ids))
+        return opslag.koppelingen(g)
 
     @app.get("/api/modellen/{model_id}/rapport")
     def rapport(model_id: str):

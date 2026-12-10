@@ -33,7 +33,7 @@ def _afgerond(w, decimalen: int = 9):
 
 
 def maak_demo_data() -> dict:
-    """Alle API-antwoorden voor het testmodel: upload (importrapport), elementen en details per element."""
+    """Alle API-antwoorden voor het testmodel: upload, elementen, details, koppelingen (ter inzage), regels."""
     from fastapi.testclient import TestClient
 
     from backend.app.main import maak_app
@@ -50,13 +50,16 @@ def maak_demo_data() -> dict:
             elementen = client.get(f"/api/modellen/{mid}/elementen").json()
             details = {e["global_id"]: client.get(f"/api/modellen/{mid}/elementen/{e['global_id']}").json()
                        for e in elementen}
+            koppelingen = client.get(f"/api/modellen/{mid}/koppelingen").json()
+            calculatieregels = client.get("/api/calculatieregels").json()
         finally:
             if oud is None:
                 os.environ.pop("IFC_PROJECTEN_MAP", None)
             else:
                 os.environ["IFC_PROJECTEN_MAP"] = oud
-    upload["model_id"] = "demo"
-    return _afgerond({"upload": upload, "elementen": elementen, "details": details})
+    upload["model_id"] = upload["project_id"] = "demo"
+    return _afgerond({"upload": upload, "elementen": elementen, "details": details, "koppelingen": koppelingen,
+                      "calculatieregels": calculatieregels})
 
 
 def main() -> None:

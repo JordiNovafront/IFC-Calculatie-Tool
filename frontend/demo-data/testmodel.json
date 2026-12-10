@@ -1,4 +1,3013 @@
 {
+ "calculatieregels": {
+  "meetwijzen": [
+   {
+    "eenheid": "st",
+    "naam": "aantal",
+    "omschrijving": "Aantal"
+   },
+   {
+    "eenheid": "m1",
+    "naam": "lengte",
+    "omschrijving": "Lengte"
+   },
+   {
+    "eenheid": "m1",
+    "naam": "breedte",
+    "omschrijving": "Breedte"
+   },
+   {
+    "eenheid": "m1",
+    "naam": "hoogte",
+    "omschrijving": "Hoogte"
+   },
+   {
+    "eenheid": "m1",
+    "naam": "dikte",
+    "omschrijving": "Dikte"
+   },
+   {
+    "eenheid": "m3",
+    "naam": "volume_bruto",
+    "omschrijving": "Volume bruto"
+   },
+   {
+    "eenheid": "m3",
+    "naam": "volume_netto",
+    "omschrijving": "Volume netto (bruto − sparingen)"
+   },
+   {
+    "eenheid": "m2",
+    "naam": "zijvlak_bruto_per_zijde",
+    "omschrijving": "Zijvlak bruto, 1 zijde"
+   },
+   {
+    "eenheid": "m2",
+    "naam": "zijvlak_netto_per_zijde",
+    "omschrijving": "Zijvlak netto, 1 zijde (bruto − sparingen)"
+   },
+   {
+    "eenheid": "m2",
+    "naam": "zijvlak_rondom",
+    "omschrijving": "Zijvlak rondom"
+   },
+   {
+    "eenheid": "m2",
+    "naam": "zijvlak_zijkanten",
+    "omschrijving": "Zijvlak, beide zijkanten (zonder onder-, bovenkant en koppen)"
+   },
+   {
+    "eenheid": "m2",
+    "naam": "bovenvlak",
+    "omschrijving": "Bovenvlak bruto"
+   },
+   {
+    "eenheid": "m2",
+    "naam": "bovenvlak_netto",
+    "omschrijving": "Bovenvlak netto (bruto − sparingen)"
+   },
+   {
+    "eenheid": "m1",
+    "naam": "omtrek",
+    "omschrijving": "Omtrek"
+   },
+   {
+    "eenheid": "m2",
+    "naam": "oppervlak",
+    "omschrijving": "Oppervlak buitenmaat"
+   },
+   {
+    "eenheid": "m2",
+    "naam": "totaal_oppervlak_bruto",
+    "omschrijving": "Totaal oppervlak bruto"
+   },
+   {
+    "eenheid": "m2",
+    "naam": "totaal_oppervlak_netto",
+    "omschrijving": "Totaal oppervlak netto (incl. dagkanten)"
+   },
+   {
+    "eenheid": "m2",
+    "naam": "zijvlak_bruto_2_zijden",
+    "omschrijving": "Zijvlak bruto, 2 zijden (bijv. bekisting)"
+   },
+   {
+    "eenheid": "m2",
+    "naam": "zijvlak_netto_2_zijden",
+    "omschrijving": "Zijvlak netto, 2 zijden"
+   },
+   {
+    "eenheid": "kg",
+    "naam": "wapening_via_kengetal",
+    "omschrijving": "Wapening: volume netto x kengetal kg/m³ (kengetal in fase 4)"
+   }
+  ],
+  "regels": [
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m3",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "12",
+    "id": "12.01",
+    "titel": "Ontgraven"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "14",
+    "id": "14.01",
+    "titel": "Buitenriolering"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m3",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "15",
+    "id": "15.01",
+    "titel": "Brekerpuin"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "15",
+    "id": "15.02",
+    "titel": "Zand onder brekerpuin"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "15",
+    "id": "15.03",
+    "titel": "Bestratingszand onder straatwerk"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "15",
+    "id": "15.04",
+    "titel": "Doek onder straatzand"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "15",
+    "id": "15.05",
+    "titel": "Aanbrengen bestrating"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "15",
+    "id": "15.06",
+    "titel": "Herstellen bestrating"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "15",
+    "id": "15.07",
+    "titel": "Stelconplaten t.p.v. overheaddeuren"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "17",
+    "id": "17.01",
+    "titel": "Spijlenhekwerk"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "17",
+    "id": "17.02",
+    "titel": "Gaashekwerk"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     },
+     {
+      "eenheid": "m1",
+      "kolom": "I",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "20",
+    "id": "20.01",
+    "titel": "Betonpalen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     },
+     {
+      "eenheid": "m1",
+      "kolom": "I",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "20",
+    "id": "20.02",
+    "titel": "Stalen buispalen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "20",
+    "id": "20.03",
+    "titel": "Vibro-palen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "20",
+    "id": "20.04",
+    "titel": "Betonschroefpalen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.01",
+    "titel": "Werkvloer van beton"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.02",
+    "titel": "Aanbrengen werkvloer van noppenfolie"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.03",
+    "titel": "Vloerisolatie"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     },
+     {
+      "eenheid": "m3",
+      "kolom": "J",
+      "naam": "beton"
+     },
+     {
+      "eenheid": "kg",
+      "kolom": "N",
+      "naam": "tot. Wap."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.04",
+    "titel": "PS-fundering"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot. M1"
+     },
+     {
+      "eenheid": "m2",
+      "kolom": "J",
+      "naam": "tot. M2"
+     },
+     {
+      "eenheid": "m3",
+      "kolom": "M",
+      "naam": "beton"
+     },
+     {
+      "eenheid": "kg",
+      "kolom": "Q",
+      "naam": "tot. Wap."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.05",
+    "titel": "Traditionele bekisting"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     },
+     {
+      "eenheid": "m3",
+      "kolom": "J",
+      "naam": "beton"
+     },
+     {
+      "eenheid": "kg",
+      "kolom": "N",
+      "naam": "tot. Wap."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.06",
+    "titel": "Aanbrengen opstorting"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.07",
+    "titel": "Aanbrengen i.h.w.g betonvloer"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     },
+     {
+      "eenheid": "m3",
+      "kolom": "J",
+      "naam": "beton"
+     },
+     {
+      "eenheid": "kg",
+      "kolom": "N",
+      "naam": "tot. Wap."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.08",
+    "titel": "wapening/beton"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.09",
+    "titel": "Paalkopverzwaringen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.10",
+    "titel": "Monolytische betonvloer"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.11",
+    "titel": "Staalvezelbetonvloer"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.12",
+    "titel": "Dilataties in betonvloer"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.13",
+    "titel": "Ontkisten beton"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.14",
+    "titel": "Aanbrengen doorvoeringen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.15",
+    "titel": "Stekankers t.b.v. kolommen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.16",
+    "titel": "EPS-isolatie tegen wanden onder MV"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.17",
+    "titel": "Aanbrengen stalen strip t.p.v. aansl. Wand op vloer"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     },
+     {
+      "eenheid": "m3",
+      "kolom": "J",
+      "naam": "beton"
+     },
+     {
+      "eenheid": "kg",
+      "kolom": "N",
+      "naam": "tot. Wap."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.18",
+    "titel": "Kelderwanden van beton"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.19",
+    "titel": "Afwerken konusgaten"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "kg",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.20",
+    "titel": "Balkwapening"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "kg",
+      "kolom": "H",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.21",
+    "titel": "Vloerwapening netten"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "kg",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "21",
+    "id": "21.22",
+    "titel": "Bijlegwapening vloer"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.01",
+    "titel": "Aanbrengen gevelmetselwerk"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.02",
+    "titel": "Opmetselen fundering dik …"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.03",
+    "titel": "Kalkzandsteen lijmblokken dik …"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.04",
+    "titel": "Kalkzandsteen lijmelementen dik …"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.05",
+    "titel": "Kalkzandsteen vellingblokken dik …"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.06",
+    "titel": "Gibo binnenwanden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.07",
+    "titel": "MBI wanden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.08",
+    "titel": "Poriso binnenwanden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.09",
+    "titel": "Ytong binnenwanden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.10",
+    "titel": "Snelbouwbaksteen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.11",
+    "titel": "Gemetselde schoorsteen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.12",
+    "titel": "Raamdorpelstenen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.13",
+    "titel": "Glazen bouwstenen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.14",
+    "titel": "Cellenbeton koudebrugonderbreking"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.15",
+    "titel": "Dilatatievoegen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.16",
+    "titel": "Murfor boven kozijnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.17",
+    "titel": "Metselwerkondersteuning (halfen)"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.18",
+    "titel": "Stalen lateien"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.19",
+    "titel": "Harde isolatie op fundering"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.20",
+    "titel": "DPC folie op fundering"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.21",
+    "titel": "Kunststof slabbe boven kozijnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.22",
+    "titel": "Vloerventilatierooster"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.23",
+    "titel": "Loden loketten"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.24",
+    "titel": "Loden vochtkeringsstrook"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.25",
+    "titel": "Afkwastlaag op metselwerk"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.26",
+    "titel": "Toeslag rond metselwerk/lijmwerk"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.27",
+    "titel": "Toeslag 2-zijdig schoonwerk"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.28",
+    "titel": "Rollagen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.29",
+    "titel": "Steigerwerk"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "22",
+    "id": "22.30",
+    "titel": "Schraagsteiger"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "23",
+    "id": "23.01",
+    "titel": "PS-isolatievloer"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "23",
+    "id": "23.02",
+    "titel": "Geïsoleerde kanaalplaatvloer"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "23",
+    "id": "23.03",
+    "titel": "Kanaalplaatvloer"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "23",
+    "id": "23.04",
+    "titel": "Aanbrengen druklaag"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "23",
+    "id": "23.05",
+    "titel": "Betonnen trappen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "23",
+    "id": "23.06",
+    "titel": "Aanbrengen ribcasettevloer"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "23",
+    "id": "23.07",
+    "titel": "Aanbrengen breedplaatvloer"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "23",
+    "id": "23.08",
+    "titel": "Betonnen lateien boven kozijnen binnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "23",
+    "id": "23.09",
+    "titel": "Betonnen lateien boven kozijnen spouw"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "23",
+    "id": "23.10",
+    "titel": "Betonnen spek/ afdekbanden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "23",
+    "id": "23.11",
+    "titel": "Betonnen kantplanken"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "23",
+    "id": "23.12",
+    "titel": "Betonnen kolommen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "24",
+    "id": "24.01",
+    "titel": "Timmerwerkzaamheden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "24",
+    "id": "24.02",
+    "titel": "Timmerwerkzaamheden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "24",
+    "id": "24.03",
+    "titel": "Timmerwerkzaamheden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "kg",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "25",
+    "id": "25.01",
+    "titel": "Staalconstructie"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "25",
+    "id": "25.02",
+    "titel": "Ondersabelen kolommen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "25",
+    "id": "25.03",
+    "titel": "Vullen stalen kolommen met beton"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "25",
+    "id": "25.04",
+    "titel": "Aanbrengen chemische ankers"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "26",
+    "id": "26.01",
+    "titel": "Aanbrengen prefab schoorsteen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.01",
+    "titel": "Stelkozijnen voor aluminium/kunststof koz."
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     },
+     {
+      "eenheid": "st",
+      "kolom": "F",
+      "naam": "aantal"
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.02",
+    "titel": "Aluminium kozijnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.03",
+    "titel": "Aluminium vliesgevels"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     },
+     {
+      "eenheid": "st",
+      "kolom": "F",
+      "naam": "aantal"
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.04",
+    "titel": "Houten buitenkozijnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.05",
+    "titel": "Afhangen deuren in houten buitenkozijnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.06",
+    "titel": "Overheaddeur"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     },
+     {
+      "eenheid": "st",
+      "kolom": "F",
+      "naam": "aantal"
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.07",
+    "titel": "Houten binnenkozijnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.08",
+    "titel": "Houten montage kozijn"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.09",
+    "titel": "Binnendeuren in houten kozijnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.10",
+    "titel": "Hardglazen deur"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.11",
+    "titel": "Ventilatierooster"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.12",
+    "titel": "Aanbrengen panelenschuifwand"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.13",
+    "titel": "Hang & sluitwerk t.b.v. binnendeuren"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.14",
+    "titel": "Aanbrengen vingerbeveiliging"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.15",
+    "titel": "Schopplaten"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.16",
+    "titel": "Lichtkoepels"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.17",
+    "titel": "Lichtstraten"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.18",
+    "titel": "Aanbrengen dakramen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.19",
+    "titel": "dakluik"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.20",
+    "titel": "Garagedeur"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "30",
+    "id": "30.21",
+    "titel": "Trafopui"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "31",
+    "id": "31.01",
+    "titel": "Gevelbeplating"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "31",
+    "id": "31.02",
+    "titel": "Lichtstraatopstand"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "31",
+    "id": "31.03",
+    "titel": "Dakbeplating"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "31",
+    "id": "31.04",
+    "titel": "Gezette staalplaat op dak"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "31",
+    "id": "31.05",
+    "titel": "Trespa buitenplafond"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "31",
+    "id": "31.06",
+    "titel": "Trespa gevelbekleding"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "32",
+    "id": "32.01",
+    "titel": "Stalen trap"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "32",
+    "id": "32.02",
+    "titel": "Stalen spiltrap"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "32",
+    "id": "32.03",
+    "titel": "Hardhouten trap"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "32",
+    "id": "32.04",
+    "titel": "Vuren trap"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "32",
+    "id": "32.05",
+    "titel": "Traphekwerk op vloerrand hardhouten trap"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "32",
+    "id": "32.06",
+    "titel": "Traphekwerk op vloerrand vuren trap"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "32",
+    "id": "32.07",
+    "titel": "Muurleuning t.b.v. hardhouten trap"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "32",
+    "id": "32.08",
+    "titel": "Muurleuning t.b.v. vuren trap"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "32",
+    "id": "32.09",
+    "titel": "Vlizotrappen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "33",
+    "id": "33.01",
+    "titel": "Bitumieuze dakbedekking"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "33",
+    "id": "33.02",
+    "titel": "Kunststof dakbedekking"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "33",
+    "id": "33.03",
+    "titel": "Cannelurevulling"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "33",
+    "id": "33.04",
+    "titel": "APP gebrand op fundering"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "33",
+    "id": "33.05",
+    "titel": "Keramische dakpannen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "33",
+    "id": "33.06",
+    "titel": "Betonnen dakpannen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "34",
+    "id": "34.01",
+    "titel": "Isolatieglas in houten buitenkozijnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "34",
+    "id": "34.02",
+    "titel": "Enkelglas"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "34",
+    "id": "34.03",
+    "titel": "30 minuten brandwerend glas"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "34",
+    "id": "34.04",
+    "titel": "60 minuten brandwerend glas"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "34",
+    "id": "34.05",
+    "titel": "Spiegeldraadglas"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "34",
+    "id": "34.06",
+    "titel": "Veiligheidsglas tot 1200 + vloer"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "34",
+    "id": "34.07",
+    "titel": "Gelaagd glas"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "34",
+    "id": "34.08",
+    "titel": "Veiligheidsglas tot 1200 + vloer"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "35",
+    "id": "35.01",
+    "titel": "Holonite vensterbanken"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "35",
+    "id": "35.02",
+    "titel": "Natuursteen vensterbanken"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "35",
+    "id": "35.03",
+    "titel": "Holonite binnendeurdorpels"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "35",
+    "id": "35.04",
+    "titel": "Hardstenen binnendeurdorpels"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "35",
+    "id": "35.05",
+    "titel": "Hardstenen buitendeurdorpels"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "35",
+    "id": "35.06",
+    "titel": "Hardstenen neuten"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "35",
+    "id": "35.07",
+    "titel": "Natuurstenen vloer"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "35",
+    "id": "35.08",
+    "titel": "Natuurstenen bekleding gevel"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "36",
+    "id": "36.01",
+    "titel": "Aanbrengen kitwerk tegelwerk"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "36",
+    "id": "36.02",
+    "titel": "Kitwerk rond sanitair + aanrecht"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "36",
+    "id": "36.03",
+    "titel": "Kitwerk tussen prefab betonnen elementen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "36",
+    "id": "36.04",
+    "titel": "Schuimband rondom stelkozijnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "36",
+    "id": "36.05",
+    "titel": "Kitwerk rondom buitenkozijnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "36",
+    "id": "36.06",
+    "titel": "Kitwerk dilatatievoegen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "37",
+    "id": "37.01",
+    "titel": "Na-isolatie"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "38",
+    "id": "38.01",
+    "titel": "Screens handbediend"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "38",
+    "id": "38.02",
+    "titel": "Screens elektrisch"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "38",
+    "id": "38.03",
+    "titel": "Rolluik handbediend"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "38",
+    "id": "38.04",
+    "titel": "Rolluik elektrisch"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "38",
+    "id": "38.05",
+    "titel": "Uitval zonnescherm"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.01",
+    "titel": "Aanwerken sleuven + naden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.02",
+    "titel": "Affilmen kalkzandsteen lijmblokken"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.03",
+    "titel": "B12 achter tegelwerk"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.04",
+    "titel": "Filmlaag op MS-wanden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.05",
+    "titel": "Blauwpleisterwerk"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.06",
+    "titel": "Behangklaar maken betonnen kolommen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.07",
+    "titel": "Toeslag stucwerk ronde wand"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.08",
+    "titel": "Toeslag wanden sausklaar"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.09",
+    "titel": "Spuitwerk op wanden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.10",
+    "titel": "Spuitwerk op plafond"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.11",
+    "titel": "Stucwerk op plafond"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.12",
+    "titel": "Schuurwerk op wanden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.13",
+    "titel": "Schuurwerk op plafond"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.14",
+    "titel": "Hoeksperen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.15",
+    "titel": "Stucstopprofielen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.16",
+    "titel": "Wapeningsgaas"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.17",
+    "titel": "Buitengevelisolatie"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "40",
+    "id": "40.18",
+    "titel": "Spachtelputz"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "41",
+    "id": "41.01",
+    "titel": "Wandtegelwerk"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "41",
+    "id": "41.02",
+    "titel": "Vloertegelwerk"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "41",
+    "id": "41.03",
+    "titel": "Plinttegels"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "41",
+    "id": "41.04",
+    "titel": "Striptegels"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "41",
+    "id": "41.05",
+    "titel": "Toeslag wandtegels diagonaal"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "41",
+    "id": "41.06",
+    "titel": "Toeslag vloertegels diagonaal"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "41",
+    "id": "41.07",
+    "titel": "Hoekprofielen t.p.v. uitwendige hoeken"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "41",
+    "id": "41.08",
+    "titel": "Kimband + pasta"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     },
+     {
+      "eenheid": "m2",
+      "kolom": "J",
+      "naam": "Meerdikte"
+     },
+     {
+      "eenheid": "m2",
+      "kolom": "M",
+      "naam": "Wapeningsnet"
+     },
+     {
+      "eenheid": "m2",
+      "kolom": "P",
+      "naam": "Carborundum"
+     }
+    ],
+    "hoofdstuk": "42",
+    "id": "42.01",
+    "titel": "Zandcementdekvloer dik …"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "42",
+    "id": "42.02",
+    "titel": "Kunststof gietvloeren"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "42",
+    "id": "42.03",
+    "titel": "Afschotlaag op plat dak"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "43",
+    "id": "43.01",
+    "titel": "Vloerluik"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "43",
+    "id": "43.02",
+    "titel": "Matomranding"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "43",
+    "id": "43.03",
+    "titel": "Hoeklijn t.p.v. overheaddeur"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "43",
+    "id": "43.04",
+    "titel": "Aluminium dakrandprofiel"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "43",
+    "id": "43.05",
+    "titel": "Noodoverstorten (spuwer)"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "43",
+    "id": "43.06",
+    "titel": "Waterslagen onder kozijnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "43",
+    "id": "43.07",
+    "titel": "Bodemplaat in meterkast"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "43",
+    "id": "43.08",
+    "titel": "Hoeklijnen boven kruipopeningen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "44",
+    "id": "44.01",
+    "titel": "Systeemplafond"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "44",
+    "id": "44.02",
+    "titel": "Gipsvinylplafond"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "44",
+    "id": "44.03",
+    "titel": "Houtwolcementplaat plafond"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "44",
+    "id": "44.04",
+    "titel": "MS-wanden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "44",
+    "id": "44.05",
+    "titel": "MS-voorzetwanden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "44",
+    "id": "44.06",
+    "titel": "Voorzetwanden t.p.v. toilet"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "44",
+    "id": "44.07",
+    "titel": "Drukschotten boven hardglazen wanden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "44",
+    "id": "44.08",
+    "titel": "Sanitaire wanden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "45",
+    "id": "45.01",
+    "titel": "Brandwerende betimmeringen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "45",
+    "id": "45.02",
+    "titel": "Vloerplinten"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "45",
+    "id": "45.03",
+    "titel": "Koof t.p.v. systeemplafond"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "45",
+    "id": "45.04",
+    "titel": "Aftimmeren houten buitenkozijnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "45",
+    "id": "45.05",
+    "titel": "Aftimmeren houten binnenkozijnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "45",
+    "id": "45.06",
+    "titel": "Werzalith vensterbanken"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "45",
+    "id": "45.07",
+    "titel": "Boeiboord"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "45",
+    "id": "45.08",
+    "titel": "Betimmeringen vloerranden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "45",
+    "id": "45.09",
+    "titel": "gipsplafond"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "45",
+    "id": "45.10",
+    "titel": "Omtimmering t.b.v. verdelers"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "46",
+    "id": "46.01",
+    "titel": "Schilderwerk buitenkozijnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "46",
+    "id": "46.02",
+    "titel": "Schilderwerk binnenkozijnen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "46",
+    "id": "46.03",
+    "titel": "Schilderwerk voordeuren"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "46",
+    "id": "46.04",
+    "titel": "Schilderwerk vloerplinten"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "46",
+    "id": "46.05",
+    "titel": "Schilderwerk betimmeringen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "46",
+    "id": "46.06",
+    "titel": "Schilderwerk gipsplaten"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "46",
+    "id": "46.07",
+    "titel": "Schilderwerk trap"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "46",
+    "id": "46.08",
+    "titel": "Sauswerk wanden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "46",
+    "id": "46.09",
+    "titel": "Glasvliesweefsel + texen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "46",
+    "id": "46.10",
+    "titel": "Latex op beton"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "46",
+    "id": "46.11",
+    "titel": "Brandwerend schilderen ronde kolommen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "48",
+    "id": "48.01",
+    "titel": "Marmoleum"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "48",
+    "id": "48.02",
+    "titel": "Schoonloopmat"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "48",
+    "id": "48.03",
+    "titel": "rRubberen ringmat"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "48",
+    "id": "48.04",
+    "titel": "Zachte vloerbedekking"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "st",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "48",
+    "id": "48.05",
+    "titel": "Overgangsprofielen"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "48",
+    "id": "48.06",
+    "titel": "Kunststof vloerafwerking"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "48",
+    "id": "48.07",
+    "titel": "Egaliseren vloeren"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m1",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "48",
+    "id": "48.08",
+    "titel": "Bekleden traptreden"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "48",
+    "id": "48.09",
+    "titel": "Parketvloeren"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "48",
+    "id": "48.10",
+    "titel": "Siergrindvloer"
+   },
+   {
+    "hoeveelheden": [
+     {
+      "eenheid": "m2",
+      "kolom": "G",
+      "naam": "tot."
+     }
+    ],
+    "hoofdstuk": "48",
+    "id": "48.11",
+    "titel": "Oxaanolie op betonvloeren"
+   }
+  ]
+ },
  "details": {
   "0ehALCh75R3u8YW7M7LDCr": {
    "eigenschappen": {
@@ -950,9 +3959,112 @@
    "verdieping": "00 Begane grond"
   }
  ],
+ "koppelingen": {
+  "koppelingen": [
+   {
+    "bron": "automatisch",
+    "calculatieregel_id": "21.05",
+    "global_id": "1VZbGgyobSH8NIIWOZwp82",
+    "hoeveelheidskolom": "M",
+    "meegenomen": true,
+    "meetwijze": "volume_netto",
+    "reden_uitgesloten": null
+   },
+   {
+    "bron": "automatisch",
+    "calculatieregel_id": "21.08",
+    "global_id": "2R3DE3rzbP68QC_SQx5BnI",
+    "hoeveelheidskolom": null,
+    "meegenomen": true,
+    "meetwijze": "bovenvlak",
+    "reden_uitgesloten": null
+   },
+   {
+    "bron": "automatisch",
+    "calculatieregel_id": "21.08",
+    "global_id": "2R3DE3rzbP68QC_SQx5BnI",
+    "hoeveelheidskolom": "J",
+    "meegenomen": true,
+    "meetwijze": "volume_netto",
+    "reden_uitgesloten": null
+   },
+   {
+    "bron": "automatisch",
+    "calculatieregel_id": "21.08",
+    "global_id": "2R3DE3rzbP68QC_SQx5BnI",
+    "hoeveelheidskolom": "N",
+    "meegenomen": true,
+    "meetwijze": "wapening_via_kengetal",
+    "reden_uitgesloten": null
+   },
+   {
+    "bron": "automatisch",
+    "calculatieregel_id": "21.05",
+    "global_id": "0ehALCh75R3u8YW7M7LDCr",
+    "hoeveelheidskolom": "J",
+    "meegenomen": true,
+    "meetwijze": "zijvlak_bruto_2_zijden",
+    "reden_uitgesloten": null
+   },
+   {
+    "bron": "automatisch",
+    "calculatieregel_id": "21.05",
+    "global_id": "0ehALCh75R3u8YW7M7LDCr",
+    "hoeveelheidskolom": "M",
+    "meegenomen": true,
+    "meetwijze": "volume_netto",
+    "reden_uitgesloten": null
+   },
+   {
+    "bron": "automatisch",
+    "calculatieregel_id": "21.05",
+    "global_id": "0ehALCh75R3u8YW7M7LDCr",
+    "hoeveelheidskolom": "Q",
+    "meegenomen": true,
+    "meetwijze": "wapening_via_kengetal",
+    "reden_uitgesloten": null
+   },
+   {
+    "bron": "automatisch",
+    "calculatieregel_id": "22.03",
+    "global_id": "2NpMdy14bPShgpj8u6Wzh$",
+    "hoeveelheidskolom": null,
+    "meegenomen": true,
+    "meetwijze": "zijvlak_bruto_per_zijde",
+    "reden_uitgesloten": null
+   },
+   {
+    "bron": "automatisch",
+    "calculatieregel_id": "30.04",
+    "global_id": "3ygknnIQbUPOfvK7VbL1Gt",
+    "hoeveelheidskolom": null,
+    "meegenomen": true,
+    "meetwijze": "oppervlak",
+    "reden_uitgesloten": null
+   },
+   {
+    "bron": "automatisch",
+    "calculatieregel_id": "30.04",
+    "global_id": "3ygknnIQbUPOfvK7VbL1Gt",
+    "hoeveelheidskolom": "F",
+    "meegenomen": true,
+    "meetwijze": "aantal",
+    "reden_uitgesloten": null
+   }
+  ],
+  "meldingen": [],
+  "status": {
+   "0ehALCh75R3u8YW7M7LDCr": "automatisch",
+   "1VZbGgyobSH8NIIWOZwp82": "automatisch",
+   "2NpMdy14bPShgpj8u6Wzh$": "automatisch",
+   "2R3DE3rzbP68QC_SQx5BnI": "automatisch",
+   "3ygknnIQbUPOfvK7VbL1Gt": "automatisch"
+  }
+ },
  "upload": {
   "bestandsnaam": "testmodel_ifc4.ifc",
   "model_id": "demo",
+  "project_id": "demo",
   "rapport": {
    "aantal_elementen": 5,
    "aantal_onderdelen": 0,
@@ -977,6 +4089,11 @@
    "zonder_geometrie": [],
    "zonder_materiaal": [],
    "zonder_verdieping": []
+  },
+  "versievergelijking": {
+   "nieuw": [],
+   "verdwenen": [],
+   "vorige": null
   }
  }
 }
