@@ -633,6 +633,21 @@ def buitenmaat_kozijn(overall: Optional[float], base_quantity: Optional[float], 
     return max(maten) if maten else getekend
 
 
+def vorm_groter_dan_kozijnmaat(vorm: Vorm, breedte: float, hoogte: float, marge: float = 0.01) -> Optional[str]:
+    """Melding als de getekende vorm van een kozijn groter is dan de kozijnmaat (meer dan 1 cm).
+
+    Vaak zit er een waterslag of vensterbank in de vorm. Die telt niet mee in de kozijnmaat: in de
+    calculatie is dat een eigen post (Jordi, 10-12-2026, naar eigen inzicht). Wel melden, zodat de
+    calculator het ziet.
+    """
+    lx, _, lz = afmetingen(vorm)
+    if lx <= breedte + marge and lz <= hoogte + marge:
+        return None
+    return (f"De getekende vorm ({_nl(lx)} × {_nl(lz)} m) is groter dan de kozijnmaat ({_nl(breedte)} × "
+            f"{_nl(hoogte)} m), vermoedelijk door een waterslag of vensterbank. Die tellen niet mee in de "
+            "kozijnmaat; neem ze zo nodig apart op.")
+
+
 def netto(bruto: float, sparingen: Iterable[float]) -> float:
     """Netto = bruto min de opgegeven sparingen."""
     return bruto - sum(sparingen)
@@ -864,6 +879,10 @@ def _meet_element(el, soort: str, bruto_shapes: dict, netto_shapes: dict, schale
     koppeling = config.get("base_quantities", {}).get(soort, {})
     bq = base_quantities(el, schalen)
     m.waarden = _maten_voor(soort, b, m.sparingen, el, lagen, bq, koppeling)
+    if soort == "kozijn":
+        melding = vorm_groter_dan_kozijnmaat(b, m.waarden["breedte"], m.waarden["hoogte"])
+        if melding:
+            m.waarschuwingen.append(melding)
     if soort == "wand" and el.is_a("IfcWall"):
         _wanddikte_uit_ifc_toepassen(m, bq, koppeling.get("dikte", []))
     m.eenheden = {k: LABELS[k][1] for k in m.waarden}

@@ -9,7 +9,7 @@ Volledig stappenplan: `docs/stappenplan.md` (origineel: `referentie/Stappenplan_
 | Fase | Inhoud | Status | Tag |
 |---|---|---|---|
 | 0 | Projectopzet, datamodel, testmodel, excel_mapping.yaml | akkoord (Jordi, 02-12-2026; 89 tests groen) | `fase-0-akkoord` |
-| 1 | IFC importeren, viewer, meten, importrapport | wacht op akkoord (09-12-2026; pytest 330, Vitest 23, Playwright 10+2 groen) | – |
+| 1 | IFC importeren, viewer, meten, importrapport | wacht op akkoord (09-12-2026; pytest 331, Vitest 23, Playwright 10+2 groen) | – |
 | 2 | Elementen koppelen aan STABU (koppeltabel, handmatig, bewaren) | open | – |
 | 3 | Hoeveelheden berekenen, overzicht, ingekleurd 3D | open | – |
 | 4 | Meetinstellingen en aan/uitvinken, profiel "BMN standaard" | open | – |
@@ -242,10 +242,10 @@ Elk bouwelement: materiaal (IfcMaterial), type, verdieping en base quantities.
 - Omtrek in de plattegrond: punten op dezelfde plek in de plattegrond tellen als één punt (vloer met
   afschot in treden: de overgangen tussen hoogtes zijn geen rand). (09-12-2026, geen bouwkundige keuze)
 
+- Kozijn met uitstekende delen (Bastiaan: "naar eigen inzicht", via Jordi 10-12-2026): de kozijnmaat blijft de
+  buitenmaat van het kozijn; een waterslag/vensterbank in de vorm telt niet mee (eigen post in de calculatie).
+  Is de getekende vorm meer dan 1 cm groter, dan krijgt het kozijn een melding (`vorm_groter_dan_kozijnmaat`).
+
 ## Open vragen voor Bastiaan
 
-De concrete getallen van het projectmodel staan niet in de repo (openbaar); Jordi heeft ze.
-
-1. **Kozijn met uitstekende delen**: bij een paar kozijnen is de getekende vorm breder en hoger dan de
-   kozijnmaat (vermoedelijk een waterslag of vensterbank in het kozijn). De tool houdt nu de kozijnmaat aan.
-   Moet zo'n uitstekend deel mee in de buitenmaat?
+Geen open vragen op dit moment.

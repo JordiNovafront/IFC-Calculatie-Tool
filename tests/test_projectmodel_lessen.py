@@ -220,6 +220,17 @@ def lessen(tmp_path_factory):
     api.aggregate.assign_object(f, products=lagen4, relating_object=spouw)
     ids["spouwmuur"] = spouw.GlobalId
 
+    # 11. Kozijn 1,00 x 1,50 m (OverallWidth/Height) waarvan de vorm 1,20 x 1,60 m is (bijv. waterslag).
+    raam = api.root.create_entity(f, ifc_class="IfcWindow", name="Raam met waterslag")
+    raam.OverallWidth, raam.OverallHeight = 1000.0, 1500.0
+    m = np.eye(4)
+    m[:3, 3] = (0.0, 30.0, 0.0)  # meters
+    api.geometry.edit_object_placement(f, product=raam, matrix=m)
+    api.geometry.assign_representation(f, product=raam, representation=api.geometry.add_wall_representation(
+        f, context=body, length=1.2, height=1.6, thickness=0.2))
+    api.spatial.assign_container(f, products=[raam], relating_structure=bg)
+    ids["raam_waterslag"] = raam.GlobalId
+
     pad = tmp_path_factory.mktemp("lessen") / "lessen.ifc"
     f.write(str(pad))
     model = lees_ifc(pad)
@@ -363,3 +374,11 @@ def test_dikte_schuin_dak_loodrecht_op_het_dakvlak(lessen):
     assert w["volume_bruto"] == pytest.approx(16.0, rel=0.01)
     assert w["bovenvlak"] == pytest.approx(80.0, rel=0.01)
     assert w["dikte"] == pytest.approx(0.20, rel=0.01)
+
+
+def test_kozijn_met_uitstekend_deel_houdt_kozijnmaat(lessen):
+    """Jordi (10-12-2026, naar eigen inzicht): waterslag/vensterbank telt niet mee in de kozijnmaat; wel een melding."""
+    ids, _, maten = lessen
+    m = maten[ids["raam_waterslag"]]
+    assert (m.waarden["breedte"], m.waarden["hoogte"]) == pytest.approx((1.0, 1.5))
+    assert any("groter dan de kozijnmaat" in x for x in m.waarschuwingen)
