@@ -2653,3 +2653,20 @@ correcties:
    reden: 'Na-isolatie per m2 (Bastiaan): aantal x hoogte x lengte.'}
 - {tabblad: §37, cel: 'H3:H6', was: null, wordt: m2, reden: 'Eenheid na-isolatie.'}
 - {tabblad: §37, cel: H8, was: null, wordt: m2, reden: 'Eenheid na-isolatie.'}
+
+# Koppeltabel (fase 2): config/stabu_koppeling.xlsx, beheer Bastiaan. Eén rij = één koppeling.
+# kolommen: veld van de tool -> kopnaam in de Excel (volgorde in de Excel maakt niet uit).
+koppeltabel:
+  bestand: config/stabu_koppeling.xlsx
+  tabblad: Koppeltabel
+  kopregel: 1
+  meetwijzen_tabblad: Meetwijzen
+  kolommen:
+    ifc_klasse: IFC-klasse
+    materiaal_bevat: Materiaal bevat
+    typenaam_bevat: Typenaam bevat
+    nlsfb_begint_met: NL-SfB begint met
+    calculatieregel: Calculatieregel
+    hoeveelheid: Hoeveelheid
+    meetwijze: Meetwijze
+    opmerking: Opmerking
