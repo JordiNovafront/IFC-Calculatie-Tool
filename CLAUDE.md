@@ -265,4 +265,8 @@ Elk bouwelement: materiaal (IfcMaterial), type, verdieping en base quantities.
 
 ## Open vragen voor Bastiaan
 
-Geen open vragen op dit moment.
+1. (Fase 2) Regel 21.05 "Traditionele bekisting" heeft als hoofdhoeveelheid **tot. M1**. In de startversie van de
+   koppeltabel vullen betonwand en -kolom alleen tot. M2, beton en wapening. Moet de wand/kolom ook de m1 vullen
+   (bijv. wandlengte of kolomhoogte)?
+2. (Fase 2) De koppeltabel heeft nu alleen rijen voor het testmodel. Bastiaan vult de rijen voor de eigen
+   projecten aan (uitleg in `docs/fase2_demo.md`).
