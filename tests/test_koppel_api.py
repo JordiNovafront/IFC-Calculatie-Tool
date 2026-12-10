@@ -120,7 +120,9 @@ def test_alles_verwijderen_geeft_handmatig_zonder_koppelingen(omgeving):
             "global_ids": [kolom], "calculatieregel_id": x["calculatieregel_id"],
             "hoeveelheidskolom": x["hoeveelheidskolom"]})
     k = _koppelingen(client, mid)
-    assert k["status"][kolom] == "handmatig"  # bewust niets: valt niet terug op automatisch
+    # bewust niets: valt niet terug op automatisch; telt niet mee ("niet gekoppeld") maar is wel handmatig
+    assert k["status"][kolom] == "niet gekoppeld"
+    assert kolom in k["handmatig"]
     assert not [x for x in k["koppelingen"] if x["global_id"] == kolom]
 
 

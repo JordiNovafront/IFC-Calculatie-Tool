@@ -48,3 +48,21 @@ test("demo: een eigen IFC-bestand wordt niet geopend (alleen in de lokale tool)"
   await page.locator("input[type=file]").setInputFiles({ name: "project.ifc", mimeType: "application/octet-stream", buffer: Buffer.from("ISO-10303-21;") });
   await expect(page.getByTestId("status")).toContainText("alleen met het testmodel");
 });
+
+test("demo: koppelingen alleen ter inzage (automatisch uit de koppeltabel; niet wijzigen, geen projecten)", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("project")).toBeHidden();
+  await page.getByRole("button", { name: "Testmodel openen" }).click();
+  await expect(page.getByTestId("status")).toContainText("Model geladen", { timeout: 90_000 });
+  await expect(page.getByTestId("koppel-telling")).toHaveText("5 automatisch · 0 handmatig · 0 niet gekoppeld");
+
+  await page.getByTestId("modelboom").locator(`[data-guid="${el.betonwand.global_id}"]`).click();
+  await page.getByRole("tab", { name: "Koppelingen" }).click();
+  const paneel = page.getByTestId("koppelingen");
+  await expect(paneel.getByTestId("alleen-inzage")).toBeVisible();
+  await expect(paneel.getByTestId("koppeling-21.05-J")).toContainText("Zijvlak");
+  await expect(paneel.getByTestId("koppeling-21.05-M")).toContainText("Volume netto");
+  await expect(paneel.getByTestId("regel-zoeken")).toHaveCount(0);
+  await expect(paneel.locator("button[data-actie=verwijderen]")).toHaveCount(0);
+  await expect(paneel.getByRole("button", { name: "Terug naar automatisch" })).toHaveCount(0);
+});

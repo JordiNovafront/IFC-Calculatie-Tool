@@ -8,7 +8,7 @@ for _m in ("aggregate", "classification", "context", "geometry", "project", "roo
     importlib.import_module(f"ifcopenshell.api.{_m}")
 from ifcopenshell import api
 
-from backend.app.datamodel import Element
+from backend.app.datamodel import Element, Koppeling
 from backend.app.excel.calculatieregels import lees_calculatieregels
 from backend.app.ifc.inlezen import lees_ifc
 from backend.app.koppelen import KoppelRegel, koppelstatus, lees_koppeltabel, stel_koppelingen_voor
@@ -90,8 +90,12 @@ def test_lagen_worden_niet_los_gekoppeld(tabel):
 
 
 def test_status_handmatig_wint():
-    elementen = [_el("a", "IfcWall", materiaal="Beton"), _el("b", "IfcWall")]
-    assert koppelstatus(elementen, [], handmatig={"a"}) == {"a": "handmatig", "b": "niet gekoppeld"}
+    elementen = [_el("a", "IfcWall", materiaal="Beton"), _el("b", "IfcWall"), _el("c", "IfcWall")]
+    koppelingen = [Koppeling(global_id="a", calculatieregel_id="21.05", meetwijze="aantal", bron="handmatig")]
+    assert koppelstatus(elementen, koppelingen, handmatig={"a", "c"}) == {
+        "a": "handmatig", "b": "niet gekoppeld",
+        "c": "niet gekoppeld",  # handmatig alles weggehaald: telt niet mee in de uittrekstaat
+    }
 
 
 def test_nlsfb_uit_het_model(tmp_path):

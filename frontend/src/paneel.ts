@@ -1,6 +1,10 @@
-// Panelen: eigenschappen van een element, 3D-blok, importrapport en metingen.
-import type { ElementDetail, Importrapport } from "./api";
-import { getal, metEenheid } from "./opmaak";
+// Panelen: eigenschappen van een element, 3D-blok, importrapport, versievergelijking en koppelingen.
+import type { ElementDetail, Importrapport, Versievergelijking } from "./api";
+import {
+  hoeveelheidVan, koppelingenVanSelectie, meetwijzenVoor, stelMeetwijzeVoor, telStatus,
+  type Calculatieregel, type KoppelOverzicht, type Koppelstatus, type MeetwijzeInfo,
+} from "./koppelingen";
+import { eenheidTekst, getal, metEenheid } from "./opmaak";
 
 const esc = (t: unknown) =>
   String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -88,4 +92,116 @@ export function rapportHtml(r: Importrapport): string {
     ${(r.vorm_in_onderdelen ?? []).length ? lijstElementen("Element in lagen (telt als 1 element; maten van de lagen samen)", r.vorm_in_onderdelen, "") : ""}
     ${lijstElementen("Elementen zonder materiaal", r.zonder_materiaal, "Geen elementen zonder materiaal.")}
     ${lijstElementen("Elementen zonder verdieping", r.zonder_verdieping, "Geen elementen zonder verdieping.")}`;
+}
+
+/** Nieuwe modelversie: wat is verdwenen en wat is erbij gekomen ten opzichte van de vorige versie. */
+export function versieHtml(v: Versievergelijking | null | undefined): string {
+  if (!v?.vorige) return "";
+  const rij = (e: { global_id: string; ifc_klasse: string; naam: string | null }, extra = "") =>
+    `<li>${esc(e.naam ?? "(geen naam)")} <span class="klein">${esc(e.ifc_klasse)} · ${esc(e.global_id)}</span>${extra}</li>`;
+  const verdwenen = v.verdwenen.length
+    ? `<div class="waarsch"><ul>${v.verdwenen.map((e) => rij(e, e.had_handmatige_koppelingen
+      ? ` <strong data-testid="had-koppelingen">– had handmatige koppelingen</strong>` : "")).join("")}</ul></div>`
+    : `<p class="leeg">Geen elementen verdwenen.</p>`;
+  const nieuw = v.nieuw.length ? `<ul>${v.nieuw.map((e) => rij(e)).join("")}</ul>` : `<p class="leeg">Geen nieuwe elementen.</p>`;
+  return `<section data-testid="versievergelijking">
+    <h3>Ten opzichte van de vorige modelversie</h3>
+    <p class="klein">Elementen worden teruggevonden op GlobalId. Handmatige koppelingen blijven staan.</p>
+    <h3>Niet meer in het model (${v.verdwenen.length})</h3>${verdwenen}
+    <h3>Nieuw in het model (${v.nieuw.length})</h3>${nieuw}
+  </section>`;
+}
+
+const STATUS_TEKST: Record<Koppelstatus, string> = {
+  automatisch: "automatisch", handmatig: "handmatig", "niet gekoppeld": "niet gekoppeld",
+};
+
+export function statusTellingTekst(status: Record<string, Koppelstatus>): string {
+  const t = telStatus(status);
+  return `${t.automatisch} automatisch · ${t.handmatig} handmatig · ${t["niet gekoppeld"]} niet gekoppeld`;
+}
+
+export interface KoppelPaneel {
+  guids: string[];
+  /** Naam van het element als er één geselecteerd is. */
+  naam: string | null;
+  overzicht: KoppelOverzicht;
+  regels: Map<string, Calculatieregel>;
+  meetwijzen: MeetwijzeInfo[];
+  /** Online demo: koppelingen alleen ter inzage. */
+  alleenInzage: boolean;
+}
+
+/** Paneel Koppelingen voor de selectie: lijst, toevoegen, verwijderen, zelfde type, terug naar automatisch. */
+export function koppelPaneelHtml(p: KoppelPaneel): string {
+  const meldingen = p.overzicht.meldingen.length
+    ? `<details class="pset"><summary class="afwijking">Koppeltabel: ${p.overzicht.meldingen.length} melding(en)</summary>
+       <ul>${p.overzicht.meldingen.map((m) => `<li>${esc(m)}</li>`).join("")}</ul></details>` : "";
+  const inzage = p.alleenInzage
+    ? `<p class="waarsch" data-testid="alleen-inzage">Online demo: koppelingen alleen ter inzage. Koppelen en bewaren kan in de lokale tool.</p>` : "";
+  if (!p.guids.length) {
+    return `<h2>Koppelingen</h2><p class="klein" data-testid="koppel-overzicht">${esc(statusTellingTekst(p.overzicht.status))}</p>
+      ${inzage}<p class="leeg">Klik op een element om de koppelingen te zien en te wijzigen.</p>${meldingen}`;
+  }
+  const statussen = p.guids.map((g) => p.overzicht.status[g] ?? "niet gekoppeld");
+  const soorten = [...new Set(statussen)];
+  const statusTekst = soorten.length === 1 ? STATUS_TEKST[soorten[0]]
+    : soorten.map((s) => `${statussen.filter((x) => x === s).length} ${STATUS_TEKST[s]}`).join(", ");
+  const naam = p.guids.length === 1 ? esc(p.naam ?? "(geen naam)") : `${p.guids.length} elementen geselecteerd`;
+  const meetwijzeNaam = new Map(p.meetwijzen.map((m) => [m.naam, m.omschrijving]));
+  const rijen = koppelingenVanSelectie(p.overzicht.koppelingen, p.guids).map((k) => {
+    const regel = p.regels.get(k.calculatieregel_id);
+    const h = regel ? hoeveelheidVan(regel, k.hoeveelheidskolom) : null;
+    const kolom = k.hoeveelheidskolom ?? "hoofd";
+    const aantal = p.guids.length > 1 ? `<span class="klein"> (${k.aantal} van ${p.guids.length})</span>` : "";
+    const bron = k.bronnen.map((b) => `<span class="label-bron ${esc(b)}">${esc(b)}</span>`).join(" ");
+    const weg = p.alleenInzage ? "" : `<td><button type="button" class="weg" data-actie="verwijderen" title="Koppeling verwijderen"
+      data-regel="${esc(k.calculatieregel_id)}" data-kolom="${esc(k.hoeveelheidskolom ?? "")}">×</button></td>`;
+    return `<tr data-testid="koppeling-${esc(k.calculatieregel_id)}-${esc(kolom)}">
+      <td><strong>${esc(k.calculatieregel_id)}</strong><span class="titel">${esc(regel?.titel ?? "(regel niet gevonden)")}</span></td>
+      <td>${esc(h?.naam ?? k.hoeveelheidskolom ?? "")}${h?.eenheid ? ` <span class="klein">${esc(eenheidTekst(h.eenheid))}</span>` : ""}${aantal}</td>
+      <td>${esc(meetwijzeNaam.get(k.meetwijze ?? "") ?? k.meetwijze ?? "–")}</td><td>${bron}</td>${weg}</tr>`;
+  }).join("");
+  const tabel = rijen
+    ? `<table class="koppel-tabel"><tr><th>Regel</th><th>Hoeveelheid</th><th>Meetwijze</th><th>Bron</th>${p.alleenInzage ? "" : "<th></th>"}</tr>${rijen}</table>`
+    : `<p class="waarsch" data-testid="geen-koppelingen">Niet gekoppeld: dit telt nog niet mee in de uittrekstaat.</p>`;
+  const formulier = p.alleenInzage ? "" : `
+    <h3>Koppeling toevoegen</h3>
+    <div class="koppel-form">
+      <label>Calculatieregel (zoek op nummer of omschrijving)
+        <input type="search" data-testid="regel-zoeken" placeholder="bijv. 21.05 of kalkzandsteen" autocomplete="off"></label>
+      <ul class="regel-lijst" data-testid="regel-lijst"></ul>
+      <p class="klein" data-testid="gekozen-regel"></p>
+      <label>Hoeveelheid <select data-testid="hoeveelheid" disabled></select></label>
+      <label>Meetwijze <select data-testid="meetwijze" disabled></select></label>
+      <button type="button" class="knop primair" data-actie="koppelen" disabled>Koppelen</button>
+    </div>`;
+  const handmatig = new Set(p.overzicht.handmatig ?? []);
+  const heeftHandmatig = p.guids.some((g) => handmatig.has(g));
+  return `<h2>Koppelingen</h2>
+    <p class="klein">${naam} · status: <span data-testid="koppelstatus">${esc(statusTekst)}</span></p>
+    ${inzage}${tabel}${formulier}
+    <div class="koppel-knoppen">
+      <button type="button" class="knop" data-actie="zelfde-type" title="Selectie uitbreiden met alle elementen met dezelfde typenaam">Alle elementen van dit type</button>
+      ${p.alleenInzage ? "" : `<button type="button" class="knop" data-actie="automatisch" ${heeftHandmatig ? "" : "disabled"}
+        title="Handmatige koppelingen van de selectie weggooien; de koppeltabel bepaalt weer">Terug naar automatisch</button>`}
+    </div>
+    <p class="klein">Handmatig wint altijd: zodra je bij een element iets wijzigt, zijn alle koppelingen van dat element handmatig.</p>
+    ${meldingen}`;
+}
+
+export function regelLijstHtml(regels: Calculatieregel[], gekozen: string | null): string {
+  return regels.map((r) => `<li data-regel="${esc(r.id)}" class="${r.id === gekozen ? "gekozen" : ""}">
+    <strong>${esc(r.id)}</strong> ${esc(r.titel)}</li>`).join("");
+}
+
+export function hoeveelheidOptiesHtml(regel: Calculatieregel): string {
+  return regel.hoeveelheden.map((h, i) => `<option value="${esc(h.kolom)}">${esc(h.naam)}${h.eenheid ? ` (${esc(eenheidTekst(h.eenheid))})` : ""}${i === 0 ? " – hoofdhoeveelheid" : ""}</option>`).join("");
+}
+
+/** Meetwijzen die bij de eenheid passen; de voorgestelde staat voorgeselecteerd. */
+export function meetwijzeOptiesHtml(meetwijzen: MeetwijzeInfo[], eenheid: string | null): string {
+  const voorstel = stelMeetwijzeVoor(meetwijzen, eenheid);
+  return meetwijzenVoor(meetwijzen, eenheid).map((m) =>
+    `<option value="${esc(m.naam)}" ${m.naam === voorstel ? "selected" : ""}>${esc(m.omschrijving)} (${esc(eenheidTekst(m.eenheid))})</option>`).join("");
 }

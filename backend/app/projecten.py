@@ -219,6 +219,7 @@ class Opslag:
         lijst += [k for g, ks in handmatig.items() if g in aanwezig for k in ks]
         hand_hier = {g for g in handmatig if g in aanwezig}
         return {"status": koppelstatus(geladen.model.elementen, lijst, hand_hier),
+                "handmatig": sorted(hand_hier),
                 "koppelingen": [k.model_dump(mode="json") for k in lijst], "meldingen": basis.meldingen}
 
     def _huidige_van(self, geladen: Geladen, global_id: str) -> list[Koppeling]:

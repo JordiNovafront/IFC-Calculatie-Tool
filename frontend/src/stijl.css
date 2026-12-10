@@ -62,3 +62,27 @@ details.pset > summary { cursor: pointer; }
 code { font-size: 12px; }
 [hidden] { display: none !important; }
 .demo-label { color: var(--waarsch); font-weight: 600; }
+
+/* ---- Fase 2: projecten en koppelingen ---- */
+.project-keuze { display: flex; align-items: center; gap: 6px; }
+.project-keuze select, .koppel-form select, .koppel-form input { font: inherit; padding: 5px 8px; border: 1px solid var(--lijn);
+  border-radius: 6px; background: var(--kaart); color: var(--tekst); max-width: 260px; }
+.koppel-filter { display: flex; flex-direction: column; gap: 2px; color: var(--zacht); }
+.stip { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; flex: none; align-self: center; }
+.stip.automatisch { background: #9aa3ad; } .stip.handmatig { background: var(--accent); } .stip.niet-gekoppeld { background: #c62828; }
+.boom-lijst li .naam { display: flex; align-items: center; min-width: 0; }
+.koppel-tabel td .titel { display: block; font-size: 12px; color: var(--zacht); }
+.koppel-tabel button.weg { border: 0; background: none; color: #b3261e; cursor: pointer; font-size: 16px; line-height: 1; }
+.koppel-form { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.koppel-form label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--zacht); }
+.koppel-form select, .koppel-form input { max-width: none; }
+.regel-lijst { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow: auto; border: 1px solid var(--lijn); border-radius: 6px; }
+.regel-lijst:empty { display: none; }
+.regel-lijst li { padding: 4px 8px; cursor: pointer; border-bottom: 1px solid var(--lijn); }
+.regel-lijst li:hover, .regel-lijst li.gekozen { background: var(--accent-zacht); }
+.koppel-knoppen { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.label-bron { font-size: 11px; padding: 1px 6px; border-radius: 8px; background: var(--bg); color: var(--zacht); white-space: nowrap; }
+.label-bron.handmatig { background: var(--accent-zacht); color: var(--accent); }
+.koppel-tabel { font-size: 13px; }
+.koppel-tabel th, .koppel-tabel td { padding: 4px 3px; } .koppel-tabel td { overflow-wrap: anywhere; }
+.koppel-tabel td:last-child { width: 1%; }

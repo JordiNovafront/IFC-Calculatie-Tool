@@ -231,14 +231,18 @@ def stel_koppelingen_voor(elementen: list[Element], tabel: list[KoppelRegel]) ->
 
 
 def koppelstatus(elementen: list[Element], koppelingen: list[Koppeling], handmatig: set[str]) -> dict[str, str]:
-    """Status per element (zonder onderdelen): "handmatig", "automatisch" of "niet gekoppeld"."""
+    """Status per element (zonder onderdelen): "handmatig", "automatisch" of "niet gekoppeld".
+
+    "Niet gekoppeld" = telt niet mee in de uittrekstaat: ook als de calculator handmatig alle koppelingen
+    van het element heeft weggehaald.
+    """
     gekoppeld = {k.global_id for k in koppelingen}
     uit = {}
     for el in elementen:
         if el.onderdeel_van:
             continue
-        if el.global_id in handmatig:
-            uit[el.global_id] = "handmatig"
+        if el.global_id not in gekoppeld:
+            uit[el.global_id] = "niet gekoppeld"
         else:
-            uit[el.global_id] = "automatisch" if el.global_id in gekoppeld else "niet gekoppeld"
+            uit[el.global_id] = "handmatig" if el.global_id in handmatig else "automatisch"
     return uit

@@ -8,10 +8,18 @@
 </head>
 <body>
   <header class="balk">
-    <div class="titel"><strong>IFC-hoeveelhedentool</strong><span class="sub">BMN De Klerk · fase 1<span class="demo-label" data-demo hidden> · online demo (alleen testmodel)</span></span></div>
+    <div class="titel"><strong>IFC-hoeveelhedentool</strong><span class="sub">BMN De Klerk · fase 2<span class="demo-label" data-demo hidden> · online demo (alleen testmodel)</span></span></div>
     <div class="acties">
       <button type="button" class="knop primair" data-demo hidden>Testmodel openen</button>
-      <label class="knop primair">IFC openen<input type="file" accept=".ifc" hidden></label>
+      <div class="project-keuze" data-lokaal>
+        <label>Project <select data-testid="project" aria-label="Project">
+          <option value="">Nieuw project (naam van het bestand)</option>
+        </select></label>
+        <button type="button" class="knop" data-actie="nieuw-project" title="Nieuw project aanmaken met een eigen naam">Nieuw project…</button>
+        <button type="button" class="knop" data-actie="laatste-versie" disabled
+          title="De laatst geüploade modelversie van dit project openen (zonder opnieuw te uploaden)">Laatste versie openen</button>
+      </div>
+      <label class="knop primair" title="IFC openen; in een bestaand project wordt dit een nieuwe modelversie">IFC openen<input type="file" accept=".ifc" hidden></label>
       <div class="meetknoppen" role="group" aria-label="Gereedschap">
         <button type="button" data-modus="selecteren" class="knop actief" aria-pressed="true">Selecteren</button>
         <button type="button" data-modus="vlak" class="knop" aria-pressed="false">Vlak meten</button>
@@ -37,6 +45,10 @@
             <label><input type="radio" name="indeling" value="verdieping" checked> Verdieping</label>
             <label><input type="radio" name="indeling" value="klasse"> IFC-klasse</label>
           </div>
+          <div class="koppel-filter">
+            <label><input type="checkbox" data-filter="niet-gekoppeld"> Alleen niet gekoppeld</label>
+            <span class="klein" data-testid="koppel-telling"></span>
+          </div>
         </div>
         <div class="boom-lijst"><p class="leeg">Open een IFC-bestand om de elementen te zien.</p></div>
       </section>
@@ -50,9 +62,18 @@
     </div>
 
     <aside class="rechts">
-      <section class="paneel" data-testid="eigenschappen"><p class="leeg">Klik op een element in het model of in de modelboom.</p></section>
-      <section class="paneel" data-testid="3d-blok" hidden></section>
-      <section class="paneel" data-testid="metingen" hidden></section>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="eigenschappen">Eigenschappen</button>
+        <button role="tab" aria-selected="false" data-tab="koppelingen">Koppelingen</button>
+      </div>
+      <div data-paneel="eigenschappen">
+        <section class="paneel" data-testid="eigenschappen"><p class="leeg">Klik op een element in het model of in de modelboom.</p></section>
+        <section class="paneel" data-testid="3d-blok" hidden></section>
+        <section class="paneel" data-testid="metingen" hidden></section>
+      </div>
+      <section data-paneel="koppelingen" data-testid="koppelingen" class="paneel" hidden>
+        <p class="leeg">Open een IFC-bestand om de koppelingen te zien.</p>
+      </section>
     </aside>
   </main>
   <script type="module" src="./src/main.ts"></script>
