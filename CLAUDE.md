@@ -10,7 +10,7 @@ Volledig stappenplan: `docs/stappenplan.md` (origineel: `referentie/Stappenplan_
 |---|---|---|---|
 | 0 | Projectopzet, datamodel, testmodel, excel_mapping.yaml | akkoord (Jordi, 02-12-2026; 89 tests groen) | `fase-0-akkoord` |
 | 1 | IFC importeren, viewer, meten, importrapport | akkoord (Jordi, 10-12-2026; pytest 331, Vitest 23, Playwright 10+2 groen) | `fase-1-akkoord` |
-| 2 | Elementen koppelen aan STABU (koppeltabel, handmatig, bewaren) | bezig: plan wacht op akkoord (`docs/fase2_plan.md`) | – |
+| 2 | Elementen koppelen aan STABU (koppeltabel, handmatig, bewaren) | bezig (plan akkoord 10-12-2026, `docs/fase2_plan.md`) | – |
 | 3 | Hoeveelheden berekenen, overzicht, ingekleurd 3D | open | – |
 | 4 | Meetinstellingen en aan/uitvinken, profiel "BMN standaard" | open | – |
 | 5 | Export: ingevulde uittrekstaat + ingekleurd IFC met BMN_Calculatie | open | – |
@@ -114,7 +114,7 @@ docs/
   stappenplan.md            het volledige stappenplan
   fase1_plan.md             plan fase 1 (akkoord 03-12-2026)
   fase1_demo.md             installeren, starten en demo controlemoment 1
-  fase2_plan.md             plan fase 2 (voorstel)
+  fase2_plan.md             plan fase 2 (akkoord 10-12-2026)
   template_correcties.md    correcties op het template (uitgevoerd)
   testmodel_handberekening.md  handberekening van het testmodel voor Bastiaan
   excel_analyse.md          gegenereerd: uitgelezen calculatieregels + controles op het template
@@ -246,6 +246,11 @@ Elk bouwelement: materiaal (IfcMaterial), type, verdieping en base quantities.
 - Kozijn met uitstekende delen (Bastiaan: "naar eigen inzicht", via Jordi 10-12-2026): de kozijnmaat blijft de
   buitenmaat van het kozijn; een waterslag/vensterbank in de vorm telt niet mee (eigen post in de calculatie).
   Is de getekende vorm meer dan 1 cm groter, dan krijgt het kozijn een melding (`vorm_groter_dan_kozijnmaat`).
+
+- **Plan fase 2 akkoord** (Jordi, 10-12-2026; "alle genoemde oplossingen akkoord"):
+  projecten met modelversies in SQLite; handmatig koppelen per element (handmatig wint); demo toont koppelingen
+  alleen ter inzage; koppeltabel zoals in het plan (alle passende rijen tellen); startregels 21.05 voor betonwand
+  en -kolom, 21.08 voor de betonvloer; **NL-SfB mag als voorwaarde** in de koppeltabel.
 
 ## Open vragen voor Bastiaan
 

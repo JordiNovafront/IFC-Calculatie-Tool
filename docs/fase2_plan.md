@@ -1,6 +1,6 @@
 # Plan fase 2 – Elementen koppelen aan STABU
 
-Status: **voorstel, wacht op akkoord (Jordi)**. Code pas na akkoord.
+Status: **akkoord (Jordi, 10-12-2026)**: alle oplossingen akkoord; NL-SfB mag als voorwaarde in de koppeltabel.
 
 Doel (uit het stappenplan): na fase 2 heeft elk element één of meer koppelingen naar een calculatieregel
 (en daarmee een STABU-hoofdstuk), automatisch voorgesteld en handmatig te corrigeren. De regels staan in
